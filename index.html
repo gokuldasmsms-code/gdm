@@ -35,9 +35,7 @@
             justify-content: center;
             align-items: center;
         }
-        .font-cyber {
-            letter-spacing: 0.04em;
-        }
+        .font-cyber { letter-spacing: 0.04em; }
         #app-shell {
             width: 100%;
             height: 100vh;
@@ -68,21 +66,15 @@
             border: 1px solid rgba(0, 242, 254, 0.3) !important;
         }
         body.force-phone .desktop-only-rail,
-        body.force-phone .desktop-only-rightbar {
-            display: none !important;
-        }
-        body.force-phone .mobile-bottom-nav {
-            display: flex !important;
-        }
+        body.force-phone .desktop-only-rightbar { display: none !important; }
+        body.force-phone .mobile-bottom-nav { display: flex !important; }
         body.force-tv #app-shell {
             max-width: 100vw !important;
             height: 100dvh !important;
             border-radius: 0 !important;
             flex-direction: row !important;
         }
-        body.force-tv {
-            font-size: 17px;
-        }
+        body.force-tv { font-size: 17px; }
         button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
             outline: 2px solid #00f2fe !important;
             outline-offset: 2px;
@@ -103,13 +95,8 @@
             position: relative;
             flex-shrink: 0;
         }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .glass-panel {
             background: rgba(11, 17, 36, 0.88);
             backdrop-filter: blur(14px);
@@ -125,12 +112,8 @@
             background: linear-gradient(135deg, #00f2fe, #4f46e5, #a855f7);
             padding: 2px;
         }
-        .cyan-glow {
-            box-shadow: 0 0 18px rgba(0, 242, 254, 0.45);
-        }
-        .bird-svg {
-            filter: drop-shadow(0 0 12px rgba(0, 242, 254, 0.88));
-        }
+        .cyan-glow { box-shadow: 0 0 18px rgba(0, 242, 254, 0.45); }
+        .bird-svg { filter: drop-shadow(0 0 12px rgba(0, 242, 254, 0.88)); }
         .filter-normal { filter: none; }
         .filter-vivid { filter: saturate(1.55) contrast(1.12); }
         .filter-cyber { filter: hue-rotate(25deg) saturate(1.5) contrast(1.15); }
@@ -149,18 +132,13 @@
         }
         .eq-bar:nth-child(2) { animation-delay: 0.2s; }
         .eq-bar:nth-child(3) { animation-delay: 0.4s; }
-        .paused .eq-bar {
-            animation-play-state: paused;
-            height: 5px;
-        }
+        .paused .eq-bar { animation-play-state: paused; height: 5px; }
 
         @keyframes slideUp {
             from { transform: translateY(24px); opacity: 0; }
             to { transform: translateY(0); opacity: 1; }
         }
-        .animate-slide-up {
-            animation: slideUp 0.22s ease-out forwards;
-        }
+        .animate-slide-up { animation: slideUp 0.22s ease-out forwards; }
 
         @keyframes floatHeart {
             0% { transform: translateY(0) scale(0.7); opacity: 1; }
@@ -178,9 +156,7 @@
             0% { transform: translateX(-100%); }
             100% { transform: translateX(350%); }
         }
-        .splash-bar-anim {
-            animation: pulseLoad 1.4s ease-in-out infinite;
-        }
+        .splash-bar-anim { animation: pulseLoad 1.4s ease-in-out infinite; }
     </style>
 </head>
 <body>
@@ -224,7 +200,7 @@
         <div id="ob-step-splash" class="my-auto text-center space-y-5 max-w-sm mx-auto w-full">
             <div class="flex items-center justify-between px-1">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Gdm Universe</span>
-                <span id="splash-version-badge" class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-[10px] font-bold text-cyan-300">v4.0 Full</span>
+                <span id="splash-version-badge" class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-[10px] font-bold text-cyan-300">v5.0 Unified</span>
             </div>
 
             <div class="relative w-52 h-40 mx-auto rounded-3xl bg-[#070d22]/90 border border-cyan-400/30 flex items-center justify-center shadow-[0_0_45px_rgba(0,242,254,0.22)] overflow-hidden p-2">
@@ -233,7 +209,7 @@
 
             <div class="space-y-1.5">
                 <h1 class="font-cyber font-extrabold text-3xl bg-gradient-to-r from-white via-cyan-200 to-violet-300 bg-clip-text text-transparent">Gdm Connect</h1>
-                <p class="text-xs text-slate-400">Global Social • Clips (60s+) • Multi-Language • Calls</p>
+                <p class="text-xs text-slate-400">Global Social • Clips (60s+) • 14+ Languages • Calls</p>
             </div>
 
             <div class="w-48 h-1.5 mx-auto rounded-full bg-white/10 overflow-hidden">
@@ -617,9 +593,14 @@
                     <textarea id="create-caption-input" rows="2" placeholder="Write something futuristic or tap AI Caption..." class="w-full bg-white/5 border border-white/10 rounded-xl p-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400"></textarea>
                 </div>
 
-                <button type="button" onclick="publishCreation()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-violet-600 font-bold text-sm text-white tracking-wider cyan-glow">
-                    PUBLISH TO GDM
-                </button>
+                <div class="flex gap-2">
+                    <button type="button" onclick="saveCurrentStudioDraft()" class="px-4 py-3.5 rounded-2xl glass-panel border border-white/15 font-bold text-xs text-cyan-200">
+                        💾 Draft
+                    </button>
+                    <button type="button" onclick="publishCreation()" class="flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-violet-600 font-bold text-sm text-white tracking-wider cyan-glow">
+                        PUBLISH TO GDM
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -676,6 +657,11 @@
                         <button type="button" onclick="startCall('video')" class="w-8 h-8 rounded-full bg-white/5 hover:bg-violet-500/20 text-xs flex items-center justify-center">📹</button>
                         <button type="button" onclick="openUserActionMenu(currentChatId)" class="w-8 h-8 rounded-full bg-white/5 text-slate-300 text-xs flex items-center justify-center">⋮</button>
                     </div>
+                </div>
+
+                <div class="px-3 py-1.5 bg-[#070c1c] border-b border-white/5 flex items-center gap-2">
+                    <span class="text-xs text-slate-400">🔍</span>
+                    <input type="text" oninput="searchRoomMessages(this.value)" placeholder="Search messages in this chat..." class="flex-1 bg-white/5 border border-white/10 rounded-full px-3 py-1 text-[11px] text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400">
                 </div>
 
                 <div id="room-messages-container" class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-3"></div>
@@ -1076,6 +1062,21 @@
                 <label class="text-[11px] text-slate-400">Bio</label>
                 <textarea id="edit-bio-input" rows="2" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white">Creating future vibes • Music & Tech ✨</textarea>
             </div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                    <label class="text-[11px] text-slate-400">Gender</label>
+                    <select id="edit-gender-input" class="w-full mt-1 bg-[#0b1124] border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Non-binary">Non-binary</option>
+                        <option value="Prefer not to say">Prefer not to say</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-[11px] text-slate-400">Age</label>
+                    <input type="number" id="edit-age-input" min="13" max="120" value="22" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+                </div>
+            </div>
             <div>
                 <label class="text-[11px] text-slate-400">Website / Link</label>
                 <input type="text" id="edit-link-input" value="gdm.universe/goku_gdm" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white">
@@ -1208,6 +1209,11 @@
                         <option value="de">Deutsch</option>
                         <option value="hi">हिन्दी (Hindi)</option>
                         <option value="ar">العربية (Arabic)</option>
+                        <option value="es">Español (Spanish)</option>
+                        <option value="fr">Français (French)</option>
+                        <option value="tr">Türkçe (Turkish)</option>
+                        <option value="ja">日本語 (Japanese)</option>
+                        <option value="ko">한국어 (Korean)</option>
                     </select>
                 </div>
                 <div class="flex items-center justify-between gap-2 text-xs pt-1 flex-wrap">
@@ -1263,10 +1269,22 @@
                 </div>
             </div>
 
+            <div class="p-3.5 rounded-2xl bg-white/5 space-y-2 border border-violet-400/20">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-cyan-300">🛡️ Privacy, Drafts & Backup</span>
+                    <button type="button" onclick="closeSettingsModal(); openPrivacyModal();" class="px-2.5 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-[10px] font-bold text-cyan-200">Open Privacy</button>
+                </div>
+                <div class="flex gap-2 flex-wrap pt-1">
+                    <button type="button" onclick="exportGdmBackupJson()" class="px-3 py-1.5 rounded-xl bg-white/10 text-[11px] font-semibold text-cyan-200">⬇ Backup JSON</button>
+                    <button type="button" onclick="showActivitySummaryToast()" class="px-3 py-1.5 rounded-xl bg-white/10 text-[11px] font-semibold text-violet-200">📊 Stats</button>
+                    <button type="button" onclick="resetLocalCacheSafely()" class="px-3 py-1.5 rounded-xl bg-rose-600/20 border border-rose-500/40 text-[11px] font-bold text-rose-200">↻ Reset Cache</button>
+                </div>
+            </div>
+
             <div class="p-3.5 rounded-2xl bg-white/5 space-y-2">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-violet-300">🚀 Feature & Update Manager</span>
-                    <span class="text-[10px] text-emerald-400 font-semibold">v4.0 Ready</span>
+                    <span class="text-[10px] text-emerald-400 font-semibold">v5.0 Ready</span>
                 </div>
                 <div class="flex gap-1.5">
                     <input type="text" id="quick-update-feature-inp" placeholder="Add new feature update name..." class="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white">
@@ -1294,13 +1312,16 @@
         </div>
     </div>
 </div>
+
 <script>
+    const GDM_PERSIST_KEY = 'gdm_unified_v5_state';
+
     const GDM_FEATURE_MODULES = [
-        { id: 'mod_live_cloud', name: 'Supabase Live Database & gdm-media Bucket Sync', version: 'v4.0', enabled: true },
+        { id: 'mod_live_cloud', name: 'Supabase Live Database & gdm-media Bucket Sync', version: 'v5.0', enabled: true },
         { id: 'mod_passcode', name: 'TV & PC Passcode Pairing + PIN Lock', version: 'v2.5', enabled: true },
         { id: 'mod_collab', name: '@Mention & Co-Creator Collab Engine', version: 'v2.4', enabled: true },
-        { id: 'mod_follow_req', name: 'Follow / Unfollow & Follow Requests Manager', version: 'v4.0', enabled: true },
-        { id: 'mod_clip_studio', name: 'Clip Filters + Custom/Preset Songs + 60s Extra Time', version: 'v4.0', enabled: true }
+        { id: 'mod_follow_req', name: 'Follow / Unfollow & Follow Requests Manager', version: 'v5.0', enabled: true },
+        { id: 'mod_clip_studio', name: 'Clip Filters + Custom/Preset Songs + 60s Extra Time', version: 'v5.0', enabled: true }
     ];
 
     const LANGUAGES = [
@@ -1312,7 +1333,12 @@
         { code: 'fa', label: 'Persian', native: 'فارسی' },
         { code: 'de', label: 'German', native: 'Deutsch' },
         { code: 'hi', label: 'Hindi', native: 'हिन्दी' },
-        { code: 'ar', label: 'Arabic', native: 'العربية' }
+        { code: 'ar', label: 'Arabic', native: 'العربية' },
+        { code: 'es', label: 'Spanish', native: 'Español' },
+        { code: 'fr', label: 'French', native: 'Français' },
+        { code: 'tr', label: 'Turkish', native: 'Türkçe' },
+        { code: 'ja', label: 'Japanese', native: '日本語' },
+        { code: 'ko', label: 'Korean', native: '한국어' }
     ];
 
     const I18N_DICT = {
@@ -1324,7 +1350,12 @@
         fa: { nav_home: 'خوراک اصلی', nav_clips: 'کلیپ‌ها', nav_explore: 'اکسپلور محبوب', nav_chat: 'پیام‌ها و تماس', nav_requests: 'درخواست‌های فالو', nav_notif: 'اعلان‌ها', nav_profile: 'پروفایل و تنظیمات', btn_create: 'ایجاد پست / کلیپ' },
         de: { nav_home: 'Startseite', nav_clips: 'Clips (Wischen)', nav_explore: 'Explore Viral', nav_chat: 'Nachrichten & Anrufe', nav_requests: 'Folgeanfragen', nav_notif: 'Benachrichtigungen', nav_profile: 'Profil & Einstellungen', btn_create: 'POST / CLIP ERSTELLEN' },
         hi: { nav_home: 'होम फीड', nav_clips: 'क्लिप्स (स्वाइप)', nav_explore: 'एक्सप्लोर वायरल', nav_chat: 'चैट और कॉल्स', nav_requests: 'फॉलो रिक्वेस्ट', nav_notif: 'नोटिफिकेशन', nav_profile: 'प्रोफ़ाइल और सेटिंग्स', btn_create: 'पोस्ट / क्लिप बनाएं' },
-        ar: { nav_home: 'الرئيسية', nav_clips: 'مقاطع', nav_explore: 'الأكثر رواجاً', nav_chat: 'الرسائل والمكالمات', nav_requests: 'طلبات المتابعة', nav_notif: 'الإشعارات', nav_profile: 'الملف والإعدادات', btn_create: 'إنشاء منشور / مقطع' }
+        ar: { nav_home: 'الرئيسية', nav_clips: 'مقاطع', nav_explore: 'الأكثر رواجاً', nav_chat: 'الرسائل والمكالمات', nav_requests: 'طلبات المتابعة', nav_notif: 'الإشعارات', nav_profile: 'الملف والإعدادات', btn_create: 'إنشاء منشور / مقطع' },
+        es: { nav_home: 'Inicio', nav_clips: 'Clips', nav_explore: 'Explorar Viral', nav_chat: 'Mensajes y Llamadas', nav_requests: 'Solicitudes', nav_notif: 'Notificaciones', nav_profile: 'Perfil y Ajustes', btn_create: 'CREAR POST / CLIP' },
+        fr: { nav_home: 'Accueil', nav_clips: 'Clips', nav_explore: 'Explorer Viral', nav_chat: 'Messages & Appels', nav_requests: 'Demandes de suivi', nav_notif: 'Notifications', nav_profile: 'Profil & Réglages', btn_create: 'CRÉER POST / CLIP' },
+        tr: { nav_home: 'Ana Sayfa', nav_clips: 'Klipler', nav_explore: 'Popüler Keşfet', nav_chat: 'Mesajlar ve Aramalar', nav_requests: 'Takip İstekleri', nav_notif: 'Bildirimler', nav_profile: 'Profil ve Ayarlar', btn_create: 'GÖNDERİ / KLİP OLUŞTUR' },
+        ja: { nav_home: 'ホーム', nav_clips: 'クリップ', nav_explore: 'トレンド探索', nav_chat: 'チャット・通話', nav_requests: 'フォローリクエスト', nav_notif: '通知', nav_profile: 'プロフィール・設定', btn_create: '投稿 / クリップ作成' },
+        ko: { nav_home: '홈', nav_clips: '클립', nav_explore: '인기 탐색', nav_chat: '메시지 및 통화', nav_requests: '팔로우 요청', nav_notif: '알림', nav_profile: '프로필 및 설정', btn_create: '게시물 / 클립 만들기' }
     };
 
     const MUSIC_LIBRARY = [
@@ -1427,11 +1458,51 @@
     let launcherCallMode = 'voice';
     let tempAvatarChoice = 'bird';
     let currentViewportMode = 'auto';
+    let gdmCallHistory = [];
+    let gdmDrafts = [];
+
+    function gdmEl(id) { return document.getElementById(id) || null; }
+    function gdmEsc(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function saveFullGdmState() {
+        try {
+            localStorage.setItem(GDM_PERSIST_KEY, JSON.stringify({
+                appState,
+                modules: GDM_FEATURE_MODULES,
+                callHistory: gdmCallHistory,
+                drafts: gdmDrafts
+            }));
+        } catch (_) {}
+    }
+
+    function restoreFullGdmState() {
+        try {
+            const raw = localStorage.getItem(GDM_PERSIST_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.appState) {
+                Object.assign(appState, parsed.appState);
+                if (parsed.appState.profile) appState.profile = Object.assign({}, appState.profile, parsed.appState.profile);
+            }
+            if (Array.isArray(parsed.callHistory)) gdmCallHistory = parsed.callHistory;
+            if (Array.isArray(parsed.drafts)) gdmDrafts = parsed.drafts;
+            if (Array.isArray(parsed.modules) && parsed.modules.length) {
+                GDM_FEATURE_MODULES.splice(0, GDM_FEATURE_MODULES.length, ...parsed.modules);
+            }
+        } catch (_) {}
+    }
 
     function injectGdmConstellationLogos() {
-        const tpl = document.getElementById('gdm-constellation-logo-tpl');
+        const tpl = gdmEl('gdm-constellation-logo-tpl');
         if (!tpl) return;
-        const splashSlot = document.getElementById('splash-logo-slot');
+        const splashSlot = gdmEl('splash-logo-slot');
         if (splashSlot) splashSlot.innerHTML = tpl.innerHTML;
         document.querySelectorAll('.hdr-logo-slot, .rail-logo-slot, .prof-logo-slot').forEach(slot => {
             slot.innerHTML = tpl.innerHTML;
@@ -1440,16 +1511,19 @@
 
     function openSplashFromUI() {
         showOnboardingStep('splash');
-        document.getElementById('onboarding-gate').classList.remove('hidden');
+        gdmEl('onboarding-gate')?.classList.remove('hidden');
     }
 
-    function initGdmApp() {
+    function renderAllUI() {
         injectGdmConstellationLogos();
-        setupWebManifestAndServiceWorker();
         renderLanguageOptions();
+        applyLanguage(appState.language || 'en');
         renderFeatureModules();
         updateSavedAccountBanner();
         updateFollowRequestsBadge();
+        updateProfileMetaDisplay();
+        updateNotifUnreadBadge();
+        updateBlockedUI();
         renderStories();
         renderHomeFeed();
         renderExploreHub();
@@ -1458,14 +1532,17 @@
         renderChatList();
         renderProfileGrid();
         renderProfileFollowingList();
-        updateProfileMetaDisplay();
-        updateNotifUnreadBadge();
+    }
+
+    function initGdmApp() {
+        restoreFullGdmState();
+        renderAllUI();
         detectInitialViewportMode();
         setupKeyboardAndTVControls();
 
         if (appState.supabaseUrl && appState.supabaseKey) {
-            const uEl = document.getElementById('sb-url-input');
-            const kEl = document.getElementById('sb-key-input');
+            const uEl = gdmEl('sb-url-input');
+            const kEl = gdmEl('sb-key-input');
             if (uEl) uEl.value = appState.supabaseUrl;
             if (kEl) kEl.value = appState.supabaseKey;
             connectSupabaseCloud(true);
@@ -1477,28 +1554,10 @@
     } else {
         initGdmApp();
     }
-    function setupWebManifestAndServiceWorker() {
-        try {
-            const manifestObj = {
-                name: 'Gdm — Futuristic Social Universe',
-                short_name: 'Gdm',
-                start_url: '.',
-                display: 'standalone',
-                background_color: '#050814',
-                theme_color: '#00f2fe',
-                categories: ['social', 'entertainment', 'video']
-            };
-            const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
-            const link = document.createElement('link');
-            link.rel = 'manifest';
-            link.href = URL.createObjectURL(blob);
-            document.head.appendChild(link);
-        } catch (_) {}
-    }
 
     function setCloudStatusUI(connected) {
-        const badge = document.getElementById('cloud-status-badge');
-        const railStatus = document.getElementById('rail-cloud-status');
+        const badge = gdmEl('cloud-status-badge');
+        const railStatus = gdmEl('rail-cloud-status');
         if (badge) {
             badge.textContent = connected ? 'Live 24/7 Connected' : 'Local Demo Mode';
             badge.className = connected ? 'text-[10px] text-emerald-400 font-bold' : 'text-[10px] text-amber-300';
@@ -1510,8 +1569,8 @@
     }
 
     async function connectSupabaseCloud(silent = false) {
-        const url = (document.getElementById('sb-url-input')?.value || appState.supabaseUrl || '').trim();
-        const key = (document.getElementById('sb-key-input')?.value || appState.supabaseKey || '').trim();
+        const url = (gdmEl('sb-url-input')?.value || appState.supabaseUrl || '').trim();
+        const key = (gdmEl('sb-key-input')?.value || appState.supabaseKey || '').trim();
         if (!url || !key || !window.supabase) {
             if (!silent) showToast('Enter Supabase Project URL and Anon Key.');
             return;
@@ -1522,6 +1581,7 @@
             appState.supabaseKey = key;
             localStorage.setItem('gdm_sb_url', url);
             localStorage.setItem('gdm_sb_key', key);
+            saveFullGdmState();
             setCloudStatusUI(true);
             await syncLiveFromSupabase();
             if (!silent) showToast('Connected to Gdm Global Cloud!');
@@ -1554,11 +1614,7 @@
                     liked: false,
                     comments: []
                 }));
-                renderHomeFeed();
-                renderExploreHub();
-                renderProfileGrid();
             }
-
             const { data: liveClips } = await sbClient.from('clips').select('*').order('created_at', { ascending: false }).limit(40);
             if (liveClips && liveClips.length) {
                 appState.clips = liveClips.map(c => ({
@@ -1578,11 +1634,7 @@
                     liked: false,
                     comments: []
                 }));
-                renderClipViewport();
-                renderExploreHub();
-                renderProfileGrid();
             }
-
             const { data: liveStories } = await sbClient.from('stories').select('*').order('created_at', { ascending: false }).limit(30);
             if (liveStories && liveStories.length) {
                 appState.stories = liveStories.map(s => ({
@@ -1595,8 +1647,9 @@
                     likes: s.likes || 0,
                     liked: false
                 }));
-                renderStories();
             }
+            renderAllUI();
+            saveFullGdmState();
             showToast('Synced latest global posts, clips & stories!');
         } catch (_) {}
     }
@@ -1610,9 +1663,7 @@
             if (error) return null;
             const { data } = sbClient.storage.from('gdm-media').getPublicUrl(path);
             return data?.publicUrl || null;
-        } catch (_) {
-            return null;
-        }
+        } catch (_) { return null; }
     }
 
     async function saveProfileToSupabase() {
@@ -1632,14 +1683,13 @@
 
     function showOnboardingStep(step) {
         ['splash', 'language', 'account'].forEach(s => {
-            const el = document.getElementById(`ob-step-${s}`);
-            if (el) el.classList.toggle('hidden', s !== step);
+            gdmEl(`ob-step-${s}`)?.classList.toggle('hidden', s !== step);
         });
     }
 
     function updateSavedAccountBanner() {
-        const banner = document.getElementById('returning-account-banner');
-        const summary = document.getElementById('saved-account-summary');
+        const banner = gdmEl('returning-account-banner');
+        const summary = gdmEl('saved-account-summary');
         if (!banner || !summary) return;
         if (appState.hasSavedAccount) {
             banner.classList.remove('hidden');
@@ -1652,12 +1702,12 @@
     function proceedFromSplash() { showOnboardingStep('language'); }
 
     function quickLoginSavedAccount() {
-        document.getElementById('onboarding-gate').classList.add('hidden');
+        gdmEl('onboarding-gate')?.classList.add('hidden');
         showToast(`Welcome back, ${appState.profile.name}!`);
     }
 
     function renderLanguageOptions() {
-        const grid = document.getElementById('language-options-grid');
+        const grid = gdmEl('language-options-grid');
         if (!grid) return;
         grid.innerHTML = LANGUAGES.map(lang => {
             const active = appState.language === lang.code;
@@ -1674,6 +1724,7 @@
         appState.language = code;
         applyLanguage(code);
         renderLanguageOptions();
+        saveFullGdmState();
     }
 
     function confirmLanguageAndRouteAccount() {
@@ -1682,25 +1733,21 @@
     }
 
     function setAuthMode(mode) {
-        const createBtn = document.getElementById('auth-tab-create');
-        const loginBtn = document.getElementById('auth-tab-login');
-        const createForm = document.getElementById('auth-create-form');
-        const loginForm = document.getElementById('auth-login-form');
-
-        createBtn.className = mode === 'create' ? 'py-2 rounded-xl bg-cyan-400 text-slate-950 font-bold text-xs' : 'py-2 rounded-xl text-slate-300 font-semibold text-xs';
-        loginBtn.className = mode === 'login' ? 'py-2 rounded-xl bg-cyan-400 text-slate-950 font-bold text-xs' : 'py-2 rounded-xl text-slate-300 font-semibold text-xs';
-
-        createForm.classList.toggle('hidden', mode !== 'create');
-        loginForm.classList.toggle('hidden', mode !== 'login');
+        const createBtn = gdmEl('auth-tab-create');
+        const loginBtn = gdmEl('auth-tab-login');
+        if (createBtn) createBtn.className = mode === 'create' ? 'py-2 rounded-xl bg-cyan-400 text-slate-950 font-bold text-xs' : 'py-2 rounded-xl text-slate-300 font-semibold text-xs';
+        if (loginBtn) loginBtn.className = mode === 'login' ? 'py-2 rounded-xl bg-cyan-400 text-slate-950 font-bold text-xs' : 'py-2 rounded-xl text-slate-300 font-semibold text-xs';
+        gdmEl('auth-create-form')?.classList.toggle('hidden', mode !== 'create');
+        gdmEl('auth-login-form')?.classList.toggle('hidden', mode !== 'login');
     }
 
     function completeAccountCreation() {
-        const name = document.getElementById('reg-name').value.trim() || 'Gdm Explorer';
-        let handle = document.getElementById('reg-handle').value.trim() || '@goku_gdm';
+        const name = (gdmEl('reg-name')?.value || '').trim() || 'Gdm Explorer';
+        let handle = (gdmEl('reg-handle')?.value || '').trim() || '@goku_gdm';
         if (!handle.startsWith('@')) handle = '@' + handle;
-        const gender = document.getElementById('reg-gender').value;
-        const age = parseInt(document.getElementById('reg-age').value, 10) || 22;
-        const pwd = document.getElementById('reg-password').value.trim();
+        const gender = gdmEl('reg-gender')?.value || 'Male';
+        const age = parseInt(gdmEl('reg-age')?.value, 10) || 22;
+        const pwd = (gdmEl('reg-password')?.value || '').trim();
 
         if (!pwd || pwd.length < 4) {
             showToast('Please enter a password (at least 4 characters).');
@@ -1714,38 +1761,40 @@
         appState.profile.password = '•'.repeat(pwd.length);
         appState.hasSavedAccount = true;
 
-        document.getElementById('profile-display-name').textContent = name;
-        document.getElementById('profile-header-handle').textContent = handle;
+        if (gdmEl('profile-display-name')) gdmEl('profile-display-name').textContent = name;
+        if (gdmEl('profile-header-handle')) gdmEl('profile-header-handle').textContent = handle;
         updateProfileMetaDisplay();
         updateSavedAccountBanner();
         saveProfileToSupabase();
+        saveFullGdmState();
 
-        document.getElementById('onboarding-gate').classList.add('hidden');
+        gdmEl('onboarding-gate')?.classList.add('hidden');
         logActivityNotification('social', `created Gdm account (${gender}, Age ${age})`, 'profile');
         showToast(`Account ready for ${name}!`);
     }
 
     function loginExistingAccount() {
-        let handle = document.getElementById('login-handle').value.trim() || appState.profile.handle;
+        let handle = (gdmEl('login-handle')?.value || '').trim() || appState.profile.handle;
         if (!handle.startsWith('@')) handle = '@' + handle;
-        const pwd = document.getElementById('login-password').value.trim();
+        const pwd = (gdmEl('login-password')?.value || '').trim();
         if (!pwd) {
             showToast('Enter your password to login.');
             return;
         }
         appState.profile.handle = handle;
-        document.getElementById('profile-header-handle').textContent = handle;
-        document.getElementById('onboarding-gate').classList.add('hidden');
+        if (gdmEl('profile-header-handle')) gdmEl('profile-header-handle').textContent = handle;
+        saveFullGdmState();
+        gdmEl('onboarding-gate')?.classList.add('hidden');
         showToast(`Logged in as ${handle}`);
     }
 
-    function skipOnboardingToApp() { document.getElementById('onboarding-gate').classList.add('hidden'); }
+    function skipOnboardingToApp() { gdmEl('onboarding-gate')?.classList.add('hidden'); }
 
     function logoutToOnboarding() {
         closeSettingsModal();
         setAuthMode('login');
         showOnboardingStep('splash');
-        document.getElementById('onboarding-gate').classList.remove('hidden');
+        gdmEl('onboarding-gate')?.classList.remove('hidden');
         showToast('Logged out — saved account ready for quick login');
     }
 
@@ -1756,13 +1805,13 @@
             const key = el.getAttribute('data-i18n');
             if (dict[key]) el.textContent = dict[key];
         });
-        const sel = document.getElementById('settings-lang-select');
+        const sel = gdmEl('settings-lang-select');
         if (sel) sel.value = code;
         updateProfileMetaDisplay();
     }
 
     function updateProfileMetaDisplay() {
-        const metaEl = document.getElementById('profile-meta-text');
+        const metaEl = gdmEl('profile-meta-text');
         if (!metaEl) return;
         const langObj = LANGUAGES.find(l => l.code === appState.language) || LANGUAGES[0];
         metaEl.textContent = `${appState.profile.gender} • Age ${appState.profile.age} • ${langObj.label}`;
@@ -1770,17 +1819,17 @@
 
     function openDeleteAccountModal() {
         closeSettingsModal();
-        const lbl = document.getElementById('delete-acc-target-label');
+        const lbl = gdmEl('delete-acc-target-label');
         if (lbl) lbl.textContent = `${appState.profile.name} (${appState.profile.handle})`;
-        const inp = document.getElementById('delete-confirm-input');
+        const inp = gdmEl('delete-confirm-input');
         if (inp) inp.value = '';
-        document.getElementById('delete-account-modal').classList.remove('hidden');
+        gdmEl('delete-account-modal')?.classList.remove('hidden');
     }
 
-    function closeDeleteAccountModal() { document.getElementById('delete-account-modal').classList.add('hidden'); }
+    function closeDeleteAccountModal() { gdmEl('delete-account-modal')?.classList.add('hidden'); }
 
     async function confirmDeleteAccount() {
-        const typed = (document.getElementById('delete-confirm-input')?.value || '').trim();
+        const typed = (gdmEl('delete-confirm-input')?.value || '').trim();
         if (typed !== 'DELETE') {
             showToast('Type DELETE to confirm account deletion.');
             return;
@@ -1800,30 +1849,32 @@
             avatarType: 'bird',
             avatarUrl: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&q=80'
         };
-        document.getElementById('profile-display-name').textContent = appState.profile.name;
-        document.getElementById('profile-header-handle').textContent = appState.profile.handle;
+        if (gdmEl('profile-display-name')) gdmEl('profile-display-name').textContent = appState.profile.name;
+        if (gdmEl('profile-header-handle')) gdmEl('profile-header-handle').textContent = appState.profile.handle;
         updateSavedAccountBanner();
+        saveFullGdmState();
         closeDeleteAccountModal();
         setAuthMode('create');
         showOnboardingStep('splash');
-        document.getElementById('onboarding-gate').classList.remove('hidden');
+        gdmEl('onboarding-gate')?.classList.remove('hidden');
         showToast('Account deleted.');
     }
 
     function openSettingsModal() {
         renderFeatureModules();
-        document.getElementById('settings-lock-enabled').checked = appState.passcodeLockEnabled;
-        document.getElementById('settings-pin-input').value = appState.passcodePin;
-        document.getElementById('tv-pair-code-display').textContent = appState.tvPairCode;
-        document.getElementById('settings-modal').classList.remove('hidden');
+        if (gdmEl('settings-lock-enabled')) gdmEl('settings-lock-enabled').checked = appState.passcodeLockEnabled;
+        if (gdmEl('settings-pin-input')) gdmEl('settings-pin-input').value = appState.passcodePin;
+        if (gdmEl('tv-pair-code-display')) gdmEl('tv-pair-code-display').textContent = appState.tvPairCode;
+        gdmEl('settings-modal')?.classList.remove('hidden');
     }
 
-    function closeSettingsModal() { document.getElementById('settings-modal').classList.add('hidden'); }
+    function closeSettingsModal() { gdmEl('settings-modal')?.classList.add('hidden'); }
 
     function generateDevicePairCode() {
         const code = String(Math.floor(100000 + Math.random() * 900000));
         appState.tvPairCode = code;
-        document.getElementById('tv-pair-code-display').textContent = code;
+        if (gdmEl('tv-pair-code-display')) gdmEl('tv-pair-code-display').textContent = code;
+        saveFullGdmState();
         showToast(`New 6-digit TV/PC Pair Passcode: ${code}`);
     }
 
@@ -1834,31 +1885,33 @@
 
     function togglePasscodeLockSetting(enabled) {
         appState.passcodeLockEnabled = enabled;
+        saveFullGdmState();
         showToast(enabled ? 'Screen Passcode Lock enabled' : 'Screen Passcode Lock disabled');
     }
 
     function savePasscodePin() {
-        const pin = document.getElementById('settings-pin-input').value.trim();
+        const pin = (gdmEl('settings-pin-input')?.value || '').trim();
         if (pin.length < 4) {
             showToast('PIN must be at least 4 digits');
             return;
         }
         appState.passcodePin = pin;
         appState.passcodeLockEnabled = true;
-        document.getElementById('settings-lock-enabled').checked = true;
+        if (gdmEl('settings-lock-enabled')) gdmEl('settings-lock-enabled').checked = true;
+        saveFullGdmState();
         showToast('Screen Passcode PIN saved!');
     }
 
     function lockAppNow() {
         closeSettingsModal();
-        document.getElementById('unlock-passcode-input').value = '';
-        document.getElementById('passcode-lock-screen').classList.remove('hidden');
+        if (gdmEl('unlock-passcode-input')) gdmEl('unlock-passcode-input').value = '';
+        gdmEl('passcode-lock-screen')?.classList.remove('hidden');
     }
 
     function verifyPasscodeLock() {
-        const entered = document.getElementById('unlock-passcode-input').value.trim();
+        const entered = (gdmEl('unlock-passcode-input')?.value || '').trim();
         if (entered === appState.passcodePin || entered === '0000') {
-            document.getElementById('passcode-lock-screen').classList.add('hidden');
+            gdmEl('passcode-lock-screen')?.classList.add('hidden');
             showToast('Unlocked Gdm');
         } else {
             showToast(`Incorrect PIN (Hint: ${appState.passcodePin})`);
@@ -1866,23 +1919,24 @@
     }
 
     function pushQuickUpdateModule() {
-        const inp = document.getElementById('quick-update-feature-inp');
+        const inp = gdmEl('quick-update-feature-inp');
         const name = (inp?.value || '').trim();
         if (!name) return;
-        GDM_FEATURE_MODULES.unshift({ id: 'mod_' + Date.now(), name, version: 'v4.1', enabled: true });
+        GDM_FEATURE_MODULES.unshift({ id: 'mod_' + Date.now(), name, version: 'v5.1', enabled: true });
         inp.value = '';
         renderFeatureModules();
+        saveFullGdmState();
         showToast(`Added update module: ${name}`);
     }
 
     function renderFeatureModules() {
-        const list = document.getElementById('feature-modules-list');
+        const list = gdmEl('feature-modules-list');
         if (!list) return;
         list.innerHTML = GDM_FEATURE_MODULES.map((m, idx) => `
             <div class="flex items-center justify-between p-2 rounded-xl bg-black/35 border border-white/5 text-xs">
                 <div>
-                    <div class="font-semibold text-white">${m.name}</div>
-                    <div class="text-[10px] text-slate-400">${m.version}</div>
+                    <div class="font-semibold text-white">${gdmEsc(m.name)}</div>
+                    <div class="text-[10px] text-slate-400">${gdmEsc(m.version)}</div>
                 </div>
                 <input type="checkbox" ${m.enabled ? 'checked' : ''} onchange="toggleFeatureModule(${idx}, this.checked)" class="w-4 h-4 accent-cyan-400">
             </div>
@@ -1891,12 +1945,13 @@
 
     function toggleFeatureModule(idx, isEnabled) {
         GDM_FEATURE_MODULES[idx].enabled = isEnabled;
+        saveFullGdmState();
         showToast(`${GDM_FEATURE_MODULES[idx].name}: ${isEnabled ? 'Enabled' : 'Paused'}`);
     }
 
     function detectInitialViewportMode() {
         const w = window.innerWidth;
-        const pill = document.getElementById('header-device-pill');
+        const pill = gdmEl('header-device-pill');
         if (!pill) return;
         if (w >= 1440) pill.textContent = 'Smart TV';
         else if (w >= 768) pill.textContent = 'PC';
@@ -1911,13 +1966,13 @@
         if (mode === 'tv') document.body.classList.add('force-tv');
 
         const labelMap = { phone: 'Phone', pc: 'PC', tv: 'Smart TV' };
-        const pill = document.getElementById('header-device-pill');
+        const pill = gdmEl('header-device-pill');
         if (pill) pill.textContent = labelMap[mode] || 'Auto';
-        const activeLabel = document.getElementById('active-device-label');
+        const activeLabel = gdmEl('active-device-label');
         if (activeLabel) activeLabel.textContent = labelMap[mode] || 'Auto';
 
         ['phone', 'pc', 'tv'].forEach(m => {
-            const btn = document.getElementById(`dev-btn-${m}`);
+            const btn = gdmEl(`dev-btn-${m}`);
             if (!btn) return;
             btn.className = m === mode
                 ? 'py-1.5 rounded-lg bg-cyan-400 text-slate-950 text-[10px] font-bold'
@@ -1956,8 +2011,10 @@
     }
 
     function showToast(msg) {
-        const toast = document.getElementById('toast');
-        document.getElementById('toast-msg').textContent = msg;
+        const toast = gdmEl('toast');
+        const msgEl = gdmEl('toast-msg');
+        if (!toast || !msgEl) return;
+        msgEl.textContent = msg;
         toast.classList.remove('hidden');
         clearTimeout(window._toastTimeout);
         window._toastTimeout = setTimeout(() => toast.classList.add('hidden'), 2600);
@@ -1977,13 +2034,12 @@
             targetId
         });
         updateNotifUnreadBadge();
+        saveFullGdmState();
     }
 
     function updateNotifUnreadBadge() {
         const count = appState.notifications.filter(n => n.unread).length;
-        const badge = document.getElementById('notif-unread-badge');
-        const railBadge = document.getElementById('rail-notif-badge');
-        [badge, railBadge].forEach(el => {
+        [gdmEl('notif-unread-badge'), gdmEl('rail-notif-badge')].forEach(el => {
             if (!el) return;
             if (count > 0) {
                 el.textContent = count > 9 ? '9+' : count;
@@ -1996,25 +2052,20 @@
 
     function updateFollowRequestsBadge() {
         const cnt = appState.followRequests.length;
-        const rBadge = document.getElementById('rail-req-badge');
-        const hBadge = document.getElementById('hdr-req-count');
-        const pBadge = document.getElementById('prof-req-badge');
-        const iBadge = document.getElementById('inline-req-count');
-        if (rBadge) rBadge.textContent = cnt;
-        if (hBadge) hBadge.textContent = cnt;
-        if (pBadge) pBadge.textContent = cnt;
-        if (iBadge) iBadge.textContent = cnt;
+        [gdmEl('rail-req-badge'), gdmEl('hdr-req-count'), gdmEl('prof-req-badge'), gdmEl('inline-req-count')].forEach(el => {
+            if (el) el.textContent = cnt;
+        });
     }
 
     function openFollowRequestsModal() {
         renderFollowRequestsList();
-        document.getElementById('follow-requests-modal').classList.remove('hidden');
+        gdmEl('follow-requests-modal')?.classList.remove('hidden');
     }
 
-    function closeFollowRequestsModal() { document.getElementById('follow-requests-modal').classList.add('hidden'); }
+    function closeFollowRequestsModal() { gdmEl('follow-requests-modal')?.classList.add('hidden'); }
 
     function renderFollowRequestsList() {
-        const box = document.getElementById('follow-requests-container');
+        const box = gdmEl('follow-requests-container');
         if (!box) return;
         if (appState.followRequests.length === 0) {
             box.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No pending follow requests.</div>`;
@@ -2023,8 +2074,8 @@
         box.innerHTML = appState.followRequests.map(req => `
             <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
                 <div>
-                    <div class="text-xs font-bold text-white">${req.name} <span class="text-cyan-300 font-normal">${req.handle}</span></div>
-                    <div class="text-[10px] text-slate-400">${req.note}</div>
+                    <div class="text-xs font-bold text-white">${gdmEsc(req.name)} <span class="text-cyan-300 font-normal">${gdmEsc(req.handle)}</span></div>
+                    <div class="text-[10px] text-slate-400">${gdmEsc(req.note)}</div>
                 </div>
                 <div class="flex gap-1.5 shrink-0">
                     <button type="button" onclick="acceptFollowRequest('${req.id}')" class="px-2.5 py-1 rounded-xl bg-emerald-500 text-slate-950 font-bold text-[11px]">Accept</button>
@@ -2041,9 +2092,10 @@
         if (!appState.followedUsers.includes(req.name)) appState.followedUsers.push(req.name);
         appState.followRequests.splice(idx, 1);
         updateFollowRequestsBadge();
-        document.getElementById('stat-following').textContent = appState.followedUsers.length;
+        if (gdmEl('stat-following')) gdmEl('stat-following').textContent = appState.followedUsers.length;
         renderFollowRequestsList();
         renderProfileFollowingList();
+        saveFullGdmState();
         logActivityNotification('social', `accepted follow request from ${req.name}`, 'profile');
         showToast(`Accepted ${req.name}`);
     }
@@ -2052,11 +2104,12 @@
         appState.followRequests = appState.followRequests.filter(r => r.id !== reqId);
         updateFollowRequestsBadge();
         renderFollowRequestsList();
+        saveFullGdmState();
         showToast('Follow request declined');
     }
 
     function renderProfileFollowingList() {
-        const box = document.getElementById('profile-following-list');
+        const box = gdmEl('profile-following-list');
         if (!box) return;
         const list = appState.followedUsers.filter(u => !appState.blockedUsers.includes(u));
         if (list.length === 0) {
@@ -2065,25 +2118,25 @@
         }
         box.innerHTML = list.map(u => `
             <div class="flex items-center justify-between p-2 rounded-xl bg-white/5 text-xs">
-                <span class="font-semibold text-white">${u}</span>
-                <button type="button" onclick="toggleFollow('${u}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-200 text-[10px] font-bold">Unfollow</button>
+                <span class="font-semibold text-white">${gdmEsc(u)}</span>
+                <button type="button" onclick="toggleFollow('${gdmEsc(u)}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-200 text-[10px] font-bold">Unfollow</button>
             </div>
         `).join('');
     }
 
     function openNotificationsCenter() {
         renderNotificationsHistory();
-        document.getElementById('notifications-modal').classList.remove('hidden');
+        gdmEl('notifications-modal')?.classList.remove('hidden');
     }
 
-    function closeNotificationsCenter() { document.getElementById('notifications-modal').classList.add('hidden'); }
+    function closeNotificationsCenter() { gdmEl('notifications-modal')?.classList.add('hidden'); }
 
     function setNotificationFilter(filterKey) {
         appState.notifFilter = filterKey;
         document.querySelectorAll('.nfilter-btn').forEach(btn => {
             btn.className = 'nfilter-btn px-3 py-1 rounded-full text-[11px] font-semibold glass-panel text-slate-300 shrink-0';
         });
-        const activeBtn = document.getElementById(`nfilter-${filterKey}`);
+        const activeBtn = gdmEl(`nfilter-${filterKey}`);
         if (activeBtn) activeBtn.className = 'nfilter-btn px-3 py-1 rounded-full text-[11px] font-bold bg-cyan-400 text-slate-950 shrink-0';
         renderNotificationsHistory();
     }
@@ -2092,6 +2145,7 @@
         appState.notifications.forEach(n => n.unread = false);
         updateNotifUnreadBadge();
         renderNotificationsHistory();
+        saveFullGdmState();
         showToast('All notifications marked as read');
     }
 
@@ -2100,6 +2154,7 @@
         if (!notif) return;
         notif.unread = false;
         updateNotifUnreadBadge();
+        saveFullGdmState();
         closeNotificationsCenter();
 
         if (notif.targetType === 'clip') {
@@ -2119,7 +2174,7 @@
     }
 
     function renderNotificationsHistory() {
-        const container = document.getElementById('notifications-history-list');
+        const container = gdmEl('notifications-history-list');
         if (!container) return;
 
         let list = [...appState.notifications];
@@ -2135,7 +2190,6 @@
 
         const bucketOrder = ['Today', 'This Week', 'Earlier This Month', 'Older Archive'];
         let html = '';
-
         bucketOrder.forEach(bucketName => {
             const items = list.filter(n => n.bucket === bucketName);
             if (items.length === 0) return;
@@ -2149,10 +2203,10 @@
                         ${items.map(n => `
                             <div onclick="handleNotificationClick('${n.id}')" class="cyber-card rounded-2xl p-3 flex items-center justify-between gap-2.5 cursor-pointer hover:border-cyan-400/50 transition ${n.unread ? 'border-cyan-400/45 bg-cyan-500/5' : 'opacity-90'}">
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <img src="${n.avatar}" class="w-10 h-10 rounded-full object-cover border border-white/15 shrink-0" alt="">
+                                    <img src="${gdmEsc(n.avatar)}" class="w-10 h-10 rounded-full object-cover border border-white/15 shrink-0" alt="">
                                     <div class="min-w-0">
-                                        <p class="text-xs text-slate-200 leading-snug"><strong class="text-white">${n.user}</strong> ${n.action}</p>
-                                        <span class="text-[10px] text-slate-400 mt-0.5 inline-block">${n.time}</span>
+                                        <p class="text-xs text-slate-200 leading-snug"><strong class="text-white">${gdmEsc(n.user)}</strong> ${gdmEsc(n.action)}</p>
+                                        <span class="text-[10px] text-slate-400 mt-0.5 inline-block">${gdmEsc(n.time)}</span>
                                     </div>
                                 </div>
                                 ${n.unread ? '<span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shrink-0"></span>' : '<span class="text-[10px] text-slate-500">›</span>'}
@@ -2168,15 +2222,14 @@
     function switchTab(tabName) {
         appState.currentTab = tabName;
         document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
-        const target = document.getElementById(`tab-${tabName}`);
-        if (target) target.classList.remove('hidden');
+        gdmEl(`tab-${tabName}`)?.classList.remove('hidden');
 
         document.querySelectorAll('.nav-btn').forEach(btn => {
             btn.classList.remove('text-cyan-400');
             btn.classList.add('text-slate-400');
         });
         const navKey = tabName === 'explore' ? 'home' : tabName;
-        const activeNav = document.getElementById(`nav-${navKey}`);
+        const activeNav = gdmEl(`nav-${navKey}`);
         if (activeNav) {
             activeNav.classList.remove('text-slate-400');
             activeNav.classList.add('text-cyan-400');
@@ -2185,7 +2238,7 @@
         document.querySelectorAll('.rail-btn').forEach(btn => {
             btn.className = 'rail-btn w-full px-3.5 py-2.5 rounded-2xl text-slate-300 hover:bg-white/5 hover:text-white font-medium text-sm flex items-center justify-between transition';
         });
-        const activeRail = document.getElementById(`rail-${tabName}`);
+        const activeRail = gdmEl(`rail-${tabName}`);
         if (activeRail) {
             activeRail.className = 'rail-btn w-full px-3.5 py-2.5 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-semibold text-sm flex items-center justify-between transition';
         }
@@ -2202,8 +2255,8 @@
     }
 
     function renderStories() {
-        const container = document.getElementById('stories-list');
-        const countLabel = document.getElementById('stories-count-label');
+        const container = gdmEl('stories-list');
+        const countLabel = gdmEl('stories-count-label');
         if (!container) return;
 
         const visibleStories = appState.stories.filter(st => !appState.blockedUsers.includes(st.user));
@@ -2223,10 +2276,10 @@
             html += `
                 <div onclick="openStoryViewer(${realIdx})" class="flex flex-col items-center gap-1.5 shrink-0 cursor-pointer relative">
                     <div class="w-[60px] h-[60px] rounded-full neon-ring relative">
-                        <img src="${st.avatar}" class="w-full h-full rounded-full object-cover border-2 border-[#050814]" alt="${st.user}">
+                        <img src="${gdmEsc(st.avatar)}" class="w-full h-full rounded-full object-cover border-2 border-[#050814]" alt="${gdmEsc(st.user)}">
                         <span class="absolute -bottom-1 right-0 w-4 h-4 rounded-full bg-[#0b1124] border border-cyan-400/50 flex items-center justify-center text-[8px] text-cyan-300">🎵</span>
                     </div>
-                    <span class="text-[11px] text-slate-200 max-w-[64px] truncate">${st.user}</span>
+                    <span class="text-[11px] text-slate-200 max-w-[64px] truncate">${gdmEsc(st.user)}</span>
                 </div>
             `;
         });
@@ -2238,21 +2291,23 @@
         const st = appState.stories[index];
         if (!st) return;
 
-        document.getElementById('sv-avatar').src = st.avatar;
-        document.getElementById('sv-username').textContent = `${st.user} (${index + 1}/${appState.stories.length})`;
-        document.getElementById('sv-song').textContent = `🎵 ${st.song}`;
-        document.getElementById('sv-image').src = st.image;
-        document.getElementById('sv-caption').textContent = st.caption;
+        if (gdmEl('sv-avatar')) gdmEl('sv-avatar').src = st.avatar;
+        if (gdmEl('sv-username')) gdmEl('sv-username').textContent = `${st.user} (${index + 1}/${appState.stories.length})`;
+        if (gdmEl('sv-song')) gdmEl('sv-song').textContent = `🎵 ${st.song}`;
+        if (gdmEl('sv-image')) gdmEl('sv-image').src = st.image;
+        if (gdmEl('sv-caption')) gdmEl('sv-caption').textContent = st.caption;
         updateStoryLikeUI();
 
-        const bars = document.getElementById('story-progress-bars');
-        bars.innerHTML = appState.stories.map((_, i) => `
-            <div class="flex-1 h-1 rounded-full bg-white/25 overflow-hidden">
-                <div class="h-full bg-cyan-400 ${i <= index ? 'w-full' : 'w-0'}"></div>
-            </div>
-        `).join('');
+        const bars = gdmEl('story-progress-bars');
+        if (bars) {
+            bars.innerHTML = appState.stories.map((_, i) => `
+                <div class="flex-1 h-1 rounded-full bg-white/25 overflow-hidden">
+                    <div class="h-full bg-cyan-400 ${i <= index ? 'w-full' : 'w-0'}"></div>
+                </div>
+            `).join('');
+        }
 
-        document.getElementById('story-viewer-modal').classList.remove('hidden');
+        gdmEl('story-viewer-modal')?.classList.remove('hidden');
         clearTimeout(storyTimer);
         storyTimer = setTimeout(() => nextStorySlide(), 5000);
     }
@@ -2265,8 +2320,8 @@
     function updateStoryLikeUI() {
         const st = appState.stories[currentStoryIdx];
         if (!st) return;
-        document.getElementById('sv-like-count').textContent = st.likes;
-        document.getElementById('sv-like-icon').textContent = st.liked ? '❤️' : '🤍';
+        if (gdmEl('sv-like-count')) gdmEl('sv-like-count').textContent = st.likes;
+        if (gdmEl('sv-like-icon')) gdmEl('sv-like-icon').textContent = st.liked ? '❤️' : '🤍';
     }
 
     function toggleStoryLike() {
@@ -2275,16 +2330,19 @@
         st.liked = !st.liked;
         st.likes += st.liked ? 1 : -1;
         updateStoryLikeUI();
+        saveFullGdmState();
 
         if (st.liked) {
-            const canvas = document.getElementById('sv-canvas');
-            const heart = document.createElement('div');
-            heart.className = 'floating-heart text-4xl';
-            heart.style.left = (42 + Math.random() * 16) + '%';
-            heart.style.bottom = '18%';
-            heart.textContent = '❤️';
-            canvas.appendChild(heart);
-            setTimeout(() => heart.remove(), 1050);
+            const canvas = gdmEl('sv-canvas');
+            if (canvas) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart text-4xl';
+                heart.style.left = (42 + Math.random() * 16) + '%';
+                heart.style.bottom = '18%';
+                heart.textContent = '❤️';
+                canvas.appendChild(heart);
+                setTimeout(() => heart.remove(), 1050);
+            }
             logActivityNotification('engagement', `liked ${st.user}'s Story ❤️`, 'story', String(currentStoryIdx));
             showToast(`Liked ${st.user}'s story ❤️`);
         }
@@ -2298,7 +2356,7 @@
 
     function closeStoryViewer() {
         clearTimeout(storyTimer);
-        document.getElementById('story-viewer-modal').classList.add('hidden');
+        gdmEl('story-viewer-modal')?.classList.add('hidden');
     }
 
     function sendStoryQuickReaction(reactionText) {
@@ -2307,8 +2365,8 @@
     }
 
     function sendStoryReply() {
-        const input = document.getElementById('sv-reply-input');
-        const text = input.value.trim();
+        const input = gdmEl('sv-reply-input');
+        const text = (input?.value || '').trim();
         if (!text) return;
         deliverStoryReplyToDM(appState.stories[currentStoryIdx], text);
         input.value = '';
@@ -2323,27 +2381,24 @@
         }
         chat.messages.push({ sender: 'me', storyReplyBadge: storyObj.caption, text: replyText, time: 'Just now' });
         renderChatList();
+        saveFullGdmState();
         logActivityNotification('social', `replied "${replyText}" to ${storyObj.user}'s Story`, 'chat', chat.id);
         showToast(`Sent story reply to ${storyObj.user}'s DM!`);
     }
 
     function setFeedFilter(type) {
         appState.feedFilter = type;
-        const fyBtn = document.getElementById('filter-foryou');
-        const flBtn = document.getElementById('filter-following');
-        fyBtn.className = type === 'foryou'
-            ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-md'
-            : 'px-3.5 py-1.5 rounded-full text-xs font-semibold glass-panel text-slate-300 hover:text-white';
-        flBtn.className = type === 'following'
-            ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-md'
-            : 'px-3.5 py-1.5 rounded-full text-xs font-semibold glass-panel text-slate-300 hover:text-white';
+        const fyBtn = gdmEl('filter-foryou');
+        const flBtn = gdmEl('filter-following');
+        if (fyBtn) fyBtn.className = type === 'foryou' ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-md' : 'px-3.5 py-1.5 rounded-full text-xs font-semibold glass-panel text-slate-300 hover:text-white';
+        if (flBtn) flBtn.className = type === 'following' ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-md' : 'px-3.5 py-1.5 rounded-full text-xs font-semibold glass-panel text-slate-300 hover:text-white';
         renderHomeFeed();
     }
 
-    function toggleSearchBar() { document.getElementById('home-search-bar').classList.toggle('hidden'); }
+    function toggleSearchBar() { gdmEl('home-search-bar')?.classList.toggle('hidden'); }
 
     function filterFeedBySearch(q) {
-        appState.searchQuery = q.toLowerCase();
+        appState.searchQuery = (q || '').toLowerCase();
         renderHomeFeed();
     }
 
@@ -2361,10 +2416,11 @@
             appState.followedUsers.splice(idx, 1);
             showToast(`Unfollowed ${username}`);
         }
-        document.getElementById('stat-following').textContent = appState.followedUsers.length;
+        if (gdmEl('stat-following')) gdmEl('stat-following').textContent = appState.followedUsers.length;
         renderHomeFeed();
         renderClipViewport();
         renderProfileFollowingList();
+        saveFullGdmState();
     }
 
     async function togglePostLike(postId) {
@@ -2375,13 +2431,14 @@
         if (post.liked) logActivityNotification('engagement', `liked ${post.user}'s Post ❤️`, 'post', post.id);
         renderHomeFeed();
         renderExploreHub();
+        saveFullGdmState();
         if (sbClient) {
             try { await sbClient.from('posts').update({ likes: post.likes }).eq('id', post.id); } catch (_) {}
         }
     }
 
     function renderHomeFeed() {
-        const container = document.getElementById('home-feed-container');
+        const container = gdmEl('home-feed-container');
         if (!container) return;
         let filtered = appState.posts.filter(p => !appState.blockedUsers.includes(p.user));
 
@@ -2409,42 +2466,42 @@
             const rankBadge = idx === 0
                 ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-[9px] font-bold text-amber-300">🔥 #1 Top Engaged</span>`
                 : `<span class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-[9px] font-semibold text-cyan-300">#${idx + 1} Trending</span>`;
-            const collabBadge = post.collab ? `<span class="px-2 py-0.5 rounded-full bg-violet-500/20 border border-violet-400/40 text-[9px] font-bold text-violet-200">🤝 Collab: ${post.collab}</span>` : '';
+            const collabBadge = post.collab ? `<span class="px-2 py-0.5 rounded-full bg-violet-500/20 border border-violet-400/40 text-[9px] font-bold text-violet-200">🤝 Collab: ${gdmEsc(post.collab)}</span>` : '';
 
             return `
             <article class="cyber-card rounded-3xl overflow-hidden">
                 <div class="p-3.5 flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
-                        <img src="${post.avatar}" class="w-9 h-9 rounded-full object-cover border border-cyan-400/40" alt="">
+                        <img src="${gdmEsc(post.avatar)}" class="w-9 h-9 rounded-full object-cover border border-cyan-400/40" alt="">
                         <div>
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="text-xs font-bold text-white">${post.user}</span>
+                                <span class="text-xs font-bold text-white">${gdmEsc(post.user)}</span>
                                 <span class="text-cyan-400 text-[10px]">✔</span>
                                 ${collabBadge}
                             </div>
                             <div class="flex items-center gap-1.5 mt-0.5">
-                                <span class="text-[10px] text-slate-400">${post.time}</span>
+                                <span class="text-[10px] text-slate-400">${gdmEsc(post.time)}</span>
                                 ${rankBadge}
                             </div>
                         </div>
                     </div>
                     <div class="flex items-center gap-1.5">
                         ${!isSelf ? `
-                        <button type="button" onclick="toggleFollow('${post.user}')" class="px-3 py-1 rounded-full text-[11px] font-semibold transition ${isFollowing ? 'bg-white/10 text-slate-300' : 'bg-cyan-500/20 border border-cyan-400/40 text-cyan-300'}">
+                        <button type="button" onclick="toggleFollow('${gdmEsc(post.user)}')" class="px-3 py-1 rounded-full text-[11px] font-semibold transition ${isFollowing ? 'bg-white/10 text-slate-300' : 'bg-cyan-500/20 border border-cyan-400/40 text-cyan-300'}">
                             ${isFollowing ? 'Following' : '+ Follow'}
                         </button>` : ''}
-                        <button type="button" onclick="openReportModal('${post.user}')" class="w-7 h-7 rounded-full hover:bg-white/10 text-slate-400 flex items-center justify-center text-xs">⋮</button>
+                        <button type="button" onclick="openReportModal('${gdmEsc(post.user)}')" class="w-7 h-7 rounded-full hover:bg-white/10 text-slate-400 flex items-center justify-center text-xs">⋮</button>
                     </div>
                 </div>
 
-                <p class="px-3.5 pb-2.5 text-xs text-slate-200 leading-relaxed">${post.caption}</p>
+                <p class="px-3.5 pb-2.5 text-xs text-slate-200 leading-relaxed">${gdmEsc(post.caption)}</p>
 
                 <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden">
                     ${post.isVideo
-                        ? `<video src="${post.image}" class="w-full h-full object-cover ${post.filter || 'filter-normal'}" controls muted loop></video>`
-                        : `<img src="${post.image}" class="w-full h-full object-cover ${post.filter || 'filter-normal'}" alt="Post">`
+                        ? `<video src="${gdmEsc(post.image)}" class="w-full h-full object-cover ${post.filter || 'filter-normal'}" controls muted loop></video>`
+                        : `<img src="${gdmEsc(post.image)}" class="w-full h-full object-cover ${post.filter || 'filter-normal'}" alt="Post">`
                     }
-                    ${post.audioUrl ? `<audio src="${post.audioUrl}" controls class="w-full h-8 bg-black/80"></audio>` : ''}
+                    ${post.audioUrl ? `<audio src="${gdmEsc(post.audioUrl)}" controls class="w-full h-8 bg-black/80"></audio>` : ''}
                     ${post.song ? `
                     <div onclick="this.classList.toggle('paused'); showToast('Toggled music playback')" class="absolute bottom-2.5 left-2.5 px-3 py-1.5 rounded-full bg-black/75 border border-cyan-400/35 flex items-center gap-2 cursor-pointer">
                         <div class="flex items-end gap-0.5 h-3">
@@ -2452,7 +2509,7 @@
                             <span class="eq-bar"></span>
                             <span class="eq-bar"></span>
                         </div>
-                        <span class="text-[10px] font-medium text-cyan-200 truncate max-w-[190px]">${post.song}</span>
+                        <span class="text-[10px] font-medium text-cyan-200 truncate max-w-[190px]">${gdmEsc(post.song)}</span>
                     </div>` : ''}
                 </div>
 
@@ -2466,7 +2523,7 @@
                             <span>💬</span>
                             <span>${post.comments.length}</span>
                         </button>
-                        <button type="button" onclick="shareContentToDM('${post.user}', '${post.caption.replace(/'/g, '')}')" class="flex items-center gap-1.5 text-xs text-slate-300 hover:text-violet-400">
+                        <button type="button" onclick="shareContentToDM('${gdmEsc(post.user)}', '${gdmEsc(post.caption.slice(0, 45))}')" class="flex items-center gap-1.5 text-xs text-slate-300 hover:text-violet-400">
                             <span>➤</span>
                             <span>Share</span>
                         </button>
@@ -2483,15 +2540,15 @@
         document.querySelectorAll('.exp-cat-btn').forEach(btn => {
             btn.className = 'exp-cat-btn px-3 py-1 rounded-full text-[11px] font-semibold glass-panel text-slate-300 shrink-0';
         });
-        const activeBtn = document.getElementById(`exp-cat-${cat}`);
+        const activeBtn = gdmEl(`exp-cat-${cat}`);
         if (activeBtn) activeBtn.className = 'exp-cat-btn px-3 py-1 rounded-full text-[11px] font-bold bg-cyan-400 text-slate-950 shrink-0';
         renderExploreHub();
     }
 
     function renderExploreHub() {
-        const container = document.getElementById('explore-content-container');
+        const container = gdmEl('explore-content-container');
         if (!container) return;
-        const query = (document.getElementById('explore-search-input')?.value || '').toLowerCase();
+        const query = (gdmEl('explore-search-input')?.value || '').toLowerCase();
 
         let combined = [
             ...appState.clips.map(c => ({ ...c, contentType: 'clip' })),
@@ -2528,17 +2585,17 @@
                 </div>
                 <div onclick="openExploreItem('${topSpotlight.contentType}', '${topSpotlight.id}')" class="relative h-52 bg-slate-900 cursor-pointer overflow-hidden">
                     ${topSpotlight.isVideo
-                        ? `<video src="${topSpotlight.image}" class="w-full h-full object-cover ${topSpotlight.filter || 'filter-normal'}" muted loop autoplay playsinline></video>`
-                        : `<img src="${topSpotlight.image}" class="w-full h-full object-cover ${topSpotlight.filter || 'filter-normal'}" alt="">`
+                        ? `<video src="${gdmEsc(topSpotlight.image)}" class="w-full h-full object-cover ${topSpotlight.filter || 'filter-normal'}" muted loop autoplay playsinline></video>`
+                        : `<img src="${gdmEsc(topSpotlight.image)}" class="w-full h-full object-cover ${topSpotlight.filter || 'filter-normal'}" alt="">`
                     }
                     <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                     <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-black/70 border border-white/15 text-[10px] font-bold text-white uppercase">
-                        ${topSpotlight.contentType === 'clip' ? `▶ ${topSpotlight.duration || 'Clip'}` : '🖼️ Post'}
+                        ${topSpotlight.contentType === 'clip' ? `▶ ${gdmEsc(topSpotlight.duration || 'Clip')}` : '🖼️ Post'}
                     </span>
                     <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between">
                         <div>
-                            <div class="text-xs font-bold text-white">${topSpotlight.user}</div>
-                            <p class="text-[11px] text-slate-200 line-clamp-1">${topSpotlight.caption}</p>
+                            <div class="text-xs font-bold text-white">${gdmEsc(topSpotlight.user)}</div>
+                            <p class="text-[11px] text-slate-200 line-clamp-1">${gdmEsc(topSpotlight.caption)}</p>
                         </div>
                         <button type="button" onclick="event.stopPropagation(); openCommentsDrawer('${topSpotlight.contentType}', '${topSpotlight.id}')" class="px-3 py-1.5 rounded-full bg-cyan-400 text-slate-950 font-bold text-[11px] shrink-0">
                             Engage
@@ -2557,16 +2614,16 @@
                         <div onclick="openExploreItem('${item.contentType}', '${item.id}')" class="cyber-card rounded-2xl overflow-hidden cursor-pointer group">
                             <div class="relative aspect-[4/5] bg-slate-900 overflow-hidden">
                                 ${item.isVideo
-                                    ? `<video src="${item.image}" class="w-full h-full object-cover ${item.filter || 'filter-normal'}" muted loop></video>`
-                                    : `<img src="${item.image}" class="w-full h-full object-cover ${item.filter || 'filter-normal'} group-hover:scale-105 transition duration-300" alt="">`
+                                    ? `<video src="${gdmEsc(item.image)}" class="w-full h-full object-cover ${item.filter || 'filter-normal'}" muted loop></video>`
+                                    : `<img src="${gdmEsc(item.image)}" class="w-full h-full object-cover ${item.filter || 'filter-normal'} group-hover:scale-105 transition duration-300" alt="">`
                                 }
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/30"></div>
                                 <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/70 border border-cyan-400/40 text-[10px] font-bold text-cyan-300">#${i + 2}</span>
                                 <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/65 text-[9px] font-bold text-white uppercase">
-                                    ${item.contentType === 'clip' ? `🎬 ${item.duration || 'Clip'}` : '🖼️ Post'}
+                                    ${item.contentType === 'clip' ? `🎬 ${gdmEsc(item.duration || 'Clip')}` : '🖼️ Post'}
                                 </span>
                                 <div class="absolute bottom-2 left-2 right-2 space-y-1">
-                                    <div class="text-[11px] font-bold text-white truncate">${item.user}</div>
+                                    <div class="text-[11px] font-bold text-white truncate">${gdmEsc(item.user)}</div>
                                     <div class="flex items-center gap-2.5 text-[10px] text-slate-200 font-semibold">
                                         <span>❤️ ${item.likes >= 1000 ? (item.likes/1000).toFixed(1) + 'K' : item.likes}</span>
                                         <span>💬 ${item.comments.length}</span>
@@ -2593,7 +2650,7 @@
     }
 
     function renderClipViewport() {
-        const container = document.getElementById('clips-scroll-container');
+        const container = gdmEl('clips-scroll-container');
         if (!container) return;
 
         const sortedClips = [...appState.clips]
@@ -2606,13 +2663,13 @@
             <div id="clip-slide-${idx}" ondblclick="doubleTapClipLike(event, '${clip.id}', ${idx})" class="clip-snap-slide flex items-center justify-center bg-black overflow-hidden select-none">
                 <div class="relative w-full h-full max-w-xl mx-auto flex items-center justify-center overflow-hidden">
                     ${clip.isVideo
-                        ? `<video src="${clip.image}" class="w-full h-full object-cover ${clip.filter || 'filter-normal'}" autoplay loop muted playsinline></video>`
-                        : `<img src="${clip.image}" class="w-full h-full object-cover ${clip.filter || 'filter-normal'} opacity-90" alt="Clip">`
+                        ? `<video src="${gdmEsc(clip.image)}" class="w-full h-full object-cover ${clip.filter || 'filter-normal'}" autoplay loop muted playsinline></video>`
+                        : `<img src="${gdmEsc(clip.image)}" class="w-full h-full object-cover ${clip.filter || 'filter-normal'} opacity-90" alt="Clip">`
                     }
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent pointer-events-none"></div>
 
                     <div class="absolute top-16 left-4 z-20 flex items-center gap-2">
-                        <span class="px-2.5 py-1 rounded-full bg-black/70 border border-cyan-400/35 text-[10px] font-semibold text-cyan-300">⏱️ ${clip.duration || 'Under 1m'}</span>
+                        <span class="px-2.5 py-1 rounded-full bg-black/70 border border-cyan-400/35 text-[10px] font-semibold text-cyan-300">⏱️ ${gdmEsc(clip.duration || 'Under 1m')}</span>
                         <span class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] font-bold text-amber-300">#${idx + 1} Trending</span>
                     </div>
 
@@ -2633,28 +2690,28 @@
                             <span class="text-[11px] font-semibold text-white">${clip.comments.length}</span>
                         </button>
 
-                        <button type="button" onclick="shareContentToDM('${clip.user}', '${clip.caption.replace(/'/g, '')}')" class="flex flex-col items-center gap-1">
+                        <button type="button" onclick="shareContentToDM('${gdmEsc(clip.user)}', '${gdmEsc(clip.caption.slice(0, 45))}')" class="flex flex-col items-center gap-1">
                             <div class="w-11 h-11 rounded-full glass-panel flex items-center justify-center text-base text-cyan-300">➤</div>
                             <span class="text-[11px] font-semibold text-white">Share</span>
                         </button>
 
-                        <button type="button" onclick="openReportModal('${clip.user}')" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-xs">🚩</button>
+                        <button type="button" onclick="openReportModal('${gdmEsc(clip.user)}')" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-xs">🚩</button>
                     </div>
 
                     <div class="absolute left-4 right-16 bottom-20 md:bottom-8 z-20 space-y-2">
                         <div class="flex items-center gap-2 flex-wrap">
-                            <img src="${clip.avatar}" class="w-9 h-9 rounded-full object-cover border border-cyan-400" alt="">
-                            <span class="text-xs font-bold text-white">${clip.user}</span>
-                            ${clip.collab ? `<span class="px-2 py-0.5 rounded-full bg-violet-500/30 text-[9px] font-bold text-violet-200">🤝 ${clip.collab}</span>` : ''}
+                            <img src="${gdmEsc(clip.avatar)}" class="w-9 h-9 rounded-full object-cover border border-cyan-400" alt="">
+                            <span class="text-xs font-bold text-white">${gdmEsc(clip.user)}</span>
+                            ${clip.collab ? `<span class="px-2 py-0.5 rounded-full bg-violet-500/30 text-[9px] font-bold text-violet-200">🤝 ${gdmEsc(clip.collab)}</span>` : ''}
                             ${clip.user !== appState.profile.name ? `
-                            <button type="button" onclick="toggleFollow('${clip.user}')" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${isFollowing ? 'bg-white/20 text-white' : 'bg-cyan-400 text-slate-950'}">
+                            <button type="button" onclick="toggleFollow('${gdmEsc(clip.user)}')" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${isFollowing ? 'bg-white/20 text-white' : 'bg-cyan-400 text-slate-950'}">
                                 ${isFollowing ? 'Following' : 'Follow'}
                             </button>` : ''}
                         </div>
-                        <p class="text-xs text-slate-100 leading-snug">${clip.caption}</p>
-                        ${clip.audioUrl ? `<audio src="${clip.audioUrl}" controls class="w-full max-w-xs h-7"></audio>` : ''}
+                        <p class="text-xs text-slate-100 leading-snug">${gdmEsc(clip.caption)}</p>
+                        ${clip.audioUrl ? `<audio src="${gdmEsc(clip.audioUrl)}" controls class="w-full max-w-xs h-7"></audio>` : ''}
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15">
-                            <span class="text-[10px] text-cyan-200 truncate max-w-[210px]">🎵 ${clip.song}</span>
+                            <span class="text-[10px] text-cyan-200 truncate max-w-[210px]">🎵 ${gdmEsc(clip.song)}</span>
                         </div>
                     </div>
                 </div>
@@ -2664,14 +2721,14 @@
     }
 
     function handleClipsScroll() {
-        const container = document.getElementById('clips-scroll-container');
+        const container = gdmEl('clips-scroll-container');
         if (!container || container.clientHeight === 0) return;
         const idx = Math.round(container.scrollTop / container.clientHeight);
         if (idx >= 0 && idx < appState.clips.length) currentClipIndex = idx;
     }
 
     function scrollToClipIndex(idx, smooth = true) {
-        const container = document.getElementById('clips-scroll-container');
+        const container = gdmEl('clips-scroll-container');
         if (!container) return;
         const clamped = Math.max(0, Math.min(idx, appState.clips.length - 1));
         currentClipIndex = clamped;
@@ -2686,7 +2743,7 @@
     function doubleTapClipLike(event, clipId, slideIdx) {
         const clip = appState.clips.find(c => c.id === clipId);
         if (clip && !clip.liked) toggleClipLike(clipId);
-        const slide = document.getElementById(`clip-slide-${slideIdx}`);
+        const slide = gdmEl(`clip-slide-${slideIdx}`);
         if (slide) {
             const heart = document.createElement('div');
             heart.className = 'floating-heart text-6xl';
@@ -2701,14 +2758,15 @@
     async function toggleClipLike(clipId) {
         const clip = appState.clips.find(c => c.id === clipId);
         if (!clip) return;
-        const savedScroll = document.getElementById('clips-scroll-container')?.scrollTop || 0;
+        const savedScroll = gdmEl('clips-scroll-container')?.scrollTop || 0;
         clip.liked = !clip.liked;
         clip.likes += clip.liked ? 1 : -1;
         if (clip.liked) logActivityNotification('engagement', `liked ${clip.user}'s Clip ❤️`, 'clip', clip.id);
         renderClipViewport();
-        const container = document.getElementById('clips-scroll-container');
+        const container = gdmEl('clips-scroll-container');
         if (container) container.scrollTop = savedScroll;
         renderExploreHub();
+        saveFullGdmState();
         if (sbClient) {
             try { await sbClient.from('clips').update({ likes: clip.likes }).eq('id', clip.id); } catch (_) {}
         }
@@ -2717,8 +2775,9 @@
     function shareContentToDM(creator, text) {
         const firstChat = appState.chats[0];
         if (firstChat) {
-            firstChat.messages.push({ sender: 'me', text: `🎬 Shared from ${creator}: "${text.slice(0, 45)}..."`, time: 'Just now' });
+            firstChat.messages.push({ sender: 'me', text: `🎬 Shared from ${creator}: "${text}..."`, time: 'Just now' });
             renderChatList();
+            saveFullGdmState();
             logActivityNotification('social', `shared ${creator}'s post to ${firstChat.name}`, 'chat', firstChat.id);
             showToast(`Shared directly to ${firstChat.name}'s DM!`);
         }
@@ -2727,13 +2786,40 @@
     function openCommentsDrawer(type, id) {
         activeCommentTarget = { type, id };
         renderCommentsList();
-        document.getElementById('comments-drawer').classList.remove('hidden');
+        gdmEl('comments-drawer')?.classList.remove('hidden');
     }
 
-    function closeCommentsDrawer() { document.getElementById('comments-drawer').classList.add('hidden'); }
+    function closeCommentsDrawer() { gdmEl('comments-drawer')?.classList.add('hidden'); }
+
+    async function translateGdmText(text, targetLang = 'en') {
+        const clean = String(text || '').trim();
+        if (!clean) return '';
+        try {
+            const endpoint = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(clean)}`;
+            const res = await fetch(endpoint);
+            const data = await res.json();
+            return (data && Array.isArray(data[0])) ? data[0].map(part => part[0]).join('') : clean;
+        } catch (_) {
+            return clean;
+        }
+    }
+
+    async function translateActiveComment(commentIndex) {
+        if (!activeCommentTarget) return;
+        const item = activeCommentTarget.type === 'post'
+            ? appState.posts.find(p => p.id === activeCommentTarget.id)
+            : appState.clips.find(c => c.id === activeCommentTarget.id);
+        const cObj = item?.comments?.[commentIndex];
+        if (!cObj) return;
+        const target = appState.language || 'en';
+        showToast(`Translating to ${target.toUpperCase()}...`);
+        cObj.translatedText = await translateGdmText(cObj.text, target);
+        renderCommentsList();
+    }
 
     function renderCommentsList() {
-        const listEl = document.getElementById('comments-list');
+        const listEl = gdmEl('comments-list');
+        if (!listEl || !activeCommentTarget) return;
         const item = activeCommentTarget.type === 'post'
             ? appState.posts.find(p => p.id === activeCommentTarget.id)
             : appState.clips.find(c => c.id === activeCommentTarget.id);
@@ -2741,37 +2827,44 @@
 
         listEl.innerHTML = item.comments.map((c, idx) => `
             <div class="p-3 rounded-2xl bg-white/5 space-y-1.5">
-                <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-bold text-cyan-300">${c.user}</span>
-                    <button type="button" onclick="quickReplyToComment(${idx})" class="text-[10px] text-violet-300 hover:underline">Reply</button>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold text-cyan-300">${gdmEsc(c.user)}</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="translateActiveComment(${idx})" class="text-[10px] text-cyan-300 hover:underline">Translate</button>
+                        <button type="button" onclick="quickReplyToComment(${idx})" class="text-[10px] text-violet-300 hover:underline">Reply</button>
+                    </div>
                 </div>
-                <p class="text-xs text-white">${c.text}</p>
-                ${c.reply ? `<div class="ml-3 pl-2.5 border-l-2 border-cyan-500/50 text-[11px] text-slate-300"><strong class="text-cyan-400">Creator:</strong> ${c.reply}</div>` : ''}
+                <p class="text-xs text-white">${gdmEsc(c.text)}</p>
+                ${c.translatedText ? `<div class="text-[11px] text-cyan-200 bg-cyan-500/10 px-2.5 py-1 rounded-lg">${gdmEsc(c.translatedText)}</div>` : ''}
+                ${c.reply ? `<div class="ml-3 pl-2.5 border-l-2 border-cyan-500/50 text-[11px] text-slate-300"><strong class="text-cyan-400">Creator:</strong> ${gdmEsc(c.reply)}</div>` : ''}
             </div>
         `).join('');
     }
 
     function insertCommentEmoji(emoji) {
-        const input = document.getElementById('comment-input');
+        const input = gdmEl('comment-input');
+        if (!input) return;
         input.value += emoji;
         input.focus();
     }
 
     function insertCommentGIF(gifTag) {
-        const input = document.getElementById('comment-input');
+        const input = gdmEl('comment-input');
+        if (!input) return;
         input.value = `[${gifTag}]`;
         submitComment();
     }
 
     function quickReplyToComment() {
-        const input = document.getElementById('comment-input');
+        const input = gdmEl('comment-input');
+        if (!input) return;
         input.value = `@reply `;
         input.focus();
     }
 
     function submitComment() {
-        const input = document.getElementById('comment-input');
-        const text = input.value.trim();
+        const input = gdmEl('comment-input');
+        const text = (input?.value || '').trim();
         if (!text || !activeCommentTarget) return;
 
         const item = activeCommentTarget.type === 'post'
@@ -2785,40 +2878,43 @@
             renderHomeFeed();
             renderClipViewport();
             renderExploreHub();
+            saveFullGdmState();
             logActivityNotification('engagement', `commented "${text}" on ${item.user}'s ${activeCommentTarget.type}`, activeCommentTarget.type, item.id);
             showToast('Comment posted — Engagement rank boosted!');
         }
     }
 
     function renderCreateStudio() {
-        const grid = document.getElementById('preset-media-grid');
-        grid.innerHTML = PRESET_SCENES.map((scene, i) => `
-            <div onclick="selectPresetMedia('${scene.url}')" class="aspect-square rounded-xl overflow-hidden border-2 ${i === 0 ? 'border-cyan-400' : 'border-transparent'} cursor-pointer">
-                <img src="${scene.url}" class="w-full h-full object-cover" alt="${scene.label}">
-            </div>
-        `).join('');
-
-        const songList = document.getElementById('song-library-list');
-        songList.innerHTML = MUSIC_LIBRARY.map(song => `
-            <div onclick="selectSong('${song.id}')" class="p-2 rounded-xl bg-white/5 hover:bg-cyan-500/15 border border-white/5 flex items-center justify-between cursor-pointer">
-                <div class="flex items-center gap-2">
-                    <span>💿</span>
-                    <div>
-                        <div class="text-xs font-semibold text-white">${song.title}</div>
-                        <div class="text-[10px] text-slate-400">${song.artist}</div>
-                    </div>
+        const grid = gdmEl('preset-media-grid');
+        if (grid) {
+            grid.innerHTML = PRESET_SCENES.map((scene, i) => `
+                <div onclick="selectPresetMedia('${scene.url}')" class="aspect-square rounded-xl overflow-hidden border-2 ${i === 0 ? 'border-cyan-400' : 'border-transparent'} cursor-pointer">
+                    <img src="${scene.url}" class="w-full h-full object-cover" alt="${gdmEsc(scene.label)}">
                 </div>
-                <span class="text-[10px] text-cyan-300 font-medium">${song.duration}</span>
-            </div>
-        `).join('');
+            `).join('');
+        }
+
+        const songList = gdmEl('song-library-list');
+        if (songList) {
+            songList.innerHTML = MUSIC_LIBRARY.map(song => `
+                <div onclick="selectSong('${song.id}')" class="p-2 rounded-xl bg-white/5 hover:bg-cyan-500/15 border border-white/5 flex items-center justify-between cursor-pointer">
+                    <div class="flex items-center gap-2">
+                        <span>💿</span>
+                        <div>
+                            <div class="text-xs font-semibold text-white">${gdmEsc(song.title)}</div>
+                            <div class="text-[10px] text-slate-400">${gdmEsc(song.artist)}</div>
+                        </div>
+                    </div>
+                    <span class="text-[10px] text-cyan-300 font-medium">${gdmEsc(song.duration)}</span>
+                </div>
+            `).join('');
+        }
         updatePreviewSongLabel();
     }
 
     function applyStudioFilter(filterClass) {
         selectedFilterClass = filterClass;
-        const img = document.getElementById('create-preview-img');
-        const vid = document.getElementById('create-preview-vid');
-        [img, vid].forEach(el => {
+        [gdmEl('create-preview-img'), gdmEl('create-preview-vid')].forEach(el => {
             if (!el) return;
             el.classList.remove('filter-normal', 'filter-vivid', 'filter-cyber', 'filter-warm', 'filter-bw');
             el.classList.add(filterClass);
@@ -2828,9 +2924,7 @@
 
     function onUserCustomSongInput(val) {
         const trimmed = (val || '').trim();
-        if (trimmed) {
-            selectedSong = { id: 'custom', title: trimmed, artist: 'Your Song', duration: 'Custom' };
-        }
+        if (trimmed) selectedSong = { id: 'custom', title: trimmed, artist: 'Your Song', duration: 'Custom' };
         updatePreviewSongLabel();
     }
 
@@ -2838,7 +2932,7 @@
         const file = event.target.files?.[0];
         if (!file) return;
         pendingAudioFileUrl = URL.createObjectURL(file);
-        const customInp = document.getElementById('user-custom-song-inp');
+        const customInp = gdmEl('user-custom-song-inp');
         const title = (customInp?.value || '').trim() || file.name.replace(/\.[^/.]+$/, '');
         if (customInp && !customInp.value.trim()) customInp.value = title;
         selectedSong = { id: 'audio_file', title, artist: 'Audio File', duration: 'Custom' };
@@ -2849,22 +2943,18 @@
     function setCreateType(type) {
         createType = type;
         ['post', 'clip', 'story'].forEach(t => {
-            const btn = document.getElementById(`ctype-${t}`);
-            btn.className = t === type
-                ? 'py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white text-xs font-semibold flex flex-col items-center gap-1'
-                : 'py-2.5 rounded-2xl glass-panel text-slate-300 text-xs font-semibold flex flex-col items-center gap-1';
+            const btn = gdmEl(`ctype-${t}`);
+            if (btn) btn.className = t === type ? 'py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white text-xs font-semibold flex flex-col items-center gap-1' : 'py-2.5 rounded-2xl glass-panel text-slate-300 text-xs font-semibold flex flex-col items-center gap-1';
         });
-        document.getElementById('preview-type-badge').textContent = type.toUpperCase();
-        const durPanel = document.getElementById('clip-duration-panel');
-        if (type === 'clip') durPanel.classList.remove('hidden');
-        else durPanel.classList.add('hidden');
+        if (gdmEl('preview-type-badge')) gdmEl('preview-type-badge').textContent = type.toUpperCase();
+        gdmEl('clip-duration-panel')?.classList.toggle('hidden', type !== 'clip');
     }
 
-    function toggleExtraTimeOptions() { document.getElementById('extra-time-choices').classList.toggle('hidden'); }
+    function toggleExtraTimeOptions() { gdmEl('extra-time-choices')?.classList.toggle('hidden'); }
 
     function selectClipDuration(ev, label, isExtra) {
         selectedClipDuration = label;
-        document.getElementById('selected-duration-badge').textContent = label;
+        if (gdmEl('selected-duration-badge')) gdmEl('selected-duration-badge').textContent = label;
         document.querySelectorAll('.dur-btn').forEach(b => {
             b.classList.remove('bg-cyan-500/25', 'border-cyan-400', 'text-cyan-200', 'font-bold');
             b.classList.add('glass-panel', 'text-slate-300');
@@ -2880,51 +2970,48 @@
         pendingUploadFile = null;
         selectedMediaUrl = url;
         selectedMediaIsVideo = false;
-        document.getElementById('create-preview-vid').classList.add('hidden');
-        const img = document.getElementById('create-preview-img');
-        img.classList.remove('hidden');
-        img.src = url;
+        gdmEl('create-preview-vid')?.classList.add('hidden');
+        const img = gdmEl('create-preview-img');
+        if (img) { img.classList.remove('hidden'); img.src = url; }
     }
 
     function handleCustomMediaUpload(event) {
-        const file = event.target.files[0];
+        const file = event.target.files?.[0];
         if (!file) return;
         pendingUploadFile = file;
         const url = URL.createObjectURL(file);
         selectedMediaUrl = url;
         if (file.type.startsWith('video/')) {
             selectedMediaIsVideo = true;
-            document.getElementById('create-preview-img').classList.add('hidden');
-            const vid = document.getElementById('create-preview-vid');
-            vid.classList.remove('hidden');
-            vid.src = url;
+            gdmEl('create-preview-img')?.classList.add('hidden');
+            const vid = gdmEl('create-preview-vid');
+            if (vid) { vid.classList.remove('hidden'); vid.src = url; }
         } else {
             selectedMediaIsVideo = false;
-            document.getElementById('create-preview-vid').classList.add('hidden');
-            const img = document.getElementById('create-preview-img');
-            img.classList.remove('hidden');
-            img.src = url;
+            gdmEl('create-preview-vid')?.classList.add('hidden');
+            const img = gdmEl('create-preview-img');
+            if (img) { img.classList.remove('hidden'); img.src = url; }
         }
         showToast('Media file loaded into studio!');
     }
 
     function selectSong(songId) {
-        selectedSong = MUSIC_LIBRARY.find(s => s.id === songId);
+        selectedSong = MUSIC_LIBRARY.find(s => s.id === songId) || null;
         updatePreviewSongLabel();
-        showToast(`Added "${selectedSong.title}"`);
+        if (selectedSong) showToast(`Added "${selectedSong.title}"`);
     }
 
     function clearSelectedSong() {
         selectedSong = null;
         pendingAudioFileUrl = '';
-        const cInp = document.getElementById('user-custom-song-inp');
+        const cInp = gdmEl('user-custom-song-inp');
         if (cInp) cInp.value = '';
         updatePreviewSongLabel();
     }
 
     function updatePreviewSongLabel() {
-        const el = document.getElementById('preview-song-label');
-        el.textContent = selectedSong ? `🎵 ${selectedSong.title} • ${selectedSong.artist}` : `🎵 No song selected`;
+        const el = gdmEl('preview-song-label');
+        if (el) el.textContent = selectedSong ? `🎵 ${selectedSong.title} • ${selectedSong.artist}` : `🎵 No song selected`;
     }
 
     function generateAICaption() {
@@ -2933,14 +3020,37 @@
             'When the beat drops and the city lights glow 🌃🎵 #NightMode #GdmCreators',
             'Short clip, big energy! Creating memories beyond limits 🌍💜 #Gdm'
         ];
-        document.getElementById('create-caption-input').value = samples[Math.floor(Math.random() * samples.length)];
+        const inp = gdmEl('create-caption-input');
+        if (inp) inp.value = samples[Math.floor(Math.random() * samples.length)];
         showToast('AI generated a trending caption!');
     }
 
+    function saveCurrentStudioDraft() {
+        const caption = (gdmEl('create-caption-input')?.value || '').trim();
+        const song = (gdmEl('user-custom-song-inp')?.value || selectedSong?.title || '').trim();
+        const collab = (gdmEl('create-collab-select')?.value || '').trim();
+        if (!caption && !song) {
+            showToast('Write a caption or pick a song to save a draft.');
+            return;
+        }
+        gdmDrafts.unshift({
+            id: 'dr_' + Date.now(),
+            type: createType,
+            duration: selectedClipDuration,
+            filter: selectedFilterClass,
+            caption,
+            song,
+            collab,
+            savedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        saveFullGdmState();
+        showToast('Draft saved!');
+    }
+
     async function publishCreation() {
-        let caption = document.getElementById('create-caption-input').value.trim() || 'Exploring the Gdm universe ✨';
-        const mentionRaw = document.getElementById('create-mention-input')?.value.trim() || '';
-        const collabPartner = document.getElementById('create-collab-select')?.value || '';
+        let caption = (gdmEl('create-caption-input')?.value || '').trim() || 'Exploring the Gdm universe ✨';
+        const mentionRaw = (gdmEl('create-mention-input')?.value || '').trim();
+        const collabPartner = gdmEl('create-collab-select')?.value || '';
 
         if (mentionRaw) {
             const formattedMention = mentionRaw.startsWith('@') ? mentionRaw : '@' + mentionRaw;
@@ -2968,6 +3078,7 @@
                 liked: true
             });
             renderStories();
+            saveFullGdmState();
             logActivityNotification('social', `published a new Story with music 🎵`, 'story', '0');
             if (sbClient) {
                 try {
@@ -3008,6 +3119,7 @@
             renderClipViewport();
             renderExploreHub();
             renderProfileGrid();
+            saveFullGdmState();
             logActivityNotification('engagement', `uploaded a new Clip (${selectedClipDuration})`, 'clip', newId);
             if (sbClient) {
                 try {
@@ -3054,6 +3166,7 @@
             renderHomeFeed();
             renderExploreHub();
             renderProfileGrid();
+            saveFullGdmState();
             logActivityNotification('engagement', `published a new Post to Gdm`, 'post', newId);
             if (sbClient) {
                 try {
@@ -3079,23 +3192,21 @@
 
         pendingUploadFile = null;
         pendingAudioFileUrl = '';
-        document.getElementById('create-caption-input').value = '';
-        if (document.getElementById('create-mention-input')) document.getElementById('create-mention-input').value = '';
+        if (gdmEl('create-caption-input')) gdmEl('create-caption-input').value = '';
+        if (gdmEl('create-mention-input')) gdmEl('create-mention-input').value = '';
     }
 
     function filterChats(type) {
         chatFilter = type;
         ['all', 'dm', 'group'].forEach(t => {
-            const btn = document.getElementById(`chat-filter-${t}`);
-            btn.className = t === type
-                ? 'px-3.5 py-1 rounded-full text-xs font-semibold bg-cyan-400 text-slate-950'
-                : 'px-3.5 py-1 rounded-full text-xs font-semibold glass-panel text-slate-300';
+            const btn = gdmEl(`chat-filter-${t}`);
+            if (btn) btn.className = t === type ? 'px-3.5 py-1 rounded-full text-xs font-semibold bg-cyan-400 text-slate-950' : 'px-3.5 py-1 rounded-full text-xs font-semibold glass-panel text-slate-300';
         });
         renderChatList();
     }
 
     function renderChatList() {
-        const container = document.getElementById('chat-threads-container');
+        const container = gdmEl('chat-threads-container');
         if (!container) return;
         let list = appState.chats.filter(c => !appState.blockedUsers.includes(c.name));
         if (chatFilter !== 'all') list = list.filter(c => c.type === chatFilter);
@@ -3109,15 +3220,15 @@
             <div onclick="openChatRoom('${chat.id}')" class="cyber-card rounded-2xl p-3 flex items-center justify-between cursor-pointer hover:border-cyan-400/50 transition">
                 <div class="flex items-center gap-3">
                     <div class="relative">
-                        <img src="${chat.avatar}" class="w-11 h-11 rounded-full object-cover border border-white/15" alt="">
+                        <img src="${gdmEsc(chat.avatar)}" class="w-11 h-11 rounded-full object-cover border border-white/15" alt="">
                         ${chat.online ? '<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#050814] absolute bottom-0 right-0"></span>' : ''}
                     </div>
                     <div>
                         <div class="flex items-center gap-1.5">
-                            <span class="text-xs font-bold text-white">${chat.name}</span>
+                            <span class="text-xs font-bold text-white">${gdmEsc(chat.name)}</span>
                             ${chat.type === 'group' ? '<span class="px-1.5 py-0.2 rounded bg-violet-500/20 text-[9px] text-violet-300">GROUP</span>' : ''}
                         </div>
-                        <p class="text-[11px] text-slate-400 truncate max-w-[165px] mt-0.5">${previewText}</p>
+                        <p class="text-[11px] text-slate-400 truncate max-w-[165px] mt-0.5">${gdmEsc(previewText)}</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
@@ -3134,54 +3245,95 @@
         const chat = appState.chats.find(c => c.id === chatId);
         if (!chat) return;
 
-        document.getElementById('chat-list-view').classList.add('hidden');
-        document.getElementById('chat-room-view').classList.remove('hidden');
-        document.getElementById('room-avatar').src = chat.avatar;
-        document.getElementById('room-name').textContent = chat.name;
-        document.getElementById('room-status').textContent = chat.type === 'group' ? 'Active Group • Tap icons to call' : 'Online • Encrypted DM';
+        gdmEl('chat-list-view')?.classList.add('hidden');
+        gdmEl('chat-room-view')?.classList.remove('hidden');
+        if (gdmEl('room-avatar')) gdmEl('room-avatar').src = chat.avatar;
+        if (gdmEl('room-name')) gdmEl('room-name').textContent = chat.name;
+        if (gdmEl('room-status')) gdmEl('room-status').textContent = chat.type === 'group' ? 'Active Group • Tap icons to call' : 'Online • Encrypted DM';
         renderRoomMessages();
     }
 
     function closeChatRoom() {
-        document.getElementById('chat-room-view').classList.add('hidden');
-        document.getElementById('chat-list-view').classList.remove('hidden');
+        gdmEl('chat-room-view')?.classList.add('hidden');
+        gdmEl('chat-list-view')?.classList.remove('hidden');
         renderChatList();
+    }
+
+    function searchRoomMessages(queryStr) {
+        const q = String(queryStr || '').trim().toLowerCase();
+        const chat = appState.chats.find(c => c.id === currentChatId);
+        const container = gdmEl('room-messages-container');
+        if (!chat || !container) return;
+        if (!q) { renderRoomMessages(); return; }
+
+        const matched = (chat.messages || []).filter(m =>
+            String(m.text || '').toLowerCase().includes(q) ||
+            String(m.author || '').toLowerCase().includes(q)
+        );
+        if (!matched.length) {
+            container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No messages matching "${gdmEsc(q)}".</div>`;
+            return;
+        }
+        container.innerHTML = matched.map(m => `
+            <div class="p-3 rounded-2xl glass-panel border border-cyan-400/25 text-xs space-y-1">
+                <div class="flex items-center justify-between text-[10px] text-cyan-300">
+                    <span>${gdmEsc(m.author || (m.sender === 'me' ? 'You' : chat.name))}</span>
+                    <span>${gdmEsc(m.time || '')}</span>
+                </div>
+                <div class="text-white">${gdmEsc(m.text || '')}</div>
+            </div>
+        `).join('');
     }
 
     function renderRoomMessages() {
         const chat = appState.chats.find(c => c.id === currentChatId);
         if (!chat) return;
-        const container = document.getElementById('room-messages-container');
-        container.innerHTML = chat.messages.map(m => {
+        const container = gdmEl('room-messages-container');
+        if (!container) return;
+        container.innerHTML = chat.messages.map((m, idx) => {
             let mediaHTML = '';
-            if (m.mediaType === 'image' && m.mediaUrl) mediaHTML = `<img src="${m.mediaUrl}" class="w-48 h-36 object-cover rounded-xl mb-1.5 border border-white/15" alt="Shared photo">`;
-            else if (m.mediaType === 'video' && m.mediaUrl) mediaHTML = `<video src="${m.mediaUrl}" class="w-52 h-36 object-cover rounded-xl mb-1.5 border border-white/15" controls></video>`;
-            const storyReplyTag = m.storyReplyBadge ? `<div class="text-[10px] text-cyan-200 bg-black/30 px-2 py-1 rounded-lg mb-1 border-l-2 border-cyan-400">Replied to story: "${m.storyReplyBadge.slice(0, 28)}..."</div>` : '';
+            if (m.mediaType === 'image' && m.mediaUrl) mediaHTML = `<img src="${gdmEsc(m.mediaUrl)}" class="w-48 h-36 object-cover rounded-xl mb-1.5 border border-white/15" alt="Shared photo">`;
+            else if (m.mediaType === 'video' && m.mediaUrl) mediaHTML = `<video src="${gdmEsc(m.mediaUrl)}" class="w-52 h-36 object-cover rounded-xl mb-1.5 border border-white/15" controls></video>`;
+            const storyReplyTag = m.storyReplyBadge ? `<div class="text-[10px] text-cyan-200 bg-black/30 px-2 py-1 rounded-lg mb-1 border-l-2 border-cyan-400">Replied to story: "${gdmEsc(m.storyReplyBadge.slice(0, 28))}..."</div>` : '';
 
             return `
             <div class="flex flex-col ${m.sender === 'me' ? 'items-end' : 'items-start'}">
-                ${m.author ? `<span class="text-[10px] text-cyan-300 mb-0.5 ml-1">${m.author}</span>` : ''}
+                ${m.author ? `<span class="text-[10px] text-cyan-300 mb-0.5 ml-1">${gdmEsc(m.author)}</span>` : ''}
                 <div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl text-xs ${m.sender === 'me' ? 'bg-gradient-to-r from-cyan-500 to-indigo-600 text-white rounded-br-sm' : 'glass-panel text-slate-100 rounded-bl-sm'}">
                     ${storyReplyTag}
                     ${mediaHTML}
-                    ${m.text ? `<div>${m.text}</div>` : ''}
+                    ${m.text ? `<div>${gdmEsc(m.text)}</div>` : ''}
+                    ${m.translatedText ? `<div class="mt-1 pt-1 border-t border-white/15 text-[11px] text-cyan-200">${gdmEsc(m.translatedText)}</div>` : ''}
                 </div>
-                <span class="text-[9px] text-slate-500 mt-0.5 px-1">${m.time}</span>
+                <div class="flex items-center gap-2 mt-0.5 px-1">
+                    <span class="text-[9px] text-slate-500">${gdmEsc(m.time)}</span>
+                    ${m.text ? `<button type="button" onclick="translateChatMsg(${idx})" class="text-[9px] text-cyan-400 hover:underline">Translate</button>` : ''}
+                </div>
             </div>
             `;
         }).join('');
         container.scrollTop = container.scrollHeight;
     }
 
+    async function translateChatMsg(idx) {
+        const chat = appState.chats.find(c => c.id === currentChatId);
+        const msg = chat?.messages?.[idx];
+        if (!msg || !msg.text) return;
+        msg.translatedText = await translateGdmText(msg.text, appState.language || 'en');
+        renderRoomMessages();
+    }
+
     async function sendChatMessage(customText = null) {
-        const input = document.getElementById('chat-message-input');
-        const text = customText || input.value.trim();
+        const input = gdmEl('chat-message-input');
+        const text = customText || (input?.value || '').trim();
         if (!text || !currentChatId) return;
 
         const chat = appState.chats.find(c => c.id === currentChatId);
+        if (!chat) return;
         chat.messages.push({ sender: 'me', text, time: 'Now' });
-        if (!customText) input.value = '';
+        if (!customText && input) input.value = '';
         renderRoomMessages();
+        saveFullGdmState();
 
         if (sbClient) {
             try {
@@ -3196,7 +3348,7 @@
     }
 
     async function handleDMMediaUpload(event, mediaType) {
-        const file = event.target.files[0];
+        const file = event.target.files?.[0];
         if (!file || !currentChatId) return;
         let url = URL.createObjectURL(file);
         if (sbClient) {
@@ -3204,8 +3356,10 @@
             if (uploaded) url = uploaded;
         }
         const chat = appState.chats.find(c => c.id === currentChatId);
+        if (!chat) return;
         chat.messages.push({ sender: 'me', mediaType, mediaUrl: url, text: mediaType === 'image' ? '📷 Photo' : '🎥 Video Clip', time: 'Now' });
         renderRoomMessages();
+        saveFullGdmState();
         showToast(mediaType === 'image' ? 'Photo sent in DM!' : 'Video sent in DM!');
         event.target.value = '';
     }
@@ -3213,26 +3367,30 @@
     function sendSampleDMMedia(mediaType, url, label) {
         if (!currentChatId) return;
         const chat = appState.chats.find(c => c.id === currentChatId);
+        if (!chat) return;
         chat.messages.push({ sender: 'me', mediaType, mediaUrl: url, text: label, time: 'Now' });
-        document.getElementById('chat-media-tray').classList.add('hidden');
+        gdmEl('chat-media-tray')?.classList.add('hidden');
         renderRoomMessages();
+        saveFullGdmState();
         showToast('Media shared in chat!');
     }
 
     function toggleChatTray(mode) {
-        const tray = document.getElementById('chat-media-tray');
+        const tray = gdmEl('chat-media-tray');
+        if (!tray) return;
         tray.classList.toggle('hidden');
         if (!tray.classList.contains('hidden')) switchChatTray(mode);
     }
 
     function switchChatTray(mode) {
-        const content = document.getElementById('chat-tray-content');
+        const content = gdmEl('chat-tray-content');
+        if (!content) return;
         if (mode === 'emoji') {
             const emojis = ['😀', '😂', '🔥', '❤️', '🚀', '✨', '🙌', '🎉', '😎', '💜'];
-            content.innerHTML = emojis.map(e => `<button type="button" onclick="document.getElementById('chat-message-input').value += '${e}'" class="text-lg px-1.5">${e}</button>`).join('');
+            content.innerHTML = emojis.map(e => `<button type="button" onclick="const i=gdmEl('chat-message-input'); if(i){i.value+='${e}'; i.focus();}" class="text-lg px-1.5">${e}</button>`).join('');
         } else if (mode === 'gif') {
             const gifs = ['🚀 Space Launch GIF', '💜 Neon Heart GIF', '🎉 Party Vibe GIF', '🤖 Robot Dance GIF'];
-            content.innerHTML = gifs.map(g => `<button type="button" onclick="sendChatMessage('[${g}]'); document.getElementById('chat-media-tray').classList.add('hidden')" class="px-3 py-1.5 rounded-xl bg-violet-500/20 border border-violet-400/40 text-[11px] font-semibold text-violet-200 shrink-0">${g}</button>`).join('');
+            content.innerHTML = gifs.map(g => `<button type="button" onclick="sendChatMessage('[${g}]'); gdmEl('chat-media-tray')?.classList.add('hidden')" class="px-3 py-1.5 rounded-xl bg-violet-500/20 border border-violet-400/40 text-[11px] font-semibold text-violet-200 shrink-0">${g}</button>`).join('');
         } else {
             content.innerHTML = `
                 <button type="button" onclick="sendSampleDMMedia('image', 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500&q=80', '🌃 Cyber City Snapshot')" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-[11px] font-semibold text-cyan-200 shrink-0">📷 Cyber Photo</button>
@@ -3241,15 +3399,16 @@
         }
     }
 
-    function openCreateGroupModal() { document.getElementById('create-group-modal').classList.remove('hidden'); }
-    function closeCreateGroupModal() { document.getElementById('create-group-modal').classList.add('hidden'); }
+    function openCreateGroupModal() { gdmEl('create-group-modal')?.classList.remove('hidden'); }
+    function closeCreateGroupModal() { gdmEl('create-group-modal')?.classList.add('hidden'); }
 
     function createNewGroup() {
-        const name = document.getElementById('new-group-name').value.trim() || 'Gdm Friends Squad';
+        const name = (gdmEl('new-group-name')?.value || '').trim() || 'Gdm Friends Squad';
         const newId = 'grp_' + Date.now();
         appState.chats.unshift({ id: newId, type: 'group', name: `${name} 🚀`, avatar: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=200&q=80', online: true, messages: [{ sender: 'me', text: `Created group "${name}"!`, time: 'Just now' }] });
         closeCreateGroupModal();
         renderChatList();
+        saveFullGdmState();
         logActivityNotification('social', `created friend group "${name}"`, 'chat', newId);
         showToast(`Group "${name}" created!`);
     }
@@ -3261,17 +3420,17 @@
 
     function openCallLauncherModal(defaultMode = 'voice') {
         setLauncherCallMode(defaultMode);
-        document.getElementById('call-launcher-modal').classList.remove('hidden');
+        gdmEl('call-launcher-modal')?.classList.remove('hidden');
     }
 
-    function closeCallLauncherModal() { document.getElementById('call-launcher-modal').classList.add('hidden'); }
+    function closeCallLauncherModal() { gdmEl('call-launcher-modal')?.classList.add('hidden'); }
 
     function setLauncherCallMode(mode) {
         launcherCallMode = mode;
-        const vBtn = document.getElementById('launch-mode-voice');
-        const vidBtn = document.getElementById('launch-mode-video');
-        vBtn.className = mode === 'voice' ? 'py-2 rounded-xl bg-cyan-400 text-slate-950 font-bold text-xs' : 'py-2 rounded-xl glass-panel text-slate-200 font-semibold text-xs';
-        vidBtn.className = mode === 'video' ? 'py-2 rounded-xl bg-violet-500 text-white font-bold text-xs' : 'py-2 rounded-xl glass-panel text-slate-200 font-semibold text-xs';
+        const vBtn = gdmEl('launch-mode-voice');
+        const vidBtn = gdmEl('launch-mode-video');
+        if (vBtn) vBtn.className = mode === 'voice' ? 'py-2 rounded-xl bg-cyan-400 text-slate-950 font-bold text-xs' : 'py-2 rounded-xl glass-panel text-slate-200 font-semibold text-xs';
+        if (vidBtn) vidBtn.className = mode === 'video' ? 'py-2 rounded-xl bg-violet-500 text-white font-bold text-xs' : 'py-2 rounded-xl glass-panel text-slate-200 font-semibold text-xs';
     }
 
     function launchSelectedCall() {
@@ -3292,10 +3451,18 @@
         isCallMuted = false;
         isCallCamOff = false;
 
-        document.getElementById('call-mute-btn').textContent = '🎤 Mute';
-        document.getElementById('call-cam-btn').textContent = '📹 Cam';
-        document.getElementById('call-type-label').textContent = mode === 'video' ? 'Gdm HD Video Call' : 'Gdm Spatial Voice Call';
-        document.getElementById('call-title').textContent = title;
+        gdmCallHistory.unshift({
+            id: 'call_' + Date.now(),
+            mode: mode === 'video' ? 'Video Call' : 'Voice Call',
+            peer: title,
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        saveFullGdmState();
+
+        if (gdmEl('call-mute-btn')) gdmEl('call-mute-btn').textContent = '🎤 Mute';
+        if (gdmEl('call-cam-btn')) gdmEl('call-cam-btn').textContent = '📹 Cam';
+        if (gdmEl('call-type-label')) gdmEl('call-type-label').textContent = mode === 'video' ? 'Gdm HD Video Call' : 'Gdm Spatial Voice Call';
+        if (gdmEl('call-title')) gdmEl('call-title').textContent = title;
 
         const avatarMap = {
             'Zainab ❤️': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&q=80',
@@ -3323,16 +3490,18 @@
             ];
         }
 
-        const grid = document.getElementById('call-participants-grid');
-        grid.innerHTML = participants.map(p => `
-            <div class="cyber-card rounded-2xl p-3 flex flex-col items-center justify-center gap-2 relative overflow-hidden h-32">
-                <img src="${p.img}" class="w-14 h-14 rounded-full object-cover border-2 border-cyan-400 ${mode === 'voice' ? 'animate-pulse' : ''}" alt="">
-                <span class="text-xs font-semibold text-white truncate max-w-full">${p.name}</span>
-                <span class="text-[10px] text-emerald-400">🎤 Connected</span>
-            </div>
-        `).join('');
+        const grid = gdmEl('call-participants-grid');
+        if (grid) {
+            grid.innerHTML = participants.map(p => `
+                <div class="cyber-card rounded-2xl p-3 flex flex-col items-center justify-center gap-2 relative overflow-hidden h-32">
+                    <img src="${gdmEsc(p.img)}" class="w-14 h-14 rounded-full object-cover border-2 border-cyan-400 ${mode === 'voice' ? 'animate-pulse' : ''}" alt="">
+                    <span class="text-xs font-semibold text-white truncate max-w-full">${gdmEsc(p.name)}</span>
+                    <span class="text-[10px] text-emerald-400">🎤 Connected</span>
+                </div>
+            `).join('');
+        }
 
-        const localVid = document.getElementById('active-call-local-video');
+        const localVid = gdmEl('active-call-local-video');
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
             try {
                 if (activeCallStream) activeCallStream.getTracks().forEach(t => t.stop());
@@ -3348,7 +3517,7 @@
             }
         }
 
-        document.getElementById('call-overlay').classList.remove('hidden');
+        gdmEl('call-overlay')?.classList.remove('hidden');
         logActivityNotification('social', `started a ${mode} call with ${title}`, 'chat');
         let sec = 1;
         clearInterval(callTimerInterval);
@@ -3356,7 +3525,7 @@
             sec++;
             const m = String(Math.floor(sec / 60)).padStart(2, '0');
             const s = String(sec % 60).padStart(2, '0');
-            document.getElementById('call-timer').textContent = `${m}:${s}`;
+            if (gdmEl('call-timer')) gdmEl('call-timer').textContent = `${m}:${s}`;
         }, 1000);
     }
 
@@ -3390,35 +3559,37 @@
             activeCallStream.getTracks().forEach(t => t.stop());
             activeCallStream = null;
         }
-        const localVid = document.getElementById('active-call-local-video');
+        const localVid = gdmEl('active-call-local-video');
         if (localVid) { localVid.srcObject = null; localVid.classList.add('hidden'); }
-        document.getElementById('call-overlay').classList.add('hidden');
+        gdmEl('call-overlay')?.classList.add('hidden');
         showToast('Call ended');
     }
 
     function handleProfilePhotoUpload(event, fromEditModal = false) {
-        const file = event.target.files[0];
+        const file = event.target.files?.[0];
         if (!file) return;
         const photoUrl = URL.createObjectURL(file);
         tempAvatarChoice = photoUrl;
         appState.profile.avatarType = 'photo';
         appState.profile.avatarUrl = photoUrl;
         applyProfileAvatarToUI(photoUrl);
+        saveFullGdmState();
 
         if (fromEditModal) {
-            const thumb = document.getElementById('edit-uploaded-avatar-thumb');
+            const thumb = gdmEl('edit-uploaded-avatar-thumb');
             if (thumb) { thumb.src = photoUrl; thumb.classList.remove('hidden'); }
         }
         showToast('Profile picture updated!');
     }
 
     function applyProfileAvatarToUI(photoUrl) {
-        const avatarBox = document.getElementById('profile-avatar-container');
+        const avatarBox = gdmEl('profile-avatar-container');
+        if (!avatarBox) return;
         if (photoUrl === 'bird') {
             avatarBox.innerHTML = `<div class="w-full h-full rounded-2xl bg-[#050814] flex items-center justify-center overflow-hidden p-0.5 prof-logo-slot"></div>`;
             injectGdmConstellationLogos();
         } else {
-            avatarBox.innerHTML = `<img src="${photoUrl}" class="w-full h-full rounded-2xl object-cover" alt="Profile">`;
+            avatarBox.innerHTML = `<img src="${gdmEsc(photoUrl)}" class="w-full h-full rounded-2xl object-cover" alt="Profile">`;
             appState.posts.forEach(p => { if (p.handle === appState.profile.handle) p.avatar = photoUrl; });
             appState.clips.forEach(c => { if (c.user === appState.profile.name) c.avatar = photoUrl; });
             renderHomeFeed();
@@ -3427,38 +3598,46 @@
     }
 
     function openEditProfileModal() {
-        document.getElementById('edit-name-input').value = appState.profile.name;
-        document.getElementById('edit-handle-input').value = appState.profile.handle;
-        document.getElementById('edit-bio-input').value = appState.profile.bio;
-        document.getElementById('edit-link-input').value = appState.profile.link;
-        document.getElementById('edit-private-toggle').checked = appState.isPrivateAccount;
-        document.getElementById('edit-profile-modal').classList.remove('hidden');
+        if (gdmEl('edit-name-input')) gdmEl('edit-name-input').value = appState.profile.name;
+        if (gdmEl('edit-handle-input')) gdmEl('edit-handle-input').value = appState.profile.handle;
+        if (gdmEl('edit-bio-input')) gdmEl('edit-bio-input').value = appState.profile.bio;
+        if (gdmEl('edit-gender-input')) gdmEl('edit-gender-input').value = appState.profile.gender || 'Male';
+        if (gdmEl('edit-age-input')) gdmEl('edit-age-input').value = appState.profile.age || 22;
+        if (gdmEl('edit-link-input')) gdmEl('edit-link-input').value = appState.profile.link;
+        if (gdmEl('edit-private-toggle')) gdmEl('edit-private-toggle').checked = appState.isPrivateAccount;
+        gdmEl('edit-profile-modal')?.classList.remove('hidden');
     }
 
-    function closeEditProfileModal() { document.getElementById('edit-profile-modal').classList.add('hidden'); }
+    function closeEditProfileModal() { gdmEl('edit-profile-modal')?.classList.add('hidden'); }
     function selectProfileAvatar(choice) { tempAvatarChoice = choice; showToast('Avatar style selected!'); }
 
     function saveProfileChanges() {
         const oldName = appState.profile.name;
-        const newName = document.getElementById('edit-name-input').value.trim() || 'Gdm Explorer';
-        let newHandle = document.getElementById('edit-handle-input').value.trim() || '@goku_gdm';
+        const newName = (gdmEl('edit-name-input')?.value || '').trim() || 'Gdm Explorer';
+        let newHandle = (gdmEl('edit-handle-input')?.value || '').trim() || '@goku_gdm';
         if (!newHandle.startsWith('@')) newHandle = '@' + newHandle;
-        const newBio = document.getElementById('edit-bio-input').value.trim();
-        const newLink = document.getElementById('edit-link-input').value.trim();
-        const isPriv = document.getElementById('edit-private-toggle').checked;
+        const newBio = (gdmEl('edit-bio-input')?.value || '').trim();
+        const newGender = gdmEl('edit-gender-input')?.value || appState.profile.gender || 'Male';
+        const parsedAge = parseInt(gdmEl('edit-age-input')?.value, 10);
+        const newAge = (!isNaN(parsedAge) && parsedAge >= 13 && parsedAge <= 120) ? parsedAge : (appState.profile.age || 22);
+        const newLink = (gdmEl('edit-link-input')?.value || '').trim();
+        const isPriv = !!gdmEl('edit-private-toggle')?.checked;
 
         appState.profile.name = newName;
         appState.profile.handle = newHandle;
         appState.profile.bio = newBio;
+        appState.profile.gender = newGender;
+        appState.profile.age = newAge;
         appState.profile.link = newLink;
 
         appState.posts.forEach(p => { if (p.user === oldName) { p.user = newName; p.handle = newHandle; } });
         appState.clips.forEach(c => { if (c.user === oldName) c.user = newName; });
 
-        document.getElementById('profile-display-name').textContent = newName;
-        document.getElementById('profile-header-handle').textContent = newHandle;
-        document.getElementById('profile-bio-text').textContent = newBio;
-        document.getElementById('profile-link-text').textContent = newLink;
+        if (gdmEl('profile-display-name')) gdmEl('profile-display-name').textContent = newName;
+        if (gdmEl('profile-header-handle')) gdmEl('profile-header-handle').textContent = newHandle;
+        if (gdmEl('profile-bio-text')) gdmEl('profile-bio-text').textContent = newBio;
+        if (gdmEl('profile-link-text')) gdmEl('profile-link-text').textContent = newLink;
+        updateProfileMetaDisplay();
 
         if (tempAvatarChoice === 'bird') {
             appState.profile.avatarType = 'bird';
@@ -3469,10 +3648,11 @@
             applyProfileAvatarToUI(tempAvatarChoice);
         }
 
-        document.getElementById('toggle-private-acc').checked = isPriv;
+        if (gdmEl('toggle-private-acc')) gdmEl('toggle-private-acc').checked = isPriv;
         toggleAccountPrivacy(isPriv);
         updateSavedAccountBanner();
         saveProfileToSupabase();
+        saveFullGdmState();
         renderHomeFeed();
         renderClipViewport();
         renderProfileGrid();
@@ -3482,14 +3662,14 @@
 
     function openReportModal(username) {
         reportTargetUser = username;
-        document.getElementById('report-target-name').textContent = username;
-        document.getElementById('report-modal').classList.remove('hidden');
+        if (gdmEl('report-target-name')) gdmEl('report-target-name').textContent = username;
+        gdmEl('report-modal')?.classList.remove('hidden');
     }
-    function closeReportModal() { document.getElementById('report-modal').classList.add('hidden'); }
+    function closeReportModal() { gdmEl('report-modal')?.classList.add('hidden'); }
     function submitUserComplaint() {
-        const reason = document.querySelector('input[name="report-reason"]:checked').value;
+        const reason = document.querySelector('input[name="report-reason"]:checked')?.value || 'Spam';
         closeReportModal();
-        document.getElementById('report-details').value = '';
+        if (gdmEl('report-details')) gdmEl('report-details').value = '';
         showToast(`Complaint submitted for ${reportTargetUser} (${reason}).`);
     }
     function blockTargetUser() {
@@ -3503,39 +3683,65 @@
         renderChatList();
         renderProfileFollowingList();
         updateBlockedUI();
+        saveFullGdmState();
         showToast(`${reportTargetUser} has been blocked.`);
     }
-    function openPrivacyModal() { updateBlockedUI(); document.getElementById('privacy-modal').classList.remove('hidden'); }
-    function closePrivacyModal() { document.getElementById('privacy-modal').classList.add('hidden'); }
+    function unblockUser(username) {
+        appState.blockedUsers = appState.blockedUsers.filter(u => u !== username);
+        updateBlockedUI();
+        renderStories();
+        renderHomeFeed();
+        renderExploreHub();
+        renderClipViewport();
+        renderChatList();
+        renderProfileFollowingList();
+        saveFullGdmState();
+        showToast(`Unblocked ${username}`);
+    }
+    function openPrivacyModal() { updateBlockedUI(); gdmEl('privacy-modal')?.classList.remove('hidden'); }
+    function closePrivacyModal() { gdmEl('privacy-modal')?.classList.add('hidden'); }
     function toggleAccountPrivacy(isPrivate) {
         appState.isPrivateAccount = isPrivate;
-        const badge = document.getElementById('privacy-badge');
+        const badge = gdmEl('privacy-badge');
+        if (!badge) return;
         badge.textContent = isPrivate ? 'Private' : 'Public';
         badge.className = isPrivate
             ? 'px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-[10px] text-amber-300'
             : 'px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] text-emerald-300';
     }
     function updateBlockedUI() {
-        document.getElementById('blocked-count').textContent = appState.blockedUsers.length;
-        document.getElementById('blocked-users-list').textContent = appState.blockedUsers.length ? appState.blockedUsers.join(', ') : 'No blocked users.';
+        const cntEl = gdmEl('blocked-count');
+        const listEl = gdmEl('blocked-users-list');
+        if (cntEl) cntEl.textContent = appState.blockedUsers.length;
+        if (!listEl) return;
+        if (!appState.blockedUsers.length) {
+            listEl.textContent = 'No blocked users.';
+            return;
+        }
+        listEl.innerHTML = appState.blockedUsers.map(u => `
+            <div class="flex items-center justify-between py-1 border-b border-white/5 last:border-b-0">
+                <span class="text-white font-medium">${gdmEsc(u)}</span>
+                <button type="button" onclick="unblockUser('${gdmEsc(u)}')" class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-200 text-[10px] font-bold">Unblock</button>
+            </div>
+        `).join('');
     }
 
     function setProfileGridTab(tab) {
         appState.profileGridTab = tab;
         ['all', 'posts', 'clips'].forEach(t => {
-            const btn = document.getElementById(`pgrid-tab-${t}`);
-            btn.className = t === tab ? 'flex-1 py-2 text-xs font-semibold text-cyan-400 border-b-2 border-cyan-400' : 'flex-1 py-2 text-xs font-semibold text-slate-400 hover:text-white';
+            const btn = gdmEl(`pgrid-tab-${t}`);
+            if (btn) btn.className = t === tab ? 'flex-1 py-2 text-xs font-semibold text-cyan-400 border-b-2 border-cyan-400' : 'flex-1 py-2 text-xs font-semibold text-slate-400 hover:text-white';
         });
         renderProfileGrid();
     }
 
     function renderProfileGrid() {
-        const grid = document.getElementById('profile-posts-grid');
+        const grid = gdmEl('profile-posts-grid');
         if (!grid) return;
         const userPosts = appState.posts.filter(p => p.user === appState.profile.name || p.handle === appState.profile.handle);
         const userClips = appState.clips.filter(c => c.user === appState.profile.name);
 
-        const statEl = document.getElementById('stat-posts');
+        const statEl = gdmEl('stat-posts');
         if (statEl) statEl.textContent = userPosts.length + userClips.length;
 
         let items = [];
@@ -3544,18 +3750,18 @@
         else items = [...userClips.map(c => ({ ...c, kind: 'clip' })), ...userPosts.map(p => ({ ...p, kind: 'post' }))];
 
         if (items.length === 0) {
-            grid.innerHTML = `<div class="col-span-3 text-center py-8 text-xs text-slate-400">No items here yet. Tap "+ Post / Video" to upload!</div>`;
+            grid.innerHTML = `<div class="col-span-3 text-center py-8 text-xs text-slate-400">No items here yet. Tap "+" to upload!</div>`;
             return;
         }
 
         grid.innerHTML = items.map(item => `
             <div onclick="openExploreItem('${item.kind}', '${item.id}')" class="aspect-square rounded-xl overflow-hidden bg-slate-900 border border-white/10 relative cursor-pointer group">
                 ${item.isVideo
-                    ? `<video src="${item.image}" class="w-full h-full object-cover ${item.filter || 'filter-normal'}" muted></video>`
-                    : `<img src="${item.image}" class="w-full h-full object-cover ${item.filter || 'filter-normal'} group-hover:scale-105 transition" alt="">`
+                    ? `<video src="${gdmEsc(item.image)}" class="w-full h-full object-cover ${item.filter || 'filter-normal'}" muted></video>`
+                    : `<img src="${gdmEsc(item.image)}" class="w-full h-full object-cover ${item.filter || 'filter-normal'} group-hover:scale-105 transition" alt="">`
                 }
                 <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/70 text-[9px] text-white font-bold">
-                    ${item.kind === 'clip' ? `▶ ${item.duration || 'Clip'}` : '🖼️'}
+                    ${item.kind === 'clip' ? `▶ ${gdmEsc(item.duration || 'Clip')}` : '🖼️'}
                 </span>
                 <div class="absolute bottom-1 left-1.5 text-[9px] font-bold text-white drop-shadow">
                     ❤️ ${item.likes >= 1000 ? (item.likes/1000).toFixed(1) + 'K' : item.likes}
@@ -3564,176 +3770,7 @@
         `).join('');
     }
 
-    function openAIDrawer() { document.getElementById('ai-drawer').classList.remove('hidden'); }
-    function closeAIDrawer() { document.getElementById('ai-drawer').classList.add('hidden'); }
-    function quickAIPrompt(mode) {
-        const out = document.getElementById('ai-chat-output');
-        if (mode === 'Viral Caption') out.innerHTML = `<span class="text-cyan-300 font-semibold">Gdm AI Caption:</span> <em>"Chasing neon horizons & future frequencies ✨🚀 #GdmUniverse #CyberVibes"</em>`;
-        else if (mode === 'Auto-Translate') out.innerHTML = `<span class="text-indigo-300 font-semibold">Gdm AI Translate:</span> Auto-translation is active for all incoming DMs and Clip comments across 40+ languages.`;
-        else out.innerHTML = `<span class="text-violet-300 font-semibold">Trending Tags:</span> <code>#GdmFuture #CyberPulse #NeonVibes #GdmClips #CosmicLife</code>`;
-    }
-    function askGdmAI() {
-        const input = document.getElementById('ai-prompt-input');
-        const q = input.value.trim();
-        if (!q) return;
-        document.getElementById('ai-chat-output').innerHTML = `<span class="text-cyan-300 font-semibold">Gdm AI:</span> Here’s an idea for "<em>${q}</em>": Pair a dark neon visual with <strong>Cyber Pulse 2099</strong> and caption it: <em>"Chasing future horizons ✨🚀 #Gdm"</em>.`;
-        input.value = '';
-    }
-</script>
-</body>
-</html>
-    // ==================== PART 4: EXTENDED GLOBAL LANGUAGES ====================
-    const EXTRA_LANGUAGES = [
-        { code: 'es', label: 'Spanish', native: 'Español' },
-        { code: 'fr', label: 'French', native: 'Français' },
-        { code: 'tr', label: 'Turkish', native: 'Türkçe' },
-        { code: 'ja', label: 'Japanese', native: '日本語' },
-        { code: 'ko', label: 'Korean', native: '한국어' }
-    ];
-
-    const EXTRA_I18N = {
-        es: { nav_home: 'Inicio', nav_clips: 'Clips', nav_explore: 'Explorar Viral', nav_chat: 'Mensajes y Llamadas', nav_requests: 'Solicitudes', nav_notif: 'Notificaciones', nav_profile: 'Perfil y Ajustes', btn_create: 'CREAR POST / CLIP' },
-        fr: { nav_home: 'Accueil', nav_clips: 'Clips', nav_explore: 'Explorer Viral', nav_chat: 'Messages & Appels', nav_requests: 'Demandes de suivi', nav_notif: 'Notifications', nav_profile: 'Profil & Réglages', btn_create: 'CRÉER POST / CLIP' },
-        tr: { nav_home: 'Ana Sayfa', nav_clips: 'Klipler', nav_explore: 'Popüler Keşfet', nav_chat: 'Mesajlar ve Aramalar', nav_requests: 'Takip İstekleri', nav_notif: 'Bildirimler', nav_profile: 'Profil ve Ayarlar', btn_create: 'GÖNDERİ / KLİP OLUŞTUR' },
-        ja: { nav_home: 'ホーム', nav_clips: 'クリップ', nav_explore: 'トレンド探索', nav_chat: 'チャット・通話', nav_requests: 'フォローリクエスト', nav_notif: '通知', nav_profile: 'プロフィール・設定', btn_create: '投稿 / クリップ作成' },
-        ko: { nav_home: '홈', nav_clips: '클립', nav_explore: '인기 탐색', nav_chat: '메시지 및 통화', nav_requests: '팔로우 요청', nav_notif: '알림', nav_profile: '프로필 및 설정', btn_create: '게시물 / 클립 만들기' }
-    };
-
-    EXTRA_LANGUAGES.forEach(lang => {
-        if (!LANGUAGES.some(x => x.code === lang.code)) {
-            LANGUAGES.push(lang);
-        }
-    });
-
-    Object.keys(EXTRA_I18N).forEach(code => {
-        I18N_DICT[code] = Object.assign({}, I18N_DICT.en, EXTRA_I18N[code]);
-    });
-
-    // ==================== AUTO-PERSISTENCE & STATE RECOVERY ====================
-    const GDM_PERSIST_KEY = 'gdm_full_universe_v4_state';
-    let gdmCallHistory = [];
-    let gdmDrafts = [];
-
-    function saveFullGdmState() {
-        try {
-            const payload = {
-                appState: {
-                    language: appState.language,
-                    hasSavedAccount: appState.hasSavedAccount,
-                    feedFilter: appState.feedFilter,
-                    exploreCategory: appState.exploreCategory,
-                    followedUsers: appState.followedUsers,
-                    followRequests: appState.followRequests,
-                    blockedUsers: appState.blockedUsers,
-                    isPrivateAccount: appState.isPrivateAccount,
-                    passcodeLockEnabled: appState.passcodeLockEnabled,
-                    passcodePin: appState.passcodePin,
-                    tvPairCode: appState.tvPairCode,
-                    supabaseUrl: appState.supabaseUrl,
-                    supabaseKey: appState.supabaseKey,
-                    profile: appState.profile,
-                    notifications: appState.notifications,
-                    stories: appState.stories,
-                    posts: appState.posts,
-                    clips: appState.clips,
-                    chats: appState.chats
-                },
-                modules: GDM_FEATURE_MODULES,
-                callHistory: gdmCallHistory,
-                drafts: gdmDrafts,
-                savedAt: new Date().toISOString()
-            };
-            localStorage.setItem(GDM_PERSIST_KEY, JSON.stringify(payload));
-        } catch (_) {}
-    }
-
-    function restoreFullGdmState() {
-        try {
-            const raw = localStorage.getItem(GDM_PERSIST_KEY);
-            if (!raw) return;
-            const parsed = JSON.parse(raw);
-            if (parsed && parsed.appState) {
-                Object.assign(appState, parsed.appState);
-                if (parsed.appState.profile) {
-                    appState.profile = Object.assign({}, appState.profile, parsed.appState.profile);
-                }
-            }
-            if (Array.isArray(parsed.callHistory)) gdmCallHistory = parsed.callHistory;
-            if (Array.isArray(parsed.drafts)) gdmDrafts = parsed.drafts;
-            if (Array.isArray(parsed.modules) && parsed.modules.length) {
-                GDM_FEATURE_MODULES.splice(0, GDM_FEATURE_MODULES.length, ...parsed.modules);
-            }
-        } catch (_) {}
-    }
-
-    // ==================== LIVE TRANSLATION HELPER ====================
-    async function translateGdmText(text, targetLang = 'en') {
-        const clean = String(text || '').trim();
-        if (!clean) return '';
-        try {
-            const endpoint = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(clean)}`;
-            const res = await fetch(endpoint);
-            const data = await res.json();
-            const translated = (data && Array.isArray(data[0]))
-                ? data[0].map(part => part[0]).join('')
-                : clean;
-            return translated || clean;
-        } catch (_) {
-            return clean;
-        }
-    }
-
-    window.translateActiveComment = async function (commentIndex) {
-        if (!activeCommentTarget) return;
-        const item = activeCommentTarget.type === 'post'
-            ? appState.posts.find(p => p.id === activeCommentTarget.id)
-            : appState.clips.find(c => c.id === activeCommentTarget.id);
-        if (!item || !item.comments || !item.comments[commentIndex]) return;
-        const cObj = item.comments[commentIndex];
-        const target = appState.language || 'en';
-        showToast(`Translating to ${target.toUpperCase()}...`);
-        const tr = await translateGdmText(cObj.text, target);
-        cObj.translatedText = tr;
-        renderCommentsList();
-    };
-
-    // ==================== CALL HISTORY & DIAGNOSTICS ====================
-    function recordGdmCallEvent(mode, peerName, statusLabel = 'Started') {
-        gdmCallHistory.unshift({
-            id: 'call_' + Date.now(),
-            mode: mode === 'video' ? 'Video Call' : 'Voice Call',
-            peer: peerName || 'Friend',
-            status: statusLabel,
-            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        });
-        if (gdmCallHistory.length > 30) gdmCallHistory.pop();
-        saveFullGdmState();
-    }
-
-    // ==================== DRAFT SAVER & EXPORT HELPERS ====================
-    window.saveCurrentStudioDraft = function () {
-        const caption = (document.getElementById('create-caption-input')?.value || '').trim();
-        const song = (document.getElementById('user-custom-song-inp')?.value || selectedSong?.title || '').trim();
-        const collab = (document.getElementById('create-collab-select')?.value || '').trim();
-        if (!caption && !song) {
-            showToast('Write a caption or pick a song to save a draft.');
-            return;
-        }
-        gdmDrafts.unshift({
-            id: 'dr_' + Date.now(),
-            type: createType,
-            duration: selectedClipDuration,
-            filter: selectedFilterClass,
-            caption,
-            song,
-            collab,
-            savedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        });
-        saveFullGdmState();
-        showToast('Draft saved locally on this device!');
-    };
-
-    window.exportGdmBackupJson = function () {
+    function exportGdmBackupJson() {
         try {
             saveFullGdmState();
             const raw = localStorage.getItem(GDM_PERSIST_KEY) || '{}';
@@ -3748,375 +3785,51 @@
         } catch (_) {
             showToast('Could not export backup.');
         }
-    };
-
-    // ==================== HOOKS & AUTO-SAVE SCHEDULER ====================
-    const _origStartCall = window.startCall;
-    if (typeof _origStartCall === 'function') {
-        window.startCall = function (mode, customTitle = null, customParticipants = null) {
-            const peer = customTitle || (appState.chats.find(c => c.id === currentChatId)?.name) || 'Friend Call';
-            recordGdmCallEvent(mode, peer, 'Connected');
-            return _origStartCall.apply(this, arguments);
-        };
     }
 
-    const _origPublishCreation = window.publishCreation;
-    if (typeof _origPublishCreation === 'function') {
-        window.publishCreation = async function () {
-            const res = await _origPublishCreation.apply(this, arguments);
-            saveFullGdmState();
-            return res;
-        };
+    function showActivitySummaryToast() {
+        showToast(`Posts: ${appState.posts.length} • Clips: ${appState.clips.length} • Calls: ${gdmCallHistory.length} • Drafts: ${gdmDrafts.length}`);
     }
 
-    const _origCompleteAccountCreation = window.completeAccountCreation;
-    if (typeof _origCompleteAccountCreation === 'function') {
-        window.completeAccountCreation = function () {
-            const res = _origCompleteAccountCreation.apply(this, arguments);
-            saveFullGdmState();
-            return res;
-        };
+    function resetLocalCacheSafely() {
+        try { localStorage.removeItem(GDM_PERSIST_KEY); } catch (_) {}
+        showToast('Local cache cleared. Reloading...');
+        setTimeout(() => { try { location.reload(); } catch (_) {} }, 500);
     }
 
-    const _origSaveProfileChanges = window.saveProfileChanges;
-    if (typeof _origSaveProfileChanges === 'function') {
-        window.saveProfileChanges = function () {
-            const res = _origSaveProfileChanges.apply(this, arguments);
-            saveFullGdmState();
-            return res;
-        };
+    function openAIDrawer() { gdmEl('ai-drawer')?.classList.remove('hidden'); }
+    function closeAIDrawer() { gdmEl('ai-drawer')?.classList.add('hidden'); }
+    function quickAIPrompt(mode) {
+        const out = gdmEl('ai-chat-output');
+        if (!out) return;
+        if (mode === 'Viral Caption') out.innerHTML = `<span class="text-cyan-300 font-semibold">Gdm AI Caption:</span> <em>"Chasing neon horizons & future frequencies ✨🚀 #GdmUniverse #CyberVibes"</em>`;
+        else if (mode === 'Auto-Translate') out.innerHTML = `<span class="text-indigo-300 font-semibold">Gdm AI Translate:</span> Auto-translation is active for comments and messages across 14+ languages.`;
+        else out.innerHTML = `<span class="text-violet-300 font-semibold">Trending Tags:</span> <code>#GdmFuture #CyberPulse #NeonVibes #GdmClips #CosmicLife</code>`;
+    }
+    function askGdmAI() {
+        const input = gdmEl('ai-prompt-input');
+        const q = (input?.value || '').trim();
+        if (!q) return;
+        const out = gdmEl('ai-chat-output');
+        if (out) out.innerHTML = `<span class="text-cyan-300 font-semibold">Gdm AI:</span> Here’s an idea for "<em>${gdmEsc(q)}</em>": Pair a dark neon visual with <strong>Cyber Pulse 2099</strong> and caption it: <em>"Chasing future horizons ✨🚀 #Gdm"</em>.`;
+        if (input) input.value = '';
     }
 
-    setInterval(() => {
-        saveFullGdmState();
-    }, 15000);
-
-    restoreFullGdmState();
-    if (typeof renderLanguageOptions === 'function') renderLanguageOptions();
-    if (typeof applyLanguage === 'function') applyLanguage(appState.language || 'en');
-    if (typeof renderAll === 'function') {
-        renderAll();
-    } else {
-        if (typeof renderStories === 'function') renderStories();
-        if (typeof renderHomeFeed === 'function') renderHomeFeed();
-        if (typeof renderExploreHub === 'function') renderExploreHub();
-        if (typeof renderClipViewport === 'function') renderClipViewport();
-        if (typeof renderChatList === 'function') renderChatList();
-        if (typeof renderProfileGrid === 'function') renderProfileGrid();
-        if (typeof renderProfileFollowingList === 'function') renderProfileFollowingList();
-    }
-</script>
-</body>
-</html>
-    // ==================== PART 5: EXTRA FEATURES & UTILITIES ====================
-
-    // 1. Safe DOM & Text Helpers
-    function gdmSafeEl(id) {
-        return document.getElementById(id) || null;
-    }
-
-    function gdmSafeText(val, fallback = '') {
-        if (val === undefined || val === null) return fallback;
-        return String(val);
-    }
-
-    function gdmEscapeHtml(str) {
-        return gdmSafeText(str)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
-    }
-
-    function gdmFormatNumber(num) {
-        const n = Number(num || 0);
-        if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
-        if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
-        return String(n);
-    }
-
-    // 2. Chat Message Search inside Active Room
-    window.gdmSearchRoomMessages = function (queryStr) {
-        const q = gdmSafeText(queryStr).trim().toLowerCase();
-        const chat = (typeof appState !== 'undefined' && Array.isArray(appState.chats))
-            ? appState.chats.find(c => c.id === currentChatId)
-            : null;
-        const container = gdmSafeEl('room-messages-container');
-        if (!chat || !container) return;
-
-        if (!q) {
-            if (typeof renderRoomMessages === 'function') renderRoomMessages();
-            return;
-        }
-
-        const matched = (chat.messages || []).filter(m =>
-            gdmSafeText(m.text).toLowerCase().includes(q) ||
-            gdmSafeText(m.author).toLowerCase().includes(q)
-        );
-
-        if (!matched.length) {
-            container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No messages matching "${gdmEscapeHtml(q)}".</div>`;
-            return;
-        }
-
-        container.innerHTML = matched.map(m => `
-            <div class="p-3 rounded-2xl glass-panel border border-cyan-400/25 text-xs space-y-1">
-                <div class="flex items-center justify-between text-[10px] text-cyan-300">
-                    <span>${gdmEscapeHtml(m.author || (m.sender === 'me' ? 'You' : chat.name))}</span>
-                    <span>${gdmEscapeHtml(m.time || '')}</span>
-                </div>
-                <div class="text-white">${gdmEscapeHtml(m.text || '')}</div>
-            </div>
-        `).join('');
-    };
-
-    // 3. Quick Translate Helper for Any Text into Selected App Language
-    window.gdmTranslateIntoCurrentLang = async function (rawText, outBoxId) {
-        const targetLang = (typeof appState !== 'undefined' && appState.language) ? appState.language : 'en';
-        const outEl = gdmSafeEl(outBoxId);
-        if (outEl) {
-            outEl.classList.remove('hidden');
-            outEl.textContent = `Translating (${targetLang.toUpperCase()})...`;
-        }
-        const translated = await translateGdmText(rawText, targetLang);
-        if (outEl) {
-            outEl.textContent = `[${targetLang.toUpperCase()}] ${translated}`;
-        }
-        return translated;
-    };
-
-    // 4. Call History & Drafts Summary Modal/Drawer Helper
-    window.gdmShowActivitySummaryToast = function () {
-        const callsCnt = Array.isArray(gdmCallHistory) ? gdmCallHistory.length : 0;
-        const draftsCnt = Array.isArray(gdmDrafts) ? gdmDrafts.length : 0;
-        const postsCnt = (typeof appState !== 'undefined' && Array.isArray(appState.posts)) ? appState.posts.length : 0;
-        const clipsCnt = (typeof appState !== 'undefined' && Array.isArray(appState.clips)) ? appState.clips.length : 0;
-        if (typeof showToast === 'function') {
-            showToast(`Posts: ${postsCnt} • Clips: ${clipsCnt} • Calls: ${callsCnt} • Drafts: ${draftsCnt}`);
-        }
-    };
-
-    // 5. Reset Local Cache Safely (Keeps App Responsive)
-    window.gdmResetLocalCacheSafely = function () {
-        try {
-            localStorage.removeItem(GDM_PERSIST_KEY);
-            localStorage.removeItem('gdm_full_requested_v1');
-            localStorage.removeItem('gdm_app_v3_state');
-        } catch (_) {}
-        if (typeof showToast === 'function') {
-            showToast('Local cache cleared. Reloading...');
-        }
-        setTimeout(() => {
-            try { location.reload(); } catch (_) {}
-        }, 500);
-    };
-
-    // 6. Auto-Enhance Chat Room Header with Search Input if Missing
-    function gdmEnsureChatSearchInput() {
-        const roomView = gdmSafeEl('chat-room-view');
-        const msgBox = gdmSafeEl('room-messages-container');
-        if (!roomView || !msgBox || gdmSafeEl('gdm-chat-search-bar')) return;
-
-        const bar = document.createElement('div');
-        bar.id = 'gdm-chat-search-bar';
-        bar.className = 'px-3 py-1.5 bg-[#070c1c] border-b border-white/5 flex items-center gap-2';
-        bar.innerHTML = `
-            <span class="text-xs text-slate-400">🔍</span>
-            <input type="text" oninput="gdmSearchRoomMessages(this.value)" placeholder="Search messages in this chat..." class="flex-1 bg-white/5 border border-white/10 rounded-full px-3 py-1 text-[11px] text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400">
-        `;
-        roomView.insertBefore(bar, msgBox);
-    }
-
-    // 7. Periodic Health Check & State Sync
-    setInterval(() => {
-        try {
-            if (typeof saveFullGdmState === 'function') saveFullGdmState();
-            if (typeof updateNotifUnreadBadge === 'function') updateNotifUnreadBadge();
-            if (typeof updateFollowRequestsBadge === 'function') updateFollowRequestsBadge();
-        } catch (_) {}
-    }, 30000);
-
-    // Run Part 5 initialization safely
-    try {
-        gdmEnsureChatSearchInput();
-    } catch (_) {}
-    // ==================== PART 6: EDIT PROFILE GENDER/AGE, UNBLOCK & EXTRA TOOLS ====================
-
-    function gdmEnsureEditProfileGenderAgeFields() {
-        const editModal = gdmSafeEl('edit-profile-modal');
-        if (!editModal || gdmSafeEl('gdm-gender-age-row')) return;
-        const bioEl = gdmSafeEl('edit-bio-input');
-        const bioContainer = bioEl ? bioEl.parentElement : null;
-        if (!bioContainer || !bioContainer.parentElement) return;
-
-        const row = document.createElement('div');
-        row.id = 'gdm-gender-age-row';
-        row.className = 'grid grid-cols-2 gap-2.5';
-        row.innerHTML = `
-            <div>
-                <label class="text-[11px] text-slate-400">Gender</label>
-                <select id="edit-gender-input" class="w-full mt-1 bg-[#0b1124] border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                    <option value="Non-binary">Non-binary</option>
-                    <option value="Prefer not to say">Prefer not to say</option>
-                </select>
-            </div>
-            <div>
-                <label class="text-[11px] text-slate-400">Age</label>
-                <input type="number" id="edit-age-input" min="13" max="120" value="22" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
-            </div>
-        `;
-        bioContainer.parentElement.insertBefore(row, bioContainer.nextSibling);
-    }
-
-    const _origOpenEditProfile = window.openEditProfileModal;
-    if (typeof _origOpenEditProfile === 'function') {
-        window.openEditProfileModal = function () {
-            gdmEnsureEditProfileGenderAgeFields();
-            const res = _origOpenEditProfile.apply(this, arguments);
-            if (typeof appState !== 'undefined' && appState.profile) {
-                const gSel = gdmSafeEl('edit-gender-input');
-                const aInp = gdmSafeEl('edit-age-input');
-                if (gSel) gSel.value = appState.profile.gender || 'Male';
-                if (aInp) aInp.value = appState.profile.age || 22;
-            }
-            return res;
-        };
-    }
-
-    const _origSaveProfile = window.saveProfileChanges;
-    if (typeof _origSaveProfile === 'function') {
-        window.saveProfileChanges = function () {
-            if (typeof appState !== 'undefined' && appState.profile) {
-                const gSel = gdmSafeEl('edit-gender-input');
-                const aInp = gdmSafeEl('edit-age-input');
-                if (gSel) appState.profile.gender = gSel.value;
-                if (aInp) {
-                    const parsedAge = parseInt(aInp.value, 10);
-                    if (!isNaN(parsedAge) && parsedAge >= 13 && parsedAge <= 120) {
-                        appState.profile.age = parsedAge;
-                    }
-                }
-            }
-            const res = _origSaveProfile.apply(this, arguments);
-            if (typeof updateProfileMetaDisplay === 'function') updateProfileMetaDisplay();
-            if (typeof saveFullGdmState === 'function') saveFullGdmState();
-            return res;
-        };
-    }
-
-    // ==================== UNBLOCK USER SUPPORT ====================
-    window.gdmUnblockUser = function (username) {
-        if (typeof appState === 'undefined' || !Array.isArray(appState.blockedUsers)) return;
-        const cleanUser = gdmSafeText(username).trim();
-        appState.blockedUsers = appState.blockedUsers.filter(u => u !== cleanUser);
-        if (typeof updateBlockedUI === 'function') updateBlockedUI();
-        if (typeof renderStories === 'function') renderStories();
-        if (typeof renderHomeFeed === 'function') renderHomeFeed();
-        if (typeof renderExploreHub === 'function') renderExploreHub();
-        if (typeof renderClipViewport === 'function') renderClipViewport();
-        if (typeof renderChatList === 'function') renderChatList();
-        if (typeof renderProfileFollowingList === 'function') renderProfileFollowingList();
-        if (typeof saveFullGdmState === 'function') saveFullGdmState();
-        if (typeof showToast === 'function') showToast(`Unblocked ${cleanUser}`);
-    };
-
-    const _origUpdateBlockedUI = window.updateBlockedUI;
-    if (typeof _origUpdateBlockedUI === 'function') {
-        window.updateBlockedUI = function () {
-            _origUpdateBlockedUI.apply(this, arguments);
-            const listEl = gdmSafeEl('blocked-users-list');
-            if (!listEl || typeof appState === 'undefined') return;
-            if (!appState.blockedUsers || appState.blockedUsers.length === 0) {
-                listEl.innerHTML = `<span class="text-slate-400">No blocked users.</span>`;
-                return;
-            }
-            listEl.innerHTML = appState.blockedUsers.map(u => `
-                <div class="flex items-center justify-between py-1 border-b border-white/5 last:border-b-0">
-                    <span class="text-white font-medium">${gdmEscapeHtml(u)}</span>
-                    <button type="button" onclick="gdmUnblockUser('${gdmEscapeHtml(u)}')" class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-200 text-[10px] font-bold">Unblock</button>
-                </div>
-            `).join('');
-        };
-    }
-
-    // ==================== SETTINGS EXTRA TOOLS (PRIVACY SHORTCUT, DRAFTS & CALL LOG) ====================
-    function gdmEnhanceSettingsModal() {
-        const settingsModal = gdmSafeEl('settings-modal');
-        if (!settingsModal || gdmSafeEl('gdm-settings-extra-box')) return;
-        const card = settingsModal.querySelector('.cyber-card');
-        if (!card) return;
-
-        const box = document.createElement('div');
-        box.id = 'gdm-settings-extra-box';
-        box.className = 'p-3.5 rounded-2xl bg-white/5 space-y-2 border border-violet-400/20';
-        box.innerHTML = `
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-cyan-300">🛡️ Privacy, Drafts & Call Logs</span>
-                <button type="button" onclick="closeSettingsModal(); openPrivacyModal();" class="px-2.5 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-[10px] font-bold text-cyan-200">Open Privacy</button>
-            </div>
-            <div class="flex gap-2 flex-wrap pt-1">
-                <button type="button" onclick="saveCurrentStudioDraft()" class="px-3 py-1.5 rounded-xl bg-white/10 text-[11px] font-semibold text-white">💾 Save Draft</button>
-                <button type="button" onclick="exportGdmBackupJson()" class="px-3 py-1.5 rounded-xl bg-white/10 text-[11px] font-semibold text-cyan-200">⬇ Backup JSON</button>
-                <button type="button" onclick="gdmShowActivitySummaryToast()" class="px-3 py-1.5 rounded-xl bg-white/10 text-[11px] font-semibold text-violet-200">📊 Stats</button>
-                <button type="button" onclick="gdmResetLocalCacheSafely()" class="px-3 py-1.5 rounded-xl bg-rose-600/20 border border-rose-500/40 text-[11px] font-bold text-rose-200">↻ Reset Cache</button>
-            </div>
-        `;
-        card.appendChild(box);
-    }
-
-    try {
-        gdmEnsureEditProfileGenderAgeFields();
-        gdmEnhanceSettingsModal();
-        if (typeof updateProfileMetaDisplay === 'function') updateProfileMetaDisplay();
-    } catch (_) {}
-    // ==================== EMERGENCY RECOVERY GUARD (PART 1-6 SAFE) ====================
-    (function gdmInstallEmergencyRecoveryGuard() {
-        if (window.__gdmRecoveryInstalled) return;
-        window.__gdmRecoveryInstalled = true;
-
-        function gdmShowEmergencyBanner(errText) {
+    // Emergency Recovery Guard (Prevents blank screen if any unexpected runtime error occurs)
+    (function installGdmRecoveryGuard() {
+        if (window.__gdmRecoveryGuardActive) return;
+        window.__gdmRecoveryGuardActive = true;
+        window.addEventListener('error', function (ev) {
             try {
-                if (document.getElementById('gdm-emergency-recovery-bar')) return;
+                if (gdmEl('gdm-safe-banner')) return;
                 const bar = document.createElement('div');
-                bar.id = 'gdm-emergency-recovery-bar';
-                bar.style.cssText = 'position:fixed;bottom:12px;left:12px;right:12px;z-index:99999;background:#1e1b4b;border:1px solid #f43f5e;color:#fff;padding:10px 14px;border-radius:14px;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 10px 25px rgba(0,0,0,0.6);';
-                bar.innerHTML = `
-                    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">⚠️ Safe Mode: ${String(errText || 'Script notice').slice(0, 70)}</span>
-                    <button type="button" onclick="window.gdmSafeRecoverApp()" style="background:#00f2fe;color:#020617;border:none;padding:6px 10px;border-radius:10px;font-weight:700;font-size:11px;cursor:pointer;flex-shrink:0;">Fix & Reload</button>
-                `;
+                bar.id = 'gdm-safe-banner';
+                bar.style.cssText = 'position:fixed;bottom:10px;left:10px;right:10px;z-index:99999;background:#1e1b4b;border:1px solid #f43f5e;color:#fff;padding:8px 12px;border-radius:12px;font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;';
+                bar.innerHTML = `<span>⚠️ Safe Notice: ${gdmEsc((ev?.message || 'Minor script notice').slice(0, 65))}</span><button type="button" onclick="this.parentElement.remove(); renderAllUI();" style="background:#00f2fe;color:#020617;border:none;padding:4px 9px;border-radius:8px;font-weight:700;cursor:pointer;">Refresh UI</button>`;
                 document.body.appendChild(bar);
-            } catch (_) {}
-        }
-
-        window.gdmSafeRecoverApp = function () {
-            try {
-                const gate = document.getElementById('onboarding-gate');
-                if (gate && document.getElementById('ob-step-splash')?.classList.contains('hidden') === false) {
-                    // Splash stays accessible if user chooses
-                }
-                const bar = document.getElementById('gdm-emergency-recovery-bar');
-                if (bar) bar.remove();
-                if (typeof initGdmApp === 'function') initGdmApp();
-                if (typeof showToast === 'function') showToast('Gdm recovered safely!');
-            } catch (_) {
-                try { location.reload(); } catch (__) {}
-            }
-        };
-
-        window.addEventListener('error', function (event) {
-            try {
-                const msg = event?.message || 'Minor script error caught';
-                gdmShowEmergencyBanner(msg);
-            } catch (_) {}
-        });
-
-        window.addEventListener('unhandledrejection', function (event) {
-            try {
-                const reason = event?.reason?.message || event?.reason || 'Async notice';
-                gdmShowEmergencyBanner(String(reason));
             } catch (_) {}
         });
     })();
+</script>
+</body>
+</html>
