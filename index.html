@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -131,28 +130,24 @@
     </div>
 
     <!-- Onboarding / Auth Gate -->
-    <div id="onboarding-gate" class="absolute inset-0 z-[110] bg-[#040714] flex flex-col justify-between p-6 overflow-y-auto no-scrollbar">
+    <div id="onboarding-gate" class="hidden absolute inset-0 z-[110] bg-[#040714] flex flex-col justify-between p-6 overflow-y-auto no-scrollbar">
         <div id="ob-step-splash" class="my-auto text-center space-y-5 max-w-sm mx-auto w-full">
-            <div>
-                <h1 class="font-extrabold text-3xl text-cyan-300">Gdm</h1>
-                <p class="text-xs text-slate-400 mt-1">Posts • Clips • Stories • Mutual Follow & Chat • Calls</p>
-            </div>
-
-            <div class="cyber-card rounded-3xl p-4 space-y-3 text-left">
-                <button type="button" onclick="signInWithGoogleSupabase()" class="w-full py-2.5 rounded-xl bg-white text-slate-950 font-bold text-xs">
-                    Continue with Google
-                </button>
-                <div class="space-y-2 pt-2 border-t border-white/10">
-                    <div class="text-[11px] font-bold text-cyan-300">Phone Number OTP</div>
-                    <div class="flex gap-1.5">
-                        <input type="tel" id="auth-phone-input" placeholder="+919876543210" class="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
-                        <button type="button" onclick="sendPhoneOtpSupabase()" class="px-3 py-2 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-bold text-[11px]">Send OTP</button>
-                    </div>
-                    <div id="phone-otp-verify-row" class="hidden flex gap-1.5">
-                        <input type="text" id="auth-otp-code" placeholder="OTP Code" class="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
-                        <button type="button" onclick="verifyPhoneOtpSupabase()" class="px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-[11px]">Verify</button>
-                    </div>
-                </div>
+            <div class="flex flex-col items-center">
+                <svg class="w-24 h-24" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="30" r="2.2" fill="#7dd3fc"/>
+                    <circle cx="48" cy="18" r="2" fill="#7dd3fc"/>
+                    <circle cx="96" cy="28" r="2.2" fill="#7dd3fc"/>
+                    <circle cx="104" cy="68" r="2" fill="#7dd3fc"/>
+                    <circle cx="24" cy="92" r="2" fill="#7dd3fc"/>
+                    <circle cx="76" cy="94" r="2" fill="#7dd3fc"/>
+                    <line x1="20" y1="30" x2="48" y2="18" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+                    <line x1="48" y1="18" x2="96" y2="28" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+                    <line x1="96" y1="28" x2="104" y2="68" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+                    <line x1="24" y1="92" x2="76" y2="94" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+                    <path d="M36 58C46 44 64 36 84 36L92 31L89 41C84 56 73 67 58 70L45 86C39 93 28 91 27 83C26 77 33 73 41 75C46 76 50 72 48 67C45 62 39 62 36 58Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.5"/>
+                </svg>
+                <h1 class="font-extrabold text-3xl text-white mt-1">Gdm</h1>
+                <p class="text-xs text-slate-400 mt-1">Posts • Clips • Stories • Chat • Calls</p>
             </div>
 
             <div class="cyber-card rounded-3xl p-4 space-y-2.5 text-left">
@@ -175,6 +170,23 @@
                     SAVE & ENTER GDM
                 </button>
             </div>
+
+            <div class="cyber-card rounded-3xl p-4 space-y-3 text-left">
+                <button type="button" onclick="signInWithGoogleSupabase()" class="w-full py-2.5 rounded-xl bg-white text-slate-950 font-bold text-xs">
+                    Continue with Google
+                </button>
+                <div class="space-y-2 pt-2 border-t border-white/10">
+                    <div class="text-[11px] font-bold text-cyan-300">Phone Number OTP</div>
+                    <div class="flex gap-1.5">
+                        <input type="tel" id="auth-phone-input" placeholder="+919876543210" class="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+                        <button type="button" onclick="sendPhoneOtpSupabase()" class="px-3 py-2 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-bold text-[11px]">Send OTP</button>
+                    </div>
+                    <div id="phone-otp-verify-row" class="hidden flex gap-1.5">
+                        <input type="text" id="auth-otp-code" placeholder="OTP Code" class="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+                        <button type="button" onclick="verifyPhoneOtpSupabase()" class="px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-[11px]">Verify</button>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -182,7 +194,20 @@
     <aside class="hidden md:flex flex-col justify-between w-64 shrink-0 border-r border-white/10 bg-[#050814]/95 p-5 z-30">
         <div class="space-y-4">
             <div class="flex items-center justify-between">
-                <span class="font-extrabold text-xl text-cyan-300">Gdm</span>
+                <div class="flex items-center gap-2">
+                    <svg class="w-8 h-8 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="30" r="2.2" fill="#7dd3fc"/>
+                        <circle cx="48" cy="18" r="2" fill="#7dd3fc"/>
+                        <circle cx="96" cy="28" r="2.2" fill="#7dd3fc"/>
+                        <circle cx="104" cy="68" r="2" fill="#7dd3fc"/>
+                        <circle cx="24" cy="92" r="2" fill="#7dd3fc"/>
+                        <line x1="20" y1="30" x2="48" y2="18" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+                        <line x1="48" y1="18" x2="96" y2="28" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+                        <line x1="96" y1="28" x2="104" y2="68" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+                        <path d="M36 58C46 44 64 36 84 36L92 31L89 41C84 56 73 67 58 70L45 86C39 93 28 91 27 83C26 77 33 73 41 75C46 76 50 72 48 67C45 62 39 62 36 58Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.5"/>
+                    </svg>
+                    <span class="font-extrabold text-xl text-white">Gdm</span>
+                </div>
                 <span id="rail-cloud-status" class="text-[10px] text-amber-300">Syncing...</span>
             </div>
             <nav class="space-y-1.5">
@@ -210,7 +235,18 @@
         <section id="tab-home" class="tab-view flex-1 flex flex-col overflow-hidden">
             <header class="px-4 py-3 flex items-center justify-between border-b border-white/10 bg-[#050814]/90 z-20">
                 <div class="flex items-center gap-2">
-                    <span class="font-extrabold text-xl text-cyan-300">Gdm</span>
+                    <svg class="w-8 h-8 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="30" r="2.2" fill="#7dd3fc"/>
+                        <circle cx="48" cy="18" r="2" fill="#7dd3fc"/>
+                        <circle cx="96" cy="28" r="2.2" fill="#7dd3fc"/>
+                        <circle cx="104" cy="68" r="2" fill="#7dd3fc"/>
+                        <circle cx="24" cy="92" r="2" fill="#7dd3fc"/>
+                        <line x1="20" y1="30" x2="48" y2="18" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+                        <line x1="48" y1="18" x2="96" y2="28" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+                        <line x1="96" y1="28" x2="104" y2="68" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+                        <path d="M36 58C46 44 64 36 84 36L92 31L89 41C84 56 73 67 58 70L45 86C39 93 28 91 27 83C26 77 33 73 41 75C46 76 50 72 48 67C45 62 39 62 36 58Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.5"/>
+                    </svg>
+                    <span class="font-extrabold text-xl text-white">Gdm</span>
                     <span id="hdr-cloud-badge" class="text-[10px] text-amber-300">Offline</span>
                 </div>
                 <div class="flex items-center gap-1.5">
@@ -338,7 +374,7 @@
                 <header class="px-4 py-3.5 border-b border-white/10 flex items-center justify-between">
                     <div>
                         <h2 class="font-bold text-base text-white">Messages</h2>
-                        <p class="text-[10px] text-slate-400">Mutual followers & added contacts</p>
+                        <p class="text-[10px] text-slate-400">Chat with any Gdm user or contact</p>
                     </div>
                     <button type="button" onclick="switchTab('people')" class="px-3 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-xs font-semibold text-cyan-300">+ Find People</button>
                 </header>
@@ -566,11 +602,7 @@
                 start_url: '.',
                 display: 'standalone',
                 background_color: '#050814',
-                theme_color: '#050814',
-                icons: [
-                    { src: 'https://via.placeholder.com/192.png?text=Gdm', sizes: '192x192', type: 'image/png' },
-                    { src: 'https://via.placeholder.com/512.png?text=Gdm', sizes: '512x512', type: 'image/png' }
-                ]
+                theme_color: '#050814'
             };
             const mBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
             const mUrl = URL.createObjectURL(mBlob);
@@ -595,7 +627,7 @@
         } catch (_) {}
     })();
 
-    const GDM_STORAGE_KEY = 'gdm_full_live_v2';
+    const GDM_STORAGE_KEY = 'gdm_full_fixed_v3';
     const DEFAULT_SB_URL = 'https://pgpjqvotpjrggfgeiozo.supabase.co';
     const DEFAULT_SB_KEY = 'sb_publishable_2IXDOwHeL5Z2tY_mnysE4g_od7ax9N5';
 
@@ -662,6 +694,12 @@
     }
     function uid(prefix) {
         return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+    function normHandle(h) {
+        let s = (h || '').trim();
+        if (!s) return '@user';
+        if (!s.startsWith('@')) s = '@' + s;
+        return s.toLowerCase();
     }
 
     function showToast(msg) {
@@ -741,8 +779,7 @@
 
     async function completeAccountSetup() {
         const name = (el('reg-name').value || '').trim() || 'User';
-        let handle = (el('reg-handle').value || '').trim() || '@user';
-        if (!handle.startsWith('@')) handle = '@' + handle;
+        const handle = normHandle(el('reg-handle').value || '@user');
         const phone = (el('reg-phone').value || '').trim();
 
         state.profile.name = name;
@@ -755,12 +792,13 @@
 
         if (sb) {
             try {
-                await sb.from('profiles').upsert({
+                const { error } = await sb.from('profiles').upsert({
                     name: state.profile.name,
                     handle: state.profile.handle,
                     phone: state.profile.phone,
                     following: state.following
                 }, { onConflict: 'handle' });
+                if (error) showToast('Profile sync: ' + error.message);
                 await syncLiveFromSupabase(true);
             } catch (_) {}
         }
@@ -796,7 +834,7 @@
         if (data?.user) {
             state.profile.phone = phone;
             if (!state.profile.handle || state.profile.handle === '@user') {
-                state.profile.handle = '@' + phone.replace(/[^a-zA-Z0-9]/g, '');
+                state.profile.handle = '@' + phone.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
             }
             state.hasAccount = true;
             saveState();
@@ -846,10 +884,12 @@
                 .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, (p) => {
                     const row = p.new;
                     if (!row) return;
-                    state.messages.push(row);
-                    saveState();
+                    if (!state.messages.some(m => m.id === row.id)) {
+                        state.messages.push(row);
+                        saveState();
+                    }
                     if (activeChatPeer) renderChatRoom();
-                    if (row.sender_handle !== state.profile.handle && (!row.receiver_handle || row.receiver_handle === state.profile.handle)) {
+                    if (row.sender_handle !== state.profile.handle) {
                         triggerPhoneStyleNotification(row.sender_name || 'Message', row.text || 'New message');
                     }
                 })
@@ -857,7 +897,9 @@
                     const row = p.new;
                     if (!row) return;
                     if (row.recipient_handle && row.recipient_handle !== state.profile.handle) return;
-                    state.notifications.unshift(row);
+                    if (!state.notifications.some(n => n.id === row.id)) {
+                        state.notifications.unshift(row);
+                    }
                     updateNotifBadge();
                     renderNotifications();
                     saveState();
@@ -948,6 +990,7 @@
 
             saveState();
             renderAll();
+            if (activeChatPeer) renderChatRoom();
             if (!silent) showToast('Synced');
         } catch (_) {}
     }
@@ -1031,13 +1074,14 @@
                 renderStories();
                 if (sb) {
                     try {
-                        await sb.from('stories').insert({
+                        const { error } = await sb.from('stories').insert({
                             id: storyObj.id,
                             author_name: storyObj.user,
                             author_handle: storyObj.handle,
                             media_url: storyObj.image,
                             caption: storyObj.caption
                         });
+                        if (error) showToast('Story DB: ' + error.message);
                     } catch (_) {}
                 }
                 showToast('Story published');
@@ -1303,7 +1347,7 @@
             renderProfileUI();
             if (sb) {
                 try {
-                    await sb.from('clips').insert({
+                    const { error } = await sb.from('clips').insert({
                         id: item.id,
                         author_name: item.user,
                         author_handle: item.handle,
@@ -1313,6 +1357,7 @@
                         is_video: item.isVideo,
                         likes: 0
                     });
+                    if (error) showToast('Clip DB: ' + error.message);
                 } catch (_) {}
             }
             resetCreateForm();
@@ -1337,7 +1382,7 @@
             renderProfileUI();
             if (sb) {
                 try {
-                    await sb.from('posts').insert({
+                    const { error } = await sb.from('posts').insert({
                         id: item.id,
                         author_name: item.user,
                         author_handle: item.handle,
@@ -1347,6 +1392,7 @@
                         is_video: item.isVideo,
                         likes: 0
                     });
+                    if (error) showToast('Post DB: ' + error.message);
                 } catch (_) {}
             }
             resetCreateForm();
@@ -1421,7 +1467,7 @@
         const box = el('people-directory-list');
         if (!box) return;
         const q = (el('people-search-input')?.value || '').trim().toLowerCase();
-        let list = [...state.users];
+        let list = state.users.filter(u => u.handle && u.handle !== state.profile.handle);
         if (q) {
             list = list.filter(u =>
                 (u.name || '').toLowerCase().includes(q) ||
@@ -1430,7 +1476,7 @@
             );
         }
         if (!list.length) {
-            box.innerHTML = `<div class="text-center py-10 text-xs text-slate-400">No other users found yet.</div>`;
+            box.innerHTML = `<div class="text-center py-10 text-xs text-slate-400">No other users found yet. Tap Refresh.</div>`;
             return;
         }
         box.innerHTML = list.map(u => {
@@ -1454,24 +1500,18 @@
     function renderChatThreads() {
         const box = el('chat-threads-container');
         if (!box) return;
-        const allowed = state.users.filter(u => {
-            const iFollow = state.following.includes(u.handle);
-            const theyFollow = Array.isArray(u.following) && u.following.includes(state.profile.handle);
-            return iFollow || theyFollow;
-        });
-
-        if (!allowed.length) {
-            box.innerHTML = `<div class="text-center py-12 text-xs text-slate-400">Follow users or add by phone number in People to chat.</div>`;
+        const list = state.users.filter(u => u.handle && u.handle !== state.profile.handle);
+        if (!list.length) {
+            box.innerHTML = `<div class="text-center py-12 text-xs text-slate-400">No users yet. Open another account and save profile, then tap Sync.</div>`;
             return;
         }
-
-        box.innerHTML = allowed.map(u => `
+        box.innerHTML = list.map(u => `
             <div onclick="openChatWith('${esc(u.handle)}', '${esc(u.name)}')" class="cyber-card rounded-2xl p-3 flex items-center justify-between cursor-pointer hover:border-cyan-400/50">
                 <div>
                     <div class="text-xs font-bold text-white">${esc(u.name)}</div>
                     <div class="text-[10px] text-cyan-300">${esc(u.handle)}</div>
                 </div>
-                <span class="text-xs text-cyan-300">Open →</span>
+                <span class="text-xs text-cyan-300">Chat →</span>
             </div>
         `).join('');
     }
@@ -1530,7 +1570,10 @@
         saveState();
         renderChatRoom();
         if (sb) {
-            try { await sb.from('messages').insert(msg); } catch (_) {}
+            try {
+                const { error } = await sb.from('messages').insert(msg);
+                if (error) showToast('Chat DB: ' + error.message);
+            } catch (_) {}
         }
     }
 
@@ -1745,9 +1788,7 @@
 
     async function saveProfileChanges() {
         state.profile.name = (el('edit-name-input').value || '').trim() || 'User';
-        let h = (el('edit-handle-input').value || '').trim() || '@user';
-        if (!h.startsWith('@')) h = '@' + h;
-        state.profile.handle = h;
+        state.profile.handle = normHandle(el('edit-handle-input').value || '@user');
         state.profile.phone = (el('edit-phone-input').value || '').trim();
         state.profile.bio = (el('edit-bio-input').value || '').trim();
         state.hasAccount = true;
@@ -1762,6 +1803,7 @@
                     phone: state.profile.phone,
                     following: state.following
                 }, { onConflict: 'handle' });
+                await syncLiveFromSupabase(true);
             } catch (_) {}
         }
         showToast('Profile saved');
