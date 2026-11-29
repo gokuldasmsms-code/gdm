@@ -4568,5 +4568,21 @@ semibold">Gdm AI:</span> Here’s an idea for "<em>${q}</em>": Pair a dark neon 
         input.value = ''; 
     } 
 </script> 
+    <script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const btn = document.querySelector('button, a, [role="button"]');
+    const hideSplash = () => {
+      document.querySelectorAll('[id*="splash"], [id*="loader"], [id*="loading"], [class*="splash"], [class*="loader"], [class*="loading"]').forEach(el => {
+        el.style.display = 'none';
+        el.style.visibility = 'hidden';
+        el.style.opacity = '0';
+        el.style.pointerEvents = 'none';
+      });
+    };
+    setTimeout(hideSplash, 1500);
+    document.addEventListener('click', () => setTimeout(hideSplash, 100), true);
+  });
+</script>
+
 </body> 
 </html> 
