@@ -6,9 +6,10 @@
     <meta name="theme-color" content="#050814">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Gdm">
-    <title>Gdm — Futuristic Social Universe</title>
+    <title>Gdm — Futuristic Global Social Universe</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
     <style>
         :root {
             --bg-space: #040712;
@@ -30,8 +31,6 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
-        }
-        body {
             display: flex;
             justify-content: center;
             align-items: center;
@@ -112,14 +111,14 @@
             scrollbar-width: none;
         }
         .glass-panel {
-            background: rgba(11, 17, 36, 0.86);
+            background: rgba(11, 17, 36, 0.88);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.09);
         }
         .cyber-card {
-            background: linear-gradient(145deg, rgba(16, 25, 52, 0.92), rgba(7, 11, 24, 0.96));
-            border: 1px solid rgba(0, 242, 254, 0.2);
+            background: linear-gradient(145deg, rgba(16, 25, 52, 0.94), rgba(7, 11, 24, 0.98));
+            border: 1px solid rgba(0, 242, 254, 0.22);
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
         }
         .neon-ring {
@@ -130,8 +129,14 @@
             box-shadow: 0 0 18px rgba(0, 242, 254, 0.45);
         }
         .bird-svg {
-            filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.85));
+            filter: drop-shadow(0 0 12px rgba(0, 242, 254, 0.88));
         }
+        .filter-normal { filter: none; }
+        .filter-vivid { filter: saturate(1.55) contrast(1.12); }
+        .filter-cyber { filter: hue-rotate(25deg) saturate(1.5) contrast(1.15); }
+        .filter-warm { filter: sepia(0.28) saturate(1.3); }
+        .filter-bw { filter: grayscale(1) contrast(1.15); }
+
         @keyframes eqBar {
             0%, 100% { height: 4px; }
             50% { height: 14px; }
@@ -148,6 +153,7 @@
             animation-play-state: paused;
             height: 5px;
         }
+
         @keyframes slideUp {
             from { transform: translateY(24px); opacity: 0; }
             to { transform: translateY(0); opacity: 1; }
@@ -155,6 +161,7 @@
         .animate-slide-up {
             animation: slideUp 0.22s ease-out forwards;
         }
+
         @keyframes floatHeart {
             0% { transform: translateY(0) scale(0.7); opacity: 1; }
             50% { transform: translateY(-65px) scale(1.35); opacity: 0.95; }
@@ -166,6 +173,7 @@
             animation: floatHeart 1.05s ease-out forwards;
             z-index: 40;
         }
+
         @keyframes pulseLoad {
             0% { transform: translateX(-100%); }
             100% { transform: translateX(350%); }
@@ -177,51 +185,67 @@
 </head>
 <body>
 
+<template id="gdm-constellation-logo-tpl">
+    <svg class="w-full h-full bird-svg" viewBox="0 0 160 120" fill="none">
+        <defs>
+            <radialGradient id="gdmNebulaGrad" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.34"/>
+                <stop offset="55%" stop-color="#4f46e5" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="#040712" stop-opacity="0"/>
+            </radialGradient>
+        </defs>
+        <ellipse cx="82" cy="60" rx="56" ry="40" fill="url(#gdmNebulaGrad)"/>
+        <circle cx="22" cy="36" r="2.2" fill="#93c5fd"/>
+        <circle cx="44" cy="20" r="1.9" fill="#00f2fe"/>
+        <circle cx="118" cy="24" r="2.2" fill="#00f2fe"/>
+        <circle cx="138" cy="52" r="1.9" fill="#a855f7"/>
+        <circle cx="122" cy="88" r="2.1" fill="#00f2fe"/>
+        <circle cx="30" cy="94" r="1.9" fill="#38bdf8"/>
+        <line x1="22" y1="36" x2="44" y2="20" stroke="#38bdf8" stroke-width="0.9" opacity="0.55"/>
+        <line x1="44" y1="20" x2="72" y2="38" stroke="#a855f7" stroke-width="0.85" opacity="0.45"/>
+        <line x1="106" y1="34" x2="118" y2="24" stroke="#00f2fe" stroke-width="0.95" opacity="0.58"/>
+        <line x1="118" y1="24" x2="138" y2="52" stroke="#38bdf8" stroke-width="0.85" opacity="0.48"/>
+        <line x1="104" y1="70" x2="122" y2="88" stroke="#00f2fe" stroke-width="0.9" opacity="0.5"/>
+        <path d="M46 66 C60 44, 86 30, 104 34" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M104 31 L128 38 L108 46 C112 62, 100 76, 78 73" stroke="#00f2fe" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="rgba(0,242,254,0.18)"/>
+        <circle cx="112" cy="37" r="2.1" fill="#ffffff"/>
+        <path d="M72 73 C56 88, 36 102, 24 88 C18 81, 23 68, 32 65" stroke="#e0f2fe" stroke-width="4.2" stroke-linecap="round"/>
+    </svg>
+</template>
+
 <div id="app-shell">
-    <!-- Toast Notification Banner -->
     <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[140] hidden px-4 py-2 rounded-full glass-panel border border-cyan-400/50 text-xs font-medium text-cyan-200 shadow-lg flex items-center gap-2 max-w-[92%]">
         <span class="text-cyan-400">✦</span>
         <span id="toast-msg" class="truncate">Ready</span>
     </div>
 
-    <!-- ==================== SPLASH & ONBOARDING GATE ==================== -->
+    <!-- SPLASH & ONBOARDING GATE -->
     <div id="onboarding-gate" class="absolute inset-0 z-[110] bg-gradient-to-b from-[#070d24] via-[#040714] to-[#02040a] flex flex-col justify-between p-6 overflow-y-auto no-scrollbar">
-        <div id="ob-step-splash" class="my-auto text-center space-y-6 max-w-sm mx-auto w-full">
-            <div class="relative w-44 h-44 mx-auto rounded-3xl bg-[#070d22]/90 border border-cyan-400/30 flex items-center justify-center shadow-[0_0_45px_rgba(0,242,254,0.22)] overflow-hidden">
-                <svg class="w-36 h-36 bird-svg" viewBox="0 0 120 120" fill="none">
-                    <circle cx="16" cy="36" r="2.2" fill="#00f2fe"/>
-                    <circle cx="34" cy="20" r="1.8" fill="#a855f7"/>
-                    <circle cx="96" cy="24" r="2.2" fill="#00f2fe"/>
-                    <circle cx="106" cy="54" r="1.8" fill="#a855f7"/>
-                    <circle cx="92" cy="88" r="2" fill="#00f2fe"/>
-                    <circle cx="24" cy="92" r="1.8" fill="#38bdf8"/>
-                    <line x1="16" y1="36" x2="34" y2="20" stroke="#00f2fe" stroke-width="0.9" opacity="0.55"/>
-                    <line x1="34" y1="20" x2="54" y2="38" stroke="#a855f7" stroke-width="0.8" opacity="0.45"/>
-                    <line x1="86" y1="32" x2="96" y2="24" stroke="#00f2fe" stroke-width="0.9" opacity="0.55"/>
-                    <line x1="96" y1="24" x2="106" y2="54" stroke="#38bdf8" stroke-width="0.8" opacity="0.45"/>
-                    <line x1="84" y1="68" x2="92" y2="88" stroke="#00f2fe" stroke-width="0.9" opacity="0.5"/>
-                    <path d="M32 62 C46 42, 68 30, 82 33" stroke="#f0f9ff" stroke-width="4.5" stroke-linecap="round"/>
-                    <path d="M82 30 L103 36 L85 43 C88 58, 78 72, 58 70" stroke="#00f2fe" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="rgba(0,242,254,0.18)"/>
-                    <circle cx="88" cy="36" r="2.2" fill="#ffffff"/>
-                    <path d="M50 70 C38 84, 24 98, 14 86 C9 79, 13 68, 20 65" stroke="#e0f2fe" stroke-width="4.2" stroke-linecap="round"/>
-                </svg>
+        <div id="ob-step-splash" class="my-auto text-center space-y-5 max-w-sm mx-auto w-full">
+            <div class="flex items-center justify-between px-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Gdm Universe</span>
+                <span id="splash-version-badge" class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-[10px] font-bold text-cyan-300">v4.0 Full</span>
+            </div>
+
+            <div class="relative w-52 h-40 mx-auto rounded-3xl bg-[#070d22]/90 border border-cyan-400/30 flex items-center justify-center shadow-[0_0_45px_rgba(0,242,254,0.22)] overflow-hidden p-2">
+                <div id="splash-logo-slot" class="w-full h-full"></div>
             </div>
 
             <div class="space-y-1.5">
                 <h1 class="font-cyber font-extrabold text-3xl bg-gradient-to-r from-white via-cyan-200 to-violet-300 bg-clip-text text-transparent">Gdm Connect</h1>
-                <p class="text-xs text-slate-400">Global Social Universe • Clips • Stories • Calls</p>
+                <p class="text-xs text-slate-400">Global Social • Clips (60s+) • Multi-Language • Calls</p>
             </div>
 
             <div class="w-48 h-1.5 mx-auto rounded-full bg-white/10 overflow-hidden">
                 <div class="w-16 h-full rounded-full bg-gradient-to-r from-cyan-400 to-violet-500 splash-bar-anim"></div>
             </div>
 
-            <div class="space-y-2.5 pt-2">
+            <div class="space-y-2 pt-2">
                 <button type="button" onclick="proceedFromSplash()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-violet-600 font-bold text-xs text-white tracking-wider cyan-glow">
                     ENTER GDM UNIVERSE →
                 </button>
                 <button type="button" onclick="skipOnboardingToApp()" class="w-full py-2.5 rounded-2xl glass-panel font-semibold text-xs text-cyan-200">
-                    Open Directly (Skip Setup)
+                    Open App Directly
                 </button>
                 <div id="returning-account-banner" class="hidden cyber-card rounded-2xl p-3 flex items-center justify-between text-left">
                     <div>
@@ -235,47 +259,40 @@
             </div>
         </div>
 
-        <!-- Step 2: Language Selection -->
         <div id="ob-step-language" class="hidden my-auto space-y-5 max-w-md mx-auto w-full animate-slide-up">
             <div class="flex items-center justify-between">
                 <button type="button" onclick="showOnboardingStep('splash')" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-xs">←</button>
                 <span class="text-[11px] font-bold text-cyan-300 uppercase tracking-wider">Step 1 • Language</span>
                 <button type="button" onclick="skipOnboardingToApp()" class="text-[11px] text-slate-400 hover:text-white">Enter App</button>
             </div>
-
             <div class="text-center space-y-1">
                 <h2 class="font-bold text-xl text-white">Select Your Language</h2>
-                <p class="text-xs text-slate-400">Choose your preferred language for Gdm</p>
+                <p class="text-xs text-slate-400">English, Malayalam, Russian, Italian, Indonesian & more</p>
             </div>
-
-            <div id="language-options-grid" class="grid grid-cols-2 gap-2.5"></div>
-
+            <div id="language-options-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-64 overflow-y-auto no-scrollbar"></div>
             <button type="button" onclick="confirmLanguageAndRouteAccount()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 font-bold text-xs text-white cyan-glow">
                 CONTINUE →
             </button>
         </div>
 
-        <!-- Step 3: Create Account / Login -->
         <div id="ob-step-account" class="hidden my-auto space-y-4 max-w-md mx-auto w-full animate-slide-up">
             <div class="flex items-center justify-between">
                 <button type="button" onclick="showOnboardingStep('language')" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-xs">←</button>
                 <span class="text-[11px] font-bold text-cyan-300 uppercase tracking-wider">Step 2 • Account</span>
                 <button type="button" onclick="skipOnboardingToApp()" class="text-[11px] text-slate-400 hover:text-white">Enter App</button>
             </div>
-
             <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-white/5 border border-white/10">
                 <button type="button" onclick="setAuthMode('create')" id="auth-tab-create" class="py-2 rounded-xl bg-cyan-400 text-slate-950 font-bold text-xs">Create Account</button>
                 <button type="button" onclick="setAuthMode('login')" id="auth-tab-login" class="py-2 rounded-xl text-slate-300 font-semibold text-xs">Existing Account</button>
             </div>
-
             <div id="auth-create-form" class="cyber-card rounded-3xl p-4 space-y-3">
                 <div>
                     <label class="text-[11px] text-slate-400">Full Name</label>
-                    <input type="text" id="reg-name" value="Gdm Explorer" placeholder="Your name" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white">
+                    <input type="text" id="reg-name" value="Gdm Explorer" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white">
                 </div>
                 <div>
                     <label class="text-[11px] text-slate-400">Username (@handle)</label>
-                    <input type="text" id="reg-handle" value="@goku_gdm" placeholder="@username" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white">
+                    <input type="text" id="reg-handle" value="@goku_gdm" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white">
                 </div>
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
@@ -294,13 +311,12 @@
                 </div>
                 <div>
                     <label class="text-[11px] text-slate-400">Password</label>
-                    <input type="password" id="reg-password" value="gdm12345" placeholder="Create strong password" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white">
+                    <input type="password" id="reg-password" value="gdm12345" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white">
                 </div>
                 <button type="button" onclick="completeAccountCreation()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-violet-600 font-bold text-xs text-white cyan-glow">
                     CREATE & LOGIN TO GDM
                 </button>
             </div>
-
             <div id="auth-login-form" class="hidden cyber-card rounded-3xl p-4 space-y-3">
                 <div>
                     <label class="text-[11px] text-slate-400">Username (@handle)</label>
@@ -317,7 +333,7 @@
         </div>
     </div>
 
-    <!-- ==================== TV / PC PASSCODE LOCK OVERLAY ==================== -->
+    <!-- PASSCODE LOCK -->
     <div id="passcode-lock-screen" class="hidden absolute inset-0 z-[105] bg-[#040712]/98 backdrop-blur-xl flex flex-col items-center justify-center p-6">
         <div class="cyber-card rounded-3xl p-6 max-w-sm w-full text-center space-y-4">
             <div class="text-2xl">🔐</div>
@@ -330,19 +346,11 @@
         </div>
     </div>
 
-    <!-- ==================== DESKTOP / PC & SMART TV LEFT NAVIGATION RAIL ==================== -->
+    <!-- DESKTOP LEFT RAIL -->
     <aside class="desktop-only-rail hidden md:flex flex-col justify-between w-64 shrink-0 border-r border-white/10 bg-[#050814]/95 p-5 z-30">
         <div class="space-y-5">
-            <div onclick="showOnboardingStep('splash'); document.getElementById('onboarding-gate').classList.remove('hidden')" class="flex items-center gap-3 cursor-pointer">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-cyan-400/40 flex items-center justify-center shrink-0">
-                    <svg class="w-6 h-6 bird-svg" viewBox="0 0 120 120" fill="none">
-                        <circle cx="16" cy="36" r="2.2" fill="#00f2fe"/>
-                        <circle cx="96" cy="24" r="2.2" fill="#a855f7"/>
-                        <path d="M32 62 C46 42, 68 30, 82 33" stroke="#f0f9ff" stroke-width="5" stroke-linecap="round"/>
-                        <path d="M82 30 L103 36 L85 43 C88 58, 78 72, 58 70" stroke="#00f2fe" stroke-width="4.5" stroke-linecap="round" fill="rgba(0,242,254,0.2)"/>
-                        <path d="M50 70 C38 84, 24 98, 14 86 C9 79, 13 68, 20 65" stroke="#e0f2fe" stroke-width="4.5" stroke-linecap="round"/>
-                    </svg>
-                </div>
+            <div onclick="openSplashFromUI()" class="flex items-center gap-3 cursor-pointer">
+                <div class="w-12 h-9 rounded-xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-cyan-400/40 flex items-center justify-center shrink-0 overflow-hidden p-0.5 rail-logo-slot"></div>
                 <div>
                     <span class="font-cyber font-extrabold text-xl bg-gradient-to-r from-white via-cyan-200 to-violet-300 bg-clip-text text-transparent">Gdm</span>
                     <div id="rail-cloud-status" class="text-[10px] text-amber-300 font-medium">Local Demo Mode</div>
@@ -350,25 +358,29 @@
             </div>
 
             <nav class="space-y-1.5">
-                <button type="button" onclick="switchTab('home')" id="rail-home" class="rail-btn w-full px-3.5 py-2.5 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-semibold text-sm flex items-center gap-3 transition">
-                    <span class="w-5 text-center">🏠</span> <span data-i18n="nav_home">Home Feed</span>
+                <button type="button" onclick="switchTab('home')" id="rail-home" class="rail-btn w-full px-3.5 py-2.5 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-semibold text-sm flex items-center justify-between transition">
+                    <span class="flex items-center gap-3"><span class="w-5 text-center">🏠</span> <span data-i18n="nav_home">Home Feed</span></span>
                 </button>
-                <button type="button" onclick="switchTab('clips')" id="rail-clips" class="rail-btn w-full px-3.5 py-2.5 rounded-2xl text-slate-300 hover:bg-white/5 hover:text-white font-medium text-sm flex items-center gap-3 transition">
-                    <span class="w-5 text-center">🎬</span> <span data-i18n="nav_clips">Clips (Swipe)</span>
+                <button type="button" onclick="switchTab('clips')" id="rail-clips" class="rail-btn w-full px-3.5 py-2.5 rounded-2xl text-slate-300 hover:bg-white/5 hover:text-white font-medium text-sm flex items-center justify-between transition">
+                    <span class="flex items-center gap-3"><span class="w-5 text-center">🎬</span> <span data-i18n="nav_clips">Clips (Swipe)</span></span>
                 </button>
-                <button type="button" onclick="switchTab('explore')" id="rail-explore" class="rail-btn w-full px-3.5 py-2.5 rounded-2xl text-slate-300 hover:bg-white/5 hover:text-white font-medium text-sm flex items-center gap-3 transition">
-                    <span class="w-5 text-center">🔥</span> <span data-i18n="nav_explore">Explore Viral</span>
+                <button type="button" onclick="switchTab('explore')" id="rail-explore" class="rail-btn w-full px-3.5 py-2.5 rounded-2xl text-slate-300 hover:bg-white/5 hover:text-white font-medium text-sm flex items-center justify-between transition">
+                    <span class="flex items-center gap-3"><span class="w-5 text-center">🔥</span> <span data-i18n="nav_explore">Explore Viral</span></span>
                 </button>
                 <button type="button" onclick="switchTab('chat')" id="rail-chat" class="rail-btn w-full px-3.5 py-2.5 rounded-2xl text-slate-300 hover:bg-white/5 hover:text-white font-medium text-sm flex items-center justify-between transition">
                     <span class="flex items-center gap-3"><span class="w-5 text-center">💬</span> <span data-i18n="nav_chat">Messages & Calls</span></span>
                     <span class="w-2 h-2 rounded-full bg-violet-400"></span>
                 </button>
+                <button type="button" onclick="openFollowRequestsModal()" class="w-full px-3.5 py-2.5 rounded-2xl text-slate-300 hover:bg-white/5 hover:text-white font-medium text-sm flex items-center justify-between transition">
+                    <span class="flex items-center gap-3"><span class="w-5 text-center">📩</span> <span data-i18n="nav_requests">Follow Requests</span></span>
+                    <span id="rail-req-badge" class="px-2 py-0.5 rounded-full bg-violet-400 text-slate-950 font-extrabold text-[10px]">2</span>
+                </button>
                 <button type="button" onclick="openNotificationsCenter()" class="w-full px-3.5 py-2.5 rounded-2xl text-slate-300 hover:bg-white/5 hover:text-white font-medium text-sm flex items-center justify-between transition">
                     <span class="flex items-center gap-3"><span class="w-5 text-center">🔔</span> <span data-i18n="nav_notif">Notifications</span></span>
                     <span id="rail-notif-badge" class="px-2 py-0.5 rounded-full bg-cyan-400 text-slate-950 font-extrabold text-[10px]">3</span>
                 </button>
-                <button type="button" onclick="switchTab('profile')" id="rail-profile" class="rail-btn w-full px-3.5 py-2.5 rounded-2xl text-slate-300 hover:bg-white/5 hover:text-white font-medium text-sm flex items-center gap-3 transition">
-                    <span class="w-5 text-center">👤</span> <span data-i18n="nav_profile">Profile & Settings</span>
+                <button type="button" onclick="switchTab('profile')" id="rail-profile" class="rail-btn w-full px-3.5 py-2.5 rounded-2xl text-slate-300 hover:bg-white/5 hover:text-white font-medium text-sm flex items-center justify-between transition">
+                    <span class="flex items-center gap-3"><span class="w-5 text-center">👤</span> <span data-i18n="nav_profile">Profile & Settings</span></span>
                 </button>
             </nav>
 
@@ -390,35 +402,30 @@
         </div>
     </aside>
 
-    <!-- ==================== CENTER MAIN STAGE ==================== -->
+    <!-- CENTER MAIN STAGE -->
     <main class="flex-1 flex flex-col overflow-hidden relative min-w-0">
 
         <!-- TAB 1: HOME & STORIES -->
         <section id="tab-home" class="tab-view flex-1 flex flex-col overflow-hidden">
             <header class="px-3.5 pt-3.5 pb-2.5 flex items-center justify-between border-b border-white/10 bg-[#050814]/90 z-20 gap-2">
-                <div class="flex items-center gap-2 shrink-0">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-cyan-400/40 flex items-center justify-center">
-                        <svg class="w-6 h-6 bird-svg" viewBox="0 0 120 120" fill="none">
-                            <circle cx="16" cy="36" r="2.2" fill="#00f2fe"/>
-                            <circle cx="96" cy="24" r="2.2" fill="#a855f7"/>
-                            <path d="M32 62 C46 42, 68 30, 82 33" stroke="#f0f9ff" stroke-width="5" stroke-linecap="round"/>
-                            <path d="M82 30 L103 36 L85 43 C88 58, 78 72, 58 70" stroke="#00f2fe" stroke-width="4.5" stroke-linecap="round" fill="rgba(0,242,254,0.2)"/>
-                            <path d="M50 70 C38 84, 24 98, 14 86 C9 79, 13 68, 20 65" stroke="#e0f2fe" stroke-width="4.5" stroke-linecap="round"/>
-                        </svg>
-                    </div>
+                <div onclick="openSplashFromUI()" class="flex items-center gap-2 shrink-0 cursor-pointer">
+                    <div class="w-11 h-8 rounded-xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-cyan-400/40 flex items-center justify-center overflow-hidden p-0.5 hdr-logo-slot"></div>
                     <span class="font-cyber font-extrabold text-xl bg-gradient-to-r from-white via-cyan-200 to-violet-300 bg-clip-text text-transparent">Gdm</span>
                 </div>
 
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                    <button type="button" onclick="cycleDeviceViewport()" title="Switch Phone / PC / Smart TV" class="px-2 py-1.5 rounded-full glass-panel border border-white/15 text-[10px] font-semibold text-cyan-200 flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="cycleDeviceViewport()" class="px-2 py-1.5 rounded-full glass-panel border border-white/15 text-[10px] font-semibold text-cyan-200 flex items-center gap-1 shrink-0">
                         <span>📺</span> <span id="header-device-pill">Auto</span>
                     </button>
                     <button type="button" onclick="switchTab('explore')" class="px-2.5 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-[11px] font-semibold text-cyan-200 flex items-center gap-1 shrink-0">
                         <span>🔥</span> Explore
                     </button>
-                    <button type="button" onclick="openAIDrawer()" title="Smart AI" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-sm shrink-0">🤖</button>
-                    <button type="button" onclick="toggleSearchBar()" title="Search" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-xs shrink-0">🔍</button>
-                    <button type="button" onclick="openNotificationsCenter()" title="Notifications & History" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-xs relative shrink-0">
+                    <button type="button" onclick="openFollowRequestsModal()" class="px-2 py-1.5 rounded-full glass-panel border border-violet-400/35 text-[10px] font-bold text-violet-200 shrink-0">
+                        📩 <span id="hdr-req-count">2</span>
+                    </button>
+                    <button type="button" onclick="openAIDrawer()" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-sm shrink-0">🤖</button>
+                    <button type="button" onclick="toggleSearchBar()" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-xs shrink-0">🔍</button>
+                    <button type="button" onclick="openNotificationsCenter()" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-xs relative shrink-0">
                         🔔
                         <span id="notif-unread-badge" class="min-w-[16px] h-4 px-1 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-extrabold text-[9px] flex items-center justify-center absolute -top-1 -right-1">3</span>
                     </button>
@@ -478,7 +485,7 @@
             <div id="explore-content-container" class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-4 pb-24 max-w-3xl mx-auto w-full"></div>
         </section>
 
-        <!-- TAB 2: CLIPS (VERTICAL SNAP SCROLL) -->
+        <!-- TAB 2: CLIPS -->
         <section id="tab-clips" class="tab-view hidden flex-1 flex flex-col relative bg-black overflow-hidden">
             <div class="absolute top-0 left-0 right-0 z-20 p-4 flex items-center justify-between bg-gradient-to-b from-black/85 to-transparent pointer-events-none">
                 <div class="flex items-center gap-2 pointer-events-auto">
@@ -493,8 +500,8 @@
             <div id="clips-scroll-container" class="no-scrollbar" onscroll="handleClipsScroll()"></div>
 
             <div class="absolute right-3 top-1/3 -translate-y-1/2 z-20 flex flex-col gap-2">
-                <button type="button" onclick="scrollClipBy(-1)" title="Previous Clip (Up)" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-white text-xs hover:text-cyan-400">▲</button>
-                <button type="button" onclick="scrollClipBy(1)" title="Next Clip (Down)" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-white text-xs hover:text-cyan-400">▼</button>
+                <button type="button" onclick="scrollClipBy(-1)" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-white text-xs hover:text-cyan-400">▲</button>
+                <button type="button" onclick="scrollClipBy(1)" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-white text-xs hover:text-cyan-400">▼</button>
             </div>
         </section>
 
@@ -542,16 +549,25 @@
 
                 <div class="cyber-card rounded-2xl p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-slate-300">Select Scene or Upload File</span>
+                        <span class="text-xs font-semibold text-slate-300">Select Scene, Filter or Upload File</span>
                         <label class="text-[11px] text-cyan-400 cursor-pointer hover:underline font-medium">
                             📤 Photo / Video
                             <input type="file" accept="image/*,video/*" class="hidden" onchange="handleCustomMediaUpload(event)">
                         </label>
                     </div>
                     <div id="preset-media-grid" class="grid grid-cols-4 gap-2"></div>
+
+                    <div class="flex gap-1.5 flex-wrap pt-1">
+                        <button type="button" onclick="applyStudioFilter('filter-normal')" class="px-2.5 py-1 rounded-lg bg-white/10 text-[10px] font-semibold">Normal</button>
+                        <button type="button" onclick="applyStudioFilter('filter-vivid')" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-[10px] font-semibold text-cyan-200">Vivid</button>
+                        <button type="button" onclick="applyStudioFilter('filter-cyber')" class="px-2.5 py-1 rounded-lg bg-violet-500/20 text-[10px] font-semibold text-violet-200">Cyber</button>
+                        <button type="button" onclick="applyStudioFilter('filter-warm')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-[10px] font-semibold text-amber-200">Warm</button>
+                        <button type="button" onclick="applyStudioFilter('filter-bw')" class="px-2.5 py-1 rounded-lg bg-slate-500/25 text-[10px] font-semibold text-slate-200">B&W</button>
+                    </div>
+
                     <div class="h-36 rounded-xl overflow-hidden relative border border-white/10 flex items-center justify-center bg-slate-900">
-                        <img id="create-preview-img" src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=600&q=80" class="w-full h-full object-cover" alt="Preview">
-                        <video id="create-preview-vid" class="hidden w-full h-full object-cover" controls muted loop></video>
+                        <img id="create-preview-img" src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=600&q=80" class="w-full h-full object-cover filter-normal" alt="Preview">
+                        <video id="create-preview-vid" class="hidden w-full h-full object-cover filter-normal" controls muted loop></video>
                         <div class="absolute bottom-2 left-2 right-2 px-2.5 py-1 rounded-lg bg-black/70 flex items-center justify-between text-[11px]">
                             <span id="preview-song-label" class="text-cyan-300 truncate">🎵 Neon Horizon</span>
                             <span id="preview-type-badge" class="uppercase text-[9px] px-1.5 py-0.5 rounded bg-indigo-500/40 text-indigo-200 font-bold">POST</span>
@@ -578,10 +594,17 @@
 
                 <div class="cyber-card rounded-2xl p-3.5 space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-white">🎵 Add Background Song</span>
+                        <span class="text-xs font-semibold text-white">🎵 Song (Pick or Add Your Own)</span>
                         <button type="button" onclick="clearSelectedSong()" class="text-[11px] text-slate-400 hover:text-white">Clear</button>
                     </div>
-                    <div id="song-library-list" class="space-y-1.5 max-h-28 overflow-y-auto no-scrollbar"></div>
+                    <div id="song-library-list" class="space-y-1.5 max-h-24 overflow-y-auto no-scrollbar"></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                        <input type="text" id="user-custom-song-inp" oninput="onUserCustomSongInput(this.value)" placeholder="Or type your own song name..." class="bg-white/5 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white">
+                        <label class="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-[11px] text-cyan-200 cursor-pointer text-center font-semibold">
+                            🎶 Pick Audio File
+                            <input type="file" accept="audio/*" class="hidden" onchange="onStudioAudioFileUpload(event)">
+                        </label>
+                    </div>
                 </div>
 
                 <div class="cyber-card rounded-2xl p-3.5 space-y-2.5">
@@ -606,7 +629,7 @@
                 <header class="px-4 pt-4 pb-3 border-b border-white/10 flex items-center justify-between">
                     <div>
                         <h2 class="font-bold text-lg text-white">Messages</h2>
-                        <p class="text-[11px] text-slate-400">Encrypted DMs, Media & Group Calls</p>
+                        <p class="text-[11px] text-slate-400">Encrypted DMs, Media & Voice/Video Calls</p>
                     </div>
                     <button type="button" onclick="openCreateGroupModal()" class="px-3 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-xs font-semibold text-cyan-300">
                         👥 + Group
@@ -619,7 +642,7 @@
                             <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500/25 to-violet-500/25 flex items-center justify-center text-base">🎧</div>
                             <div>
                                 <div class="text-xs font-bold text-white">Create Voice / Video Call</div>
-                                <div class="text-[10px] text-slate-400">Private or Group Call with friends</div>
+                                <div class="text-[10px] text-slate-400">Private DM Call or Group Call</div>
                             </div>
                         </div>
                         <div class="flex items-center gap-1.5">
@@ -649,9 +672,9 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="startCall('voice')" title="Voice Call" class="w-8 h-8 rounded-full bg-white/5 hover:bg-cyan-500/20 text-xs flex items-center justify-center">📞</button>
-                        <button type="button" onclick="startCall('video')" title="Video Call" class="w-8 h-8 rounded-full bg-white/5 hover:bg-violet-500/20 text-xs flex items-center justify-center">📹</button>
-                        <button type="button" onclick="openUserActionMenu(currentChatId)" title="Report / Block" class="w-8 h-8 rounded-full bg-white/5 text-slate-300 text-xs flex items-center justify-center">⋮</button>
+                        <button type="button" onclick="startCall('voice')" class="w-8 h-8 rounded-full bg-white/5 hover:bg-cyan-500/20 text-xs flex items-center justify-center">📞</button>
+                        <button type="button" onclick="startCall('video')" class="w-8 h-8 rounded-full bg-white/5 hover:bg-violet-500/20 text-xs flex items-center justify-center">📹</button>
+                        <button type="button" onclick="openUserActionMenu(currentChatId)" class="w-8 h-8 rounded-full bg-white/5 text-slate-300 text-xs flex items-center justify-center">⋮</button>
                     </div>
                 </div>
 
@@ -672,22 +695,22 @@
                 </div>
 
                 <div class="p-2.5 border-t border-white/10 bg-[#070b1a] flex items-center gap-1.5 pb-20 md:pb-3">
-                    <label title="Send Photo" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center cursor-pointer text-xs shrink-0">
+                    <label class="w-8 h-8 rounded-full glass-panel flex items-center justify-center cursor-pointer text-xs shrink-0">
                         🖼️
                         <input type="file" accept="image/*" class="hidden" onchange="handleDMMediaUpload(event, 'image')">
                     </label>
-                    <label title="Send Video" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center cursor-pointer text-xs shrink-0">
+                    <label class="w-8 h-8 rounded-full glass-panel flex items-center justify-center cursor-pointer text-xs shrink-0">
                         🎞️
                         <input type="file" accept="video/*" class="hidden" onchange="handleDMMediaUpload(event, 'video')">
                     </label>
-                    <button type="button" onclick="toggleChatTray('emoji')" title="Emoji & GIF" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-xs shrink-0">😊</button>
+                    <button type="button" onclick="toggleChatTray('emoji')" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-xs shrink-0">😊</button>
                     <input type="text" id="chat-message-input" onkeypress="if(event.key==='Enter') sendChatMessage()" placeholder="Message, photo, video..." class="flex-1 min-w-0 bg-white/5 border border-white/10 rounded-full px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400">
                     <button type="button" onclick="sendChatMessage()" class="w-8 h-8 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-600 text-white flex items-center justify-center text-xs shrink-0">➤</button>
                 </div>
             </div>
         </section>
 
-        <!-- TAB 5: PROFILE & SETTINGS -->
+        <!-- TAB 5: PROFILE -->
         <section id="tab-profile" class="tab-view hidden flex-1 flex flex-col overflow-hidden">
             <header class="px-4 pt-4 pb-2.5 flex items-center justify-between border-b border-white/5">
                 <div class="flex items-center gap-2">
@@ -695,25 +718,23 @@
                     <span id="privacy-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] text-emerald-300">Public</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="button" onclick="openNotificationsCenter()" title="Notifications & History" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-xs">🔔</button>
-                    <button type="button" onclick="openSettingsModal()" title="Settings" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-xs">⚙️</button>
-                    <button type="button" onclick="openPrivacyModal()" title="Privacy & Safety" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-xs">🛡️</button>
+                    <button type="button" onclick="openFollowRequestsModal()" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-xs relative">
+                        📩
+                        <span id="prof-req-badge" class="min-w-[15px] h-4 px-1 rounded-full bg-violet-400 text-slate-950 font-extrabold text-[9px] flex items-center justify-center absolute -top-1 -right-1">2</span>
+                    </button>
+                    <button type="button" onclick="openNotificationsCenter()" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-xs">🔔</button>
+                    <button type="button" onclick="openSettingsModal()" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-xs">⚙️</button>
+                    <button type="button" onclick="openPrivacyModal()" class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-xs">🛡️</button>
                 </div>
             </header>
 
             <div class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-24 space-y-5 max-w-2xl mx-auto w-full">
                 <div class="cyber-card rounded-3xl p-4 text-center relative overflow-hidden">
-                    <div class="relative w-20 h-20 mx-auto mb-2.5">
-                        <div id="profile-avatar-container" class="w-20 h-20 rounded-full neon-ring">
-                            <div class="w-full h-full rounded-full bg-[#050814] flex items-center justify-center overflow-hidden">
-                                <svg class="w-12 h-12 bird-svg" viewBox="0 0 120 120" fill="none">
-                                    <path d="M32 62 C46 42, 68 30, 82 33" stroke="#f0f9ff" stroke-width="5" stroke-linecap="round"/>
-                                    <path d="M82 30 L103 36 L85 43 C88 58, 78 72, 58 70" stroke="#00f2fe" stroke-width="4.5" stroke-linecap="round" fill="rgba(0,242,254,0.2)"/>
-                                    <path d="M50 70 C38 84, 24 98, 14 86 C9 79, 13 68, 20 65" stroke="#e0f2fe" stroke-width="4.5" stroke-linecap="round"/>
-                                </svg>
-                            </div>
+                    <div class="relative w-24 h-20 mx-auto mb-2.5">
+                        <div id="profile-avatar-container" class="w-24 h-20 rounded-2xl neon-ring">
+                            <div class="w-full h-full rounded-2xl bg-[#050814] flex items-center justify-center overflow-hidden p-0.5 prof-logo-slot"></div>
                         </div>
-                        <label title="Upload Profile Picture" class="w-7 h-7 rounded-full bg-cyan-400 text-slate-950 border-2 border-[#050814] flex items-center justify-center absolute -bottom-0.5 -right-0.5 cursor-pointer shadow-md hover:scale-110 transition text-xs">
+                        <label class="w-7 h-7 rounded-full bg-cyan-400 text-slate-950 border-2 border-[#050814] flex items-center justify-center absolute -bottom-1 -right-1 cursor-pointer shadow-md hover:scale-110 transition text-xs">
                             📷
                             <input type="file" accept="image/*" class="hidden" onchange="handleProfilePhotoUpload(event)">
                         </label>
@@ -746,6 +767,14 @@
                             ⚙️ Settings
                         </button>
                     </div>
+                </div>
+
+                <div class="cyber-card rounded-2xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-cyan-300">👥 Following List</span>
+                        <button type="button" onclick="openFollowRequestsModal()" class="text-[11px] text-violet-300 font-semibold">Requests (<span id="inline-req-count">2</span>)</button>
+                    </div>
+                    <div id="profile-following-list" class="space-y-1.5"></div>
                 </div>
 
                 <div>
@@ -781,7 +810,7 @@
             </div>
         </section>
 
-        <!-- MOBILE BOTTOM NAVIGATION BAR -->
+        <!-- MOBILE BOTTOM NAV -->
         <nav class="mobile-bottom-nav md:hidden absolute bottom-0 left-0 right-0 h-16 glass-panel border-t border-white/10 px-2 flex items-center justify-around z-30">
             <button type="button" onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-cyan-400 w-14">
                 <span class="text-base">🏠</span>
@@ -806,7 +835,7 @@
         </nav>
     </main>
 
-    <!-- DESKTOP / PC & SMART TV RIGHT SIDEBAR -->
+    <!-- DESKTOP RIGHT SIDEBAR -->
     <aside class="desktop-only-rightbar hidden lg:flex flex-col justify-between w-72 shrink-0 border-l border-white/10 bg-[#050814]/90 p-4 space-y-4 overflow-y-auto no-scrollbar z-20">
         <div class="space-y-4">
             <div class="cyber-card rounded-2xl p-3.5 space-y-2.5 border-cyan-400/30">
@@ -862,7 +891,20 @@
         </button>
     </aside>
 
-    <!-- ==================== OVERLAYS & MODALS ==================== -->
+    <!-- MODALS -->
+    <div id="follow-requests-modal" class="hidden absolute inset-0 z-[75] bg-black/80 flex items-center justify-center p-4">
+        <div class="cyber-card rounded-3xl w-full max-w-md p-5 space-y-3.5 animate-slide-up">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                <div>
+                    <h3 class="font-bold text-sm text-cyan-300">📩 Follow Requests</h3>
+                    <p class="text-[10px] text-slate-400">Accept or decline people requesting to follow you</p>
+                </div>
+                <button type="button" onclick="closeFollowRequestsModal()" class="w-7 h-7 rounded-full bg-white/10 text-slate-300 text-xs flex items-center justify-center">✕</button>
+            </div>
+            <div id="follow-requests-container" class="space-y-2 max-h-72 overflow-y-auto no-scrollbar"></div>
+        </div>
+    </div>
+
     <div id="notifications-modal" class="hidden absolute inset-0 z-50 bg-[#050814] flex flex-col animate-slide-up">
         <header class="px-4 pt-4 pb-3 border-b border-white/10 glass-panel flex items-center justify-between">
             <div class="flex items-center gap-2.5">
@@ -978,19 +1020,26 @@
     </div>
 
     <div id="call-overlay" class="hidden absolute inset-0 z-50 bg-gradient-to-b from-[#0f1838] via-[#050814] to-black flex flex-col justify-between p-6">
-        <div class="text-center mt-4">
+        <div class="text-center mt-2">
             <span id="call-type-label" class="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/35 text-[11px] font-semibold text-cyan-300">Gdm Encrypted Video Call</span>
-            <h2 id="call-title" class="font-bold text-xl text-white mt-3">Dreamers Squad</h2>
-            <p id="call-timer" class="text-xs text-emerald-400 mt-1">00:01</p>
+            <h2 id="call-title" class="font-bold text-xl text-white mt-2">Dreamers Squad</h2>
+            <p id="call-timer" class="text-xs text-emerald-400 mt-0.5">00:01</p>
         </div>
+
+        <video id="active-call-local-video" autoplay muted playsinline class="hidden w-full max-w-md mx-auto max-h-44 rounded-2xl bg-black border border-cyan-400/40 object-cover"></video>
 
         <div id="call-participants-grid" class="grid grid-cols-2 gap-3 my-auto max-w-lg mx-auto w-full"></div>
 
-        <div class="flex items-center justify-center gap-3.5 mb-4">
-            <button type="button" onclick="toggleCallMic(this)" title="Mute/Unmute" class="w-12 h-12 rounded-full glass-panel text-white flex items-center justify-center text-base">🎤</button>
-            <button type="button" onclick="toggleCallCam(this)" title="Camera On/Off" class="w-12 h-12 rounded-full glass-panel text-white flex items-center justify-center text-base">📹</button>
-            <button type="button" onclick="toggleScreenShare(this)" title="Screen Share" class="w-12 h-12 rounded-full glass-panel text-cyan-300 flex items-center justify-center text-base">🖥️</button>
-            <button type="button" onclick="endCall()" title="End Call" class="w-14 h-12 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs font-bold shadow-lg">END</button>
+        <div class="space-y-3 mb-2 max-w-md mx-auto w-full">
+            <div class="flex items-center justify-center gap-3">
+                <button type="button" onclick="toggleCallMic(this)" id="call-mute-btn" class="px-3.5 h-11 rounded-full glass-panel text-white flex items-center justify-center gap-1.5 text-xs font-semibold">🎤 Mute</button>
+                <button type="button" onclick="toggleCallCam(this)" id="call-cam-btn" class="px-3.5 h-11 rounded-full glass-panel text-white flex items-center justify-center gap-1.5 text-xs font-semibold">📹 Cam</button>
+                <button type="button" onclick="endCall()" class="px-4 h-11 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs font-bold shadow-lg">END</button>
+            </div>
+            <div class="flex items-center justify-center gap-2">
+                <button type="button" onclick="reportActiveCallParticipant()" class="flex-1 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-xs font-bold text-amber-200">🚩 Report User</button>
+                <button type="button" onclick="blockActiveCallParticipant()" class="flex-1 py-2 rounded-xl bg-rose-600/25 border border-rose-500/50 text-xs font-bold text-rose-200">🚫 Block User</button>
+            </div>
         </div>
     </div>
 
@@ -1000,7 +1049,6 @@
                 <h3 class="font-bold text-sm text-cyan-300">✏️ Edit Gdm Profile</h3>
                 <button type="button" onclick="closeEditProfileModal()" class="text-slate-400 text-xs">✕</button>
             </div>
-
             <div class="space-y-2">
                 <div class="flex items-center justify-between">
                     <label class="text-[11px] text-slate-400">Profile Picture</label>
@@ -1016,7 +1064,6 @@
                     <img id="edit-uploaded-avatar-thumb" src="" class="hidden w-11 h-11 rounded-full object-cover border-2 border-emerald-400 shrink-0" alt="Uploaded">
                 </div>
             </div>
-
             <div>
                 <label class="text-[11px] text-slate-400">Display Name</label>
                 <input type="text" id="edit-name-input" value="Gdm Explorer" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white">
@@ -1142,7 +1189,7 @@
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
                 <div>
                     <h3 class="font-bold text-base text-cyan-300">⚙️ Gdm Settings</h3>
-                    <p class="text-[10px] text-slate-400">Account, TV/PC Passcode, Global Cloud & Store Targets</p>
+                    <p class="text-[10px] text-slate-400">Account, Delete Account, TV/PC Passcode, Global Cloud & Updates</p>
                 </div>
                 <button type="button" onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 text-xs flex items-center justify-center">✕</button>
             </div>
@@ -1154,15 +1201,21 @@
                     <select id="settings-lang-select" onchange="applyLanguage(this.value)" class="bg-[#0b1124] border border-cyan-400/35 rounded-xl px-3 py-1.5 text-xs text-cyan-200">
                         <option value="en">English</option>
                         <option value="ml">മലയാളം (Malayalam)</option>
-                        <option value="hi">हिन्दी (Hindi)</option>
+                        <option value="ru">Русский (Russian)</option>
+                        <option value="it">Italiano (Italian)</option>
+                        <option value="id">Bahasa Indonesia (Indonesian)</option>
                         <option value="fa">فارسی (Persian)</option>
                         <option value="de">Deutsch</option>
+                        <option value="hi">हिन्दी (Hindi)</option>
+                        <option value="ar">العربية (Arabic)</option>
                     </select>
                 </div>
-                <div class="flex items-center justify-between text-xs pt-1">
-                    <span class="text-slate-400">Account Session</span>
-                    <button type="button" onclick="logoutToOnboarding()" class="px-3 py-1 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-300 font-semibold text-[11px]">
+                <div class="flex items-center justify-between gap-2 text-xs pt-1 flex-wrap">
+                    <button type="button" onclick="logoutToOnboarding()" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-slate-200 font-semibold text-[11px]">
                         Log Out / Switch Account
+                    </button>
+                    <button type="button" onclick="openDeleteAccountModal()" class="px-3 py-1.5 rounded-xl bg-rose-600/25 border border-rose-500/50 text-rose-200 font-bold text-[11px]">
+                        🗑️ Delete Account
                     </button>
                 </div>
             </div>
@@ -1210,47 +1263,68 @@
                 </div>
             </div>
 
-            <div class="p-3.5 rounded-2xl bg-white/5 space-y-1.5 text-[11px]">
-                <div class="font-bold text-cyan-300">🏪 Store Distribution Targets</div>
-                <div class="flex justify-between text-slate-300"><span>Google Play Store (Android)</span><span class="text-emerald-400 font-semibold">Capacitor .AAB Ready</span></div>
-                <div class="flex justify-between text-slate-300"><span>Apple App Store (iOS)</span><span class="text-cyan-300 font-semibold">Capacitor / Xcode Ready</span></div>
-                <div class="flex justify-between text-slate-300"><span>Microsoft Store (Windows)</span><span class="text-violet-300 font-semibold">PWA / .MSIX Ready</span></div>
-            </div>
-
             <div class="p-3.5 rounded-2xl bg-white/5 space-y-2">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-violet-300">🚀 App Updates & Future Feature Modules</span>
-                    <span class="text-[10px] text-emerald-400 font-semibold">v2.7 Live Ready</span>
+                    <span class="text-xs font-bold text-violet-300">🚀 Feature & Update Manager</span>
+                    <span class="text-[10px] text-emerald-400 font-semibold">v4.0 Ready</span>
+                </div>
+                <div class="flex gap-1.5">
+                    <input type="text" id="quick-update-feature-inp" placeholder="Add new feature update name..." class="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white">
+                    <button type="button" onclick="pushQuickUpdateModule()" class="px-3 py-1.5 rounded-xl bg-violet-600 text-white font-bold text-xs">+ Add</button>
                 </div>
                 <div id="feature-modules-list" class="space-y-1.5"></div>
             </div>
         </div>
     </div>
-</div>
 
+    <div id="delete-account-modal" class="hidden absolute inset-0 z-[85] bg-black/85 flex items-center justify-center p-4">
+        <div class="cyber-card rounded-3xl w-full max-w-md p-5 space-y-4 animate-slide-up border border-rose-500/45">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-sm text-rose-400">🗑️ Delete Gdm Account</h3>
+                <button type="button" onclick="closeDeleteAccountModal()" class="text-slate-400 text-xs">✕</button>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                Delete account <strong id="delete-acc-target-label" class="text-white">@goku_gdm</strong>? Type <strong class="text-rose-300">DELETE</strong> below to confirm.
+            </p>
+            <input type="text" id="delete-confirm-input" placeholder="Type DELETE" class="w-full bg-white/5 border border-rose-500/40 rounded-xl px-3.5 py-2 text-xs text-white">
+            <div class="flex gap-2">
+                <button type="button" onclick="closeDeleteAccountModal()" class="flex-1 py-2.5 rounded-xl bg-white/10 text-xs font-semibold text-slate-200">Cancel</button>
+                <button type="button" onclick="confirmDeleteAccount()" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-xs font-bold text-white">Confirm Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
 <script>
     const GDM_FEATURE_MODULES = [
-        { id: 'mod_live_cloud', name: 'Supabase Live Database & gdm-media Bucket Sync', version: 'v2.7', enabled: true },
+        { id: 'mod_live_cloud', name: 'Supabase Live Database & gdm-media Bucket Sync', version: 'v4.0', enabled: true },
         { id: 'mod_passcode', name: 'TV & PC Passcode Pairing + PIN Lock', version: 'v2.5', enabled: true },
         { id: 'mod_collab', name: '@Mention & Co-Creator Collab Engine', version: 'v2.4', enabled: true },
-        { id: 'mod_unlimited_stories', name: 'Unlimited 24h Stories + Music', version: 'v2.3', enabled: true },
-        { id: 'mod_stores', name: 'Play Store • App Store • MS Store Ready', version: 'v2.6', enabled: true }
+        { id: 'mod_follow_req', name: 'Follow / Unfollow & Follow Requests Manager', version: 'v4.0', enabled: true },
+        { id: 'mod_clip_studio', name: 'Clip Filters + Custom/Preset Songs + 60s Extra Time', version: 'v4.0', enabled: true }
     ];
 
     const LANGUAGES = [
         { code: 'en', label: 'English', native: 'English' },
         { code: 'ml', label: 'Malayalam', native: 'മലയാളം' },
-        { code: 'hi', label: 'Hindi', native: 'हिन्दी' },
+        { code: 'ru', label: 'Russian', native: 'Русский' },
+        { code: 'it', label: 'Italian', native: 'Italiano' },
+        { code: 'id', label: 'Indonesian', native: 'Bahasa Indonesia' },
         { code: 'fa', label: 'Persian', native: 'فارسی' },
-        { code: 'de', label: 'German', native: 'Deutsch' }
+        { code: 'de', label: 'German', native: 'Deutsch' },
+        { code: 'hi', label: 'Hindi', native: 'हिन्दी' },
+        { code: 'ar', label: 'Arabic', native: 'العربية' }
     ];
 
     const I18N_DICT = {
-        en: { nav_home: 'Home Feed', nav_clips: 'Clips (Swipe)', nav_explore: 'Explore Viral', nav_chat: 'Messages & Calls', nav_notif: 'Notifications', nav_profile: 'Profile & Settings', btn_create: 'CREATE POST / CLIP' },
-        ml: { nav_home: 'ഹോം ഫീഡ്', nav_clips: 'ക്ലിപ്സ് (സ്വൈപ്പ്)', nav_explore: 'എക്സ്പ്ലോർ വൈറൽ', nav_chat: 'മെസ്സേജ് & കോൾസ്', nav_notif: 'നോട്ടിഫിക്കേഷൻ', nav_profile: 'പ്രൊഫൈൽ & സെറ്റിംഗ്സ്', btn_create: 'പോസ്റ്റ് / ക്ലിപ്പ് ഉണ്ടാക്കുക' },
-        hi: { nav_home: 'होम फीड', nav_clips: 'क्लिप्स (स्वाइप)', nav_explore: 'एक्सप्लोर वायरल', nav_chat: 'चैट और कॉल्स', nav_notif: 'नोटिफिकेशन', nav_profile: 'प्रोफ़ाइल और सेटिंग्स', btn_create: 'पोस्ट / क्लिप बनाएं' },
-        fa: { nav_home: 'خوراک اصلی', nav_clips: 'کلیپ‌ها', nav_explore: 'اکسپلور محبوب', nav_chat: 'پیام‌ها و تماس', nav_notif: 'اعلان‌ها', nav_profile: 'پروفایل و تنظیمات', btn_create: 'ایجاد پست / کلیپ' },
-        de: { nav_home: 'Startseite', nav_clips: 'Clips (Wischen)', nav_explore: 'Explore Viral', nav_chat: 'Nachrichten & Anrufe', nav_notif: 'Benachrichtigungen', nav_profile: 'Profil & Einstellungen', btn_create: 'POST / CLIP ERSTELLEN' }
+        en: { nav_home: 'Home Feed', nav_clips: 'Clips (Swipe)', nav_explore: 'Explore Viral', nav_chat: 'Messages & Calls', nav_requests: 'Follow Requests', nav_notif: 'Notifications', nav_profile: 'Profile & Settings', btn_create: 'CREATE POST / CLIP' },
+        ml: { nav_home: 'ഹോം ഫീഡ്', nav_clips: 'ക്ലിപ്സ് (സ്വൈപ്പ്)', nav_explore: 'എക്സ്പ്ലോർ വൈറൽ', nav_chat: 'മെസ്സേജ് & കോൾസ്', nav_requests: 'ഫോളോ റിക്വസ്റ്റുകൾ', nav_notif: 'നോട്ടിഫിക്കേഷൻ', nav_profile: 'പ്രൊഫൈൽ & സെറ്റിംഗ്സ്', btn_create: 'പോസ്റ്റ് / ക്ലിപ്പ് ഉണ്ടാക്കുക' },
+        ru: { nav_home: 'Лента', nav_clips: 'Клипы', nav_explore: 'В тренде', nav_chat: 'Чаты и звонки', nav_requests: 'Запросы на подписку', nav_notif: 'Уведомления', nav_profile: 'Профиль и настройки', btn_create: 'СОЗДАТЬ ПОСТ / КЛИП' },
+        it: { nav_home: 'Home', nav_clips: 'Clip', nav_explore: 'Esplora Virali', nav_chat: 'Messaggi e Chiamate', nav_requests: 'Richieste di follow', nav_notif: 'Notifiche', nav_profile: 'Profilo e Impostazioni', btn_create: 'CREA POST / CLIP' },
+        id: { nav_home: 'Beranda', nav_clips: 'Klip', nav_explore: 'Jelajah Viral', nav_chat: 'Pesan & Panggilan', nav_requests: 'Permintaan Follow', nav_notif: 'Notifikasi', nav_profile: 'Profil & Pengaturan', btn_create: 'BUAT POST / KLIP' },
+        fa: { nav_home: 'خوراک اصلی', nav_clips: 'کلیپ‌ها', nav_explore: 'اکسپلور محبوب', nav_chat: 'پیام‌ها و تماس', nav_requests: 'درخواست‌های فالو', nav_notif: 'اعلان‌ها', nav_profile: 'پروفایل و تنظیمات', btn_create: 'ایجاد پست / کلیپ' },
+        de: { nav_home: 'Startseite', nav_clips: 'Clips (Wischen)', nav_explore: 'Explore Viral', nav_chat: 'Nachrichten & Anrufe', nav_requests: 'Folgeanfragen', nav_notif: 'Benachrichtigungen', nav_profile: 'Profil & Einstellungen', btn_create: 'POST / CLIP ERSTELLEN' },
+        hi: { nav_home: 'होम फीड', nav_clips: 'क्लिप्स (स्वाइप)', nav_explore: 'एक्सप्लोर वायरल', nav_chat: 'चैट और कॉल्स', nav_requests: 'फॉलो रिक्वेस्ट', nav_notif: 'नोटिफिकेशन', nav_profile: 'प्रोफ़ाइल और सेटिंग्स', btn_create: 'पोस्ट / क्लिप बनाएं' },
+        ar: { nav_home: 'الرئيسية', nav_clips: 'مقاطع', nav_explore: 'الأكثر رواجاً', nav_chat: 'الرسائل والمكالمات', nav_requests: 'طلبات المتابعة', nav_notif: 'الإشعارات', nav_profile: 'الملف والإعدادات', btn_create: 'إنشاء منشور / مقطع' }
     };
 
     const MUSIC_LIBRARY = [
@@ -1277,6 +1351,10 @@
         notifFilter: 'all',
         searchQuery: '',
         followedUsers: ['Nature Vibes', 'Maya ✨', 'Samir 🎮', 'Zainab ❤️'],
+        followRequests: [
+            { id: 'fr1', name: 'Nora Vibe', handle: '@nora_vibe', note: 'Requested to follow you' },
+            { id: 'fr2', name: 'Leo Pulse', handle: '@leo_pulse', note: 'Requested to follow you' }
+        ],
         blockedUsers: [],
         isPrivateAccount: false,
         passcodeLockEnabled: false,
@@ -1299,8 +1377,7 @@
             { id: 'n1', bucket: 'Today', category: 'engagement', user: 'Zainab ❤️', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80', action: 'liked & commented on your Clip: "Midnight synthwave session 🔥"', time: '12m ago', unread: true, targetType: 'clip', targetId: 'c3' },
             { id: 'n2', bucket: 'Today', category: 'social', user: 'Maya ✨', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200&q=80', action: 'replied to your Story: "Love the Neon Horizon beat! 🎵"', time: '1h ago', unread: true, targetType: 'chat', targetId: 'ch3' },
             { id: 'n3', bucket: 'Today', category: 'engagement', user: 'Samir 🎮', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80', action: 'liked your Post: "Building the next generation social universe ⚡"', time: '3h ago', unread: true, targetType: 'post', targetId: 'p3' },
-            { id: 'n4', bucket: 'This Week', category: 'social', user: 'Arjun 🚀', avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=200&q=80', action: 'started following your Gdm profile', time: 'Yesterday', unread: false, targetType: 'profile', targetId: '' },
-            { id: 'n5', bucket: 'This Week', category: 'social', user: 'Dreamers Club 👑', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&q=80', action: 'invited you to a Group Video Call session', time: '3 days ago', unread: false, targetType: 'chat', targetId: 'ch2' }
+            { id: 'n4', bucket: 'This Week', category: 'social', user: 'Arjun 🚀', avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=200&q=80', action: 'started following your Gdm profile', time: 'Yesterday', unread: false, targetType: 'profile', targetId: '' }
         ],
         stories: [
             { id: 'st1', user: 'Zainab ❤️', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80', image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80', song: 'Neon Horizon • SynthWave AI', caption: 'Evening vibes in the futuristic valley ✨', likes: 42, liked: false },
@@ -1309,14 +1386,14 @@
             { id: 'st4', user: 'Arjun 🚀', avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=200&q=80', image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=700&q=80', song: 'Midnight Kerala Rain • LoFi Beats', caption: 'Stargazing tonight 🌌', likes: 57, liked: false }
         ],
         posts: [
-            { id: 'p1', user: 'Nature Vibes', handle: '@nature_vibes', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&q=80', category: 'Travel', time: '2h ago', caption: 'Dream bigger under the cosmic sky 🌍✨ #gdm #future #travel', image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80', song: 'Midnight Kerala Rain • LoFi Beats', likes: 8740, shares: 420, liked: false, comments: [{ user: 'Maya ✨', text: 'So peaceful! 😍', reply: 'Thank you Maya! 💜' }] },
-            { id: 'p2', user: 'Riya ✨', handle: '@riya_creates', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200&q=80', category: 'Music', time: '4h ago', caption: 'Exploring new digital worlds on Gdm 🚀💜 #digitalart #scifi', image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=700&q=80', song: 'Neon Horizon • SynthWave AI', likes: 9420, shares: 615, liked: true, comments: [{ user: 'Zainab ❤️', text: 'Next level aesthetic ✨' }] },
-            { id: 'p3', user: 'Gdm Explorer', handle: '@goku_gdm', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&q=80', category: 'Gaming', time: '5h ago', caption: 'Building the next generation social universe on Gdm ⚡🌌 #gdm #tech', image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=700&q=80', song: 'Cyber Pulse 2099 • Gdm Studio', likes: 6150, shares: 310, liked: true, comments: [{ user: 'Zainab ❤️', text: 'So futuristic! 🚀' }] }
+            { id: 'p1', user: 'Nature Vibes', handle: '@nature_vibes', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&q=80', category: 'Travel', time: '2h ago', filter: 'filter-normal', caption: 'Dream bigger under the cosmic sky 🌍✨ #gdm #future #travel', image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80', song: 'Midnight Kerala Rain • LoFi Beats', likes: 8740, shares: 420, liked: false, comments: [{ user: 'Maya ✨', text: 'So peaceful! 😍', reply: 'Thank you Maya! 💜' }] },
+            { id: 'p2', user: 'Riya ✨', handle: '@riya_creates', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200&q=80', category: 'Music', time: '4h ago', filter: 'filter-vivid', caption: 'Exploring new digital worlds on Gdm 🚀💜 #digitalart #scifi', image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=700&q=80', song: 'Neon Horizon • SynthWave AI', likes: 9420, shares: 615, liked: true, comments: [{ user: 'Zainab ❤️', text: 'Next level aesthetic ✨' }] },
+            { id: 'p3', user: 'Gdm Explorer', handle: '@goku_gdm', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&q=80', category: 'Gaming', time: '5h ago', filter: 'filter-cyber', caption: 'Building the next generation social universe on Gdm ⚡🌌 #gdm #tech', image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=700&q=80', song: 'Cyber Pulse 2099 • Gdm Studio', likes: 6150, shares: 310, liked: true, comments: [{ user: 'Zainab ❤️', text: 'So futuristic! 🚀' }] }
         ],
         clips: [
-            { id: 'c1', user: 'Maya ✨', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200&q=80', category: 'Travel', image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=700&q=80', duration: '0:28', caption: 'Walking through neon streets at midnight 🌃✨ #nightvibes #gdmclips', song: 'Cyber Pulse 2099 • Gdm Studio', likes: 65200, shares: 4800, liked: false, comments: [{ user: 'Arjun 🚀', text: 'This transition is insane! 🔥', reply: 'Appreciate it bro! 🙌' }] },
-            { id: 'c2', user: 'Samir 🎮', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80', category: 'Gaming', image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700&q=80', duration: '0:45', caption: 'Ultimate futuristic gaming setup tour 🚀🎮 #gaming #setup', song: 'Starlight Drift • Aether Sound', likes: 78400, shares: 5900, liked: true, comments: [{ user: 'Zainab ❤️', text: 'Need that lighting setup 😍' }] },
-            { id: 'c3', user: 'Gdm Explorer', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&q=80', category: 'Music', image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=700&q=80', duration: '0:35', caption: 'Midnight synthwave session in Gdm Studio 🎧✨ #music #beats', song: 'Neon Horizon • SynthWave AI', likes: 51900, shares: 3200, liked: true, comments: [{ user: 'Maya ✨', text: 'Drop the full track! 🔥' }] }
+            { id: 'c1', user: 'Maya ✨', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200&q=80', category: 'Travel', filter: 'filter-cyber', image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=700&q=80', duration: '0:28', caption: 'Walking through neon streets at midnight 🌃✨ #nightvibes #gdmclips', song: 'Cyber Pulse 2099 • Gdm Studio', likes: 65200, shares: 4800, liked: false, comments: [{ user: 'Arjun 🚀', text: 'This transition is insane! 🔥', reply: 'Appreciate it bro! 🙌' }] },
+            { id: 'c2', user: 'Samir 🎮', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80', category: 'Gaming', filter: 'filter-warm', image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700&q=80', duration: '0:45', caption: 'Ultimate futuristic gaming setup tour 🚀🎮 #gaming #setup', song: 'Starlight Drift • Aether Sound', likes: 78400, shares: 5900, liked: true, comments: [{ user: 'Zainab ❤️', text: 'Need that lighting setup 😍' }] },
+            { id: 'c3', user: 'Gdm Explorer', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&q=80', category: 'Music', filter: 'filter-vivid', image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=700&q=80', duration: '0:35', caption: 'Midnight synthwave session in Gdm Studio 🎧✨ #music #beats', song: 'Neon Horizon • SynthWave AI', likes: 51900, shares: 3200, liked: true, comments: [{ user: 'Maya ✨', text: 'Drop the full track! 🔥' }] }
         ],
         chats: [
             { id: 'ch1', type: 'dm', name: 'Zainab ❤️', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80', online: true, messages: [{ sender: 'them', text: 'Hey! Did you check the new Clip I shared? ✨', time: '8:32 PM' }, { sender: 'me', text: 'Yes! The song choice was fire 🔥', time: '8:34 PM' }] },
@@ -1328,6 +1405,8 @@
 
     let sbClient = null;
     let pendingUploadFile = null;
+    let pendingAudioFileUrl = '';
+    let selectedFilterClass = 'filter-normal';
     let currentClipIndex = 0;
     let activeCommentTarget = null;
     let currentChatId = null;
@@ -1338,6 +1417,10 @@
     let selectedMediaIsVideo = false;
     let selectedSong = MUSIC_LIBRARY[0];
     let reportTargetUser = '';
+    let activeCallPeerName = 'Zainab ❤️';
+    let activeCallStream = null;
+    let isCallMuted = false;
+    let isCallCamOff = false;
     let callTimerInterval = null;
     let storyTimer = null;
     let currentStoryIdx = 0;
@@ -1345,11 +1428,28 @@
     let tempAvatarChoice = 'bird';
     let currentViewportMode = 'auto';
 
+    function injectGdmConstellationLogos() {
+        const tpl = document.getElementById('gdm-constellation-logo-tpl');
+        if (!tpl) return;
+        const splashSlot = document.getElementById('splash-logo-slot');
+        if (splashSlot) splashSlot.innerHTML = tpl.innerHTML;
+        document.querySelectorAll('.hdr-logo-slot, .rail-logo-slot, .prof-logo-slot').forEach(slot => {
+            slot.innerHTML = tpl.innerHTML;
+        });
+    }
+
+    function openSplashFromUI() {
+        showOnboardingStep('splash');
+        document.getElementById('onboarding-gate').classList.remove('hidden');
+    }
+
     function initGdmApp() {
+        injectGdmConstellationLogos();
         setupWebManifestAndServiceWorker();
         renderLanguageOptions();
         renderFeatureModules();
         updateSavedAccountBanner();
+        updateFollowRequestsBadge();
         renderStories();
         renderHomeFeed();
         renderExploreHub();
@@ -1357,6 +1457,7 @@
         renderCreateStudio();
         renderChatList();
         renderProfileGrid();
+        renderProfileFollowingList();
         updateProfileMetaDisplay();
         updateNotifUnreadBadge();
         detectInitialViewportMode();
@@ -1376,7 +1477,6 @@
     } else {
         initGdmApp();
     }
-
     function setupWebManifestAndServiceWorker() {
         try {
             const manifestObj = {
@@ -1443,6 +1543,7 @@
                     avatar: p.author_avatar || appState.profile.avatarUrl,
                     category: p.category || 'Travel',
                     time: 'Live',
+                    filter: p.filter_class || 'filter-normal',
                     collab: p.collab || '',
                     caption: p.caption,
                     image: p.media_url,
@@ -1466,6 +1567,7 @@
                     avatar: c.author_avatar || appState.profile.avatarUrl,
                     category: c.category || 'Music',
                     duration: c.duration || 'Under 1 Min (60s)',
+                    filter: c.filter_class || 'filter-normal',
                     collab: c.collab || '',
                     caption: c.caption,
                     image: c.media_url,
@@ -1666,6 +1768,48 @@
         metaEl.textContent = `${appState.profile.gender} • Age ${appState.profile.age} • ${langObj.label}`;
     }
 
+    function openDeleteAccountModal() {
+        closeSettingsModal();
+        const lbl = document.getElementById('delete-acc-target-label');
+        if (lbl) lbl.textContent = `${appState.profile.name} (${appState.profile.handle})`;
+        const inp = document.getElementById('delete-confirm-input');
+        if (inp) inp.value = '';
+        document.getElementById('delete-account-modal').classList.remove('hidden');
+    }
+
+    function closeDeleteAccountModal() { document.getElementById('delete-account-modal').classList.add('hidden'); }
+
+    async function confirmDeleteAccount() {
+        const typed = (document.getElementById('delete-confirm-input')?.value || '').trim();
+        if (typed !== 'DELETE') {
+            showToast('Type DELETE to confirm account deletion.');
+            return;
+        }
+        if (sbClient && appState.profile.handle) {
+            try { await sbClient.from('profiles').delete().eq('handle', appState.profile.handle); } catch (_) {}
+        }
+        appState.hasSavedAccount = false;
+        appState.profile = {
+            name: 'Gdm Explorer',
+            handle: '@goku_gdm',
+            gender: 'Male',
+            age: 22,
+            password: '',
+            bio: 'Creating future vibes • Music & Tech ✨',
+            link: 'gdm.universe/goku_gdm',
+            avatarType: 'bird',
+            avatarUrl: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&q=80'
+        };
+        document.getElementById('profile-display-name').textContent = appState.profile.name;
+        document.getElementById('profile-header-handle').textContent = appState.profile.handle;
+        updateSavedAccountBanner();
+        closeDeleteAccountModal();
+        setAuthMode('create');
+        showOnboardingStep('splash');
+        document.getElementById('onboarding-gate').classList.remove('hidden');
+        showToast('Account deleted.');
+    }
+
     function openSettingsModal() {
         renderFeatureModules();
         document.getElementById('settings-lock-enabled').checked = appState.passcodeLockEnabled;
@@ -1719,6 +1863,16 @@
         } else {
             showToast(`Incorrect PIN (Hint: ${appState.passcodePin})`);
         }
+    }
+
+    function pushQuickUpdateModule() {
+        const inp = document.getElementById('quick-update-feature-inp');
+        const name = (inp?.value || '').trim();
+        if (!name) return;
+        GDM_FEATURE_MODULES.unshift({ id: 'mod_' + Date.now(), name, version: 'v4.1', enabled: true });
+        inp.value = '';
+        renderFeatureModules();
+        showToast(`Added update module: ${name}`);
     }
 
     function renderFeatureModules() {
@@ -1838,6 +1992,83 @@
                 el.classList.add('hidden');
             }
         });
+    }
+
+    function updateFollowRequestsBadge() {
+        const cnt = appState.followRequests.length;
+        const rBadge = document.getElementById('rail-req-badge');
+        const hBadge = document.getElementById('hdr-req-count');
+        const pBadge = document.getElementById('prof-req-badge');
+        const iBadge = document.getElementById('inline-req-count');
+        if (rBadge) rBadge.textContent = cnt;
+        if (hBadge) hBadge.textContent = cnt;
+        if (pBadge) pBadge.textContent = cnt;
+        if (iBadge) iBadge.textContent = cnt;
+    }
+
+    function openFollowRequestsModal() {
+        renderFollowRequestsList();
+        document.getElementById('follow-requests-modal').classList.remove('hidden');
+    }
+
+    function closeFollowRequestsModal() { document.getElementById('follow-requests-modal').classList.add('hidden'); }
+
+    function renderFollowRequestsList() {
+        const box = document.getElementById('follow-requests-container');
+        if (!box) return;
+        if (appState.followRequests.length === 0) {
+            box.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No pending follow requests.</div>`;
+            return;
+        }
+        box.innerHTML = appState.followRequests.map(req => `
+            <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+                <div>
+                    <div class="text-xs font-bold text-white">${req.name} <span class="text-cyan-300 font-normal">${req.handle}</span></div>
+                    <div class="text-[10px] text-slate-400">${req.note}</div>
+                </div>
+                <div class="flex gap-1.5 shrink-0">
+                    <button type="button" onclick="acceptFollowRequest('${req.id}')" class="px-2.5 py-1 rounded-xl bg-emerald-500 text-slate-950 font-bold text-[11px]">Accept</button>
+                    <button type="button" onclick="declineFollowRequest('${req.id}')" class="px-2.5 py-1 rounded-xl bg-white/10 text-slate-300 text-[11px]">Decline</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function acceptFollowRequest(reqId) {
+        const idx = appState.followRequests.findIndex(r => r.id === reqId);
+        if (idx === -1) return;
+        const req = appState.followRequests[idx];
+        if (!appState.followedUsers.includes(req.name)) appState.followedUsers.push(req.name);
+        appState.followRequests.splice(idx, 1);
+        updateFollowRequestsBadge();
+        document.getElementById('stat-following').textContent = appState.followedUsers.length;
+        renderFollowRequestsList();
+        renderProfileFollowingList();
+        logActivityNotification('social', `accepted follow request from ${req.name}`, 'profile');
+        showToast(`Accepted ${req.name}`);
+    }
+
+    function declineFollowRequest(reqId) {
+        appState.followRequests = appState.followRequests.filter(r => r.id !== reqId);
+        updateFollowRequestsBadge();
+        renderFollowRequestsList();
+        showToast('Follow request declined');
+    }
+
+    function renderProfileFollowingList() {
+        const box = document.getElementById('profile-following-list');
+        if (!box) return;
+        const list = appState.followedUsers.filter(u => !appState.blockedUsers.includes(u));
+        if (list.length === 0) {
+            box.innerHTML = `<div class="text-[11px] text-slate-400">You are not following anyone yet.</div>`;
+            return;
+        }
+        box.innerHTML = list.map(u => `
+            <div class="flex items-center justify-between p-2 rounded-xl bg-white/5 text-xs">
+                <span class="font-semibold text-white">${u}</span>
+                <button type="button" onclick="toggleFollow('${u}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-200 text-[10px] font-bold">Unfollow</button>
+            </div>
+        `).join('');
     }
 
     function openNotificationsCenter() {
@@ -1960,7 +2191,10 @@
         }
 
         if (tabName === 'explore') renderExploreHub();
-        if (tabName === 'profile') renderProfileGrid();
+        if (tabName === 'profile') {
+            renderProfileGrid();
+            renderProfileFollowingList();
+        }
         if (tabName === 'clips') {
             renderClipViewport();
             scrollToClipIndex(currentClipIndex, false);
@@ -2114,11 +2348,15 @@
     }
 
     function toggleFollow(username) {
+        if (appState.blockedUsers.includes(username)) {
+            showToast(`${username} is blocked`);
+            return;
+        }
         const idx = appState.followedUsers.indexOf(username);
         if (idx === -1) {
             appState.followedUsers.push(username);
             logActivityNotification('social', `started following ${username}`, 'home');
-            showToast(`Following ${username} — their posts & clips will appear in your feed!`);
+            showToast(`Following ${username}`);
         } else {
             appState.followedUsers.splice(idx, 1);
             showToast(`Unfollowed ${username}`);
@@ -2126,6 +2364,7 @@
         document.getElementById('stat-following').textContent = appState.followedUsers.length;
         renderHomeFeed();
         renderClipViewport();
+        renderProfileFollowingList();
     }
 
     async function togglePostLike(postId) {
@@ -2194,7 +2433,7 @@
                         <button type="button" onclick="toggleFollow('${post.user}')" class="px-3 py-1 rounded-full text-[11px] font-semibold transition ${isFollowing ? 'bg-white/10 text-slate-300' : 'bg-cyan-500/20 border border-cyan-400/40 text-cyan-300'}">
                             ${isFollowing ? 'Following' : '+ Follow'}
                         </button>` : ''}
-                        <button type="button" onclick="openReportModal('${post.user}')" title="Report / Complaint" class="w-7 h-7 rounded-full hover:bg-white/10 text-slate-400 flex items-center justify-center text-xs">⋮</button>
+                        <button type="button" onclick="openReportModal('${post.user}')" class="w-7 h-7 rounded-full hover:bg-white/10 text-slate-400 flex items-center justify-center text-xs">⋮</button>
                     </div>
                 </div>
 
@@ -2202,9 +2441,10 @@
 
                 <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden">
                     ${post.isVideo
-                        ? `<video src="${post.image}" class="w-full h-full object-cover" controls muted loop></video>`
-                        : `<img src="${post.image}" class="w-full h-full object-cover" alt="Post">`
+                        ? `<video src="${post.image}" class="w-full h-full object-cover ${post.filter || 'filter-normal'}" controls muted loop></video>`
+                        : `<img src="${post.image}" class="w-full h-full object-cover ${post.filter || 'filter-normal'}" alt="Post">`
                     }
+                    ${post.audioUrl ? `<audio src="${post.audioUrl}" controls class="w-full h-8 bg-black/80"></audio>` : ''}
                     ${post.song ? `
                     <div onclick="this.classList.toggle('paused'); showToast('Toggled music playback')" class="absolute bottom-2.5 left-2.5 px-3 py-1.5 rounded-full bg-black/75 border border-cyan-400/35 flex items-center gap-2 cursor-pointer">
                         <div class="flex items-end gap-0.5 h-3">
@@ -2288,8 +2528,8 @@
                 </div>
                 <div onclick="openExploreItem('${topSpotlight.contentType}', '${topSpotlight.id}')" class="relative h-52 bg-slate-900 cursor-pointer overflow-hidden">
                     ${topSpotlight.isVideo
-                        ? `<video src="${topSpotlight.image}" class="w-full h-full object-cover" muted loop autoplay playsinline></video>`
-                        : `<img src="${topSpotlight.image}" class="w-full h-full object-cover" alt="">`
+                        ? `<video src="${topSpotlight.image}" class="w-full h-full object-cover ${topSpotlight.filter || 'filter-normal'}" muted loop autoplay playsinline></video>`
+                        : `<img src="${topSpotlight.image}" class="w-full h-full object-cover ${topSpotlight.filter || 'filter-normal'}" alt="">`
                     }
                     <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                     <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-black/70 border border-white/15 text-[10px] font-bold text-white uppercase">
@@ -2317,8 +2557,8 @@
                         <div onclick="openExploreItem('${item.contentType}', '${item.id}')" class="cyber-card rounded-2xl overflow-hidden cursor-pointer group">
                             <div class="relative aspect-[4/5] bg-slate-900 overflow-hidden">
                                 ${item.isVideo
-                                    ? `<video src="${item.image}" class="w-full h-full object-cover" muted loop></video>`
-                                    : `<img src="${item.image}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" alt="">`
+                                    ? `<video src="${item.image}" class="w-full h-full object-cover ${item.filter || 'filter-normal'}" muted loop></video>`
+                                    : `<img src="${item.image}" class="w-full h-full object-cover ${item.filter || 'filter-normal'} group-hover:scale-105 transition duration-300" alt="">`
                                 }
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/30"></div>
                                 <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/70 border border-cyan-400/40 text-[10px] font-bold text-cyan-300">#${i + 2}</span>
@@ -2366,8 +2606,8 @@
             <div id="clip-slide-${idx}" ondblclick="doubleTapClipLike(event, '${clip.id}', ${idx})" class="clip-snap-slide flex items-center justify-center bg-black overflow-hidden select-none">
                 <div class="relative w-full h-full max-w-xl mx-auto flex items-center justify-center overflow-hidden">
                     ${clip.isVideo
-                        ? `<video src="${clip.image}" class="w-full h-full object-cover" autoplay loop muted playsinline></video>`
-                        : `<img src="${clip.image}" class="w-full h-full object-cover opacity-90" alt="Clip">`
+                        ? `<video src="${clip.image}" class="w-full h-full object-cover ${clip.filter || 'filter-normal'}" autoplay loop muted playsinline></video>`
+                        : `<img src="${clip.image}" class="w-full h-full object-cover ${clip.filter || 'filter-normal'} opacity-90" alt="Clip">`
                     }
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent pointer-events-none"></div>
 
@@ -2398,7 +2638,7 @@
                             <span class="text-[11px] font-semibold text-white">Share</span>
                         </button>
 
-                        <button type="button" onclick="openReportModal('${clip.user}')" title="Report / Complaint" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-xs">🚩</button>
+                        <button type="button" onclick="openReportModal('${clip.user}')" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-xs">🚩</button>
                     </div>
 
                     <div class="absolute left-4 right-16 bottom-20 md:bottom-8 z-20 space-y-2">
@@ -2412,6 +2652,7 @@
                             </button>` : ''}
                         </div>
                         <p class="text-xs text-slate-100 leading-snug">${clip.caption}</p>
+                        ${clip.audioUrl ? `<audio src="${clip.audioUrl}" controls class="w-full max-w-xs h-7"></audio>` : ''}
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15">
                             <span class="text-[10px] text-cyan-200 truncate max-w-[210px]">🎵 ${clip.song}</span>
                         </div>
@@ -2573,6 +2814,38 @@
         updatePreviewSongLabel();
     }
 
+    function applyStudioFilter(filterClass) {
+        selectedFilterClass = filterClass;
+        const img = document.getElementById('create-preview-img');
+        const vid = document.getElementById('create-preview-vid');
+        [img, vid].forEach(el => {
+            if (!el) return;
+            el.classList.remove('filter-normal', 'filter-vivid', 'filter-cyber', 'filter-warm', 'filter-bw');
+            el.classList.add(filterClass);
+        });
+        showToast(`Filter applied: ${filterClass.replace('filter-', '').toUpperCase()}`);
+    }
+
+    function onUserCustomSongInput(val) {
+        const trimmed = (val || '').trim();
+        if (trimmed) {
+            selectedSong = { id: 'custom', title: trimmed, artist: 'Your Song', duration: 'Custom' };
+        }
+        updatePreviewSongLabel();
+    }
+
+    function onStudioAudioFileUpload(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        pendingAudioFileUrl = URL.createObjectURL(file);
+        const customInp = document.getElementById('user-custom-song-inp');
+        const title = (customInp?.value || '').trim() || file.name.replace(/\.[^/.]+$/, '');
+        if (customInp && !customInp.value.trim()) customInp.value = title;
+        selectedSong = { id: 'audio_file', title, artist: 'Audio File', duration: 'Custom' };
+        updatePreviewSongLabel();
+        showToast(`Attached audio: ${title}`);
+    }
+
     function setCreateType(type) {
         createType = type;
         ['post', 'clip', 'story'].forEach(t => {
@@ -2643,6 +2916,9 @@
 
     function clearSelectedSong() {
         selectedSong = null;
+        pendingAudioFileUrl = '';
+        const cInp = document.getElementById('user-custom-song-inp');
+        if (cInp) cInp.value = '';
         updatePreviewSongLabel();
     }
 
@@ -2693,6 +2969,18 @@
             });
             renderStories();
             logActivityNotification('social', `published a new Story with music 🎵`, 'story', '0');
+            if (sbClient) {
+                try {
+                    await sbClient.from('stories').insert({
+                        author_name: appState.profile.name,
+                        author_avatar: appState.profile.avatarUrl,
+                        media_url: finalMediaUrl,
+                        song: songStr || 'Original Sound',
+                        caption,
+                        likes: 1
+                    });
+                } catch (_) {}
+            }
             showToast('Story published!');
             switchTab('home');
         } else if (createType === 'clip') {
@@ -2704,6 +2992,8 @@
                 category: 'Music',
                 image: finalMediaUrl,
                 isVideo: selectedMediaIsVideo,
+                filter: selectedFilterClass,
+                audioUrl: pendingAudioFileUrl,
                 duration: selectedClipDuration,
                 collab: collabPartner,
                 caption,
@@ -2719,6 +3009,24 @@
             renderExploreHub();
             renderProfileGrid();
             logActivityNotification('engagement', `uploaded a new Clip (${selectedClipDuration})`, 'clip', newId);
+            if (sbClient) {
+                try {
+                    await sbClient.from('clips').insert({
+                        author_name: appState.profile.name,
+                        author_avatar: appState.profile.avatarUrl,
+                        category: 'Music',
+                        duration: selectedClipDuration,
+                        filter_class: selectedFilterClass,
+                        collab: collabPartner,
+                        caption,
+                        media_url: finalMediaUrl,
+                        is_video: selectedMediaIsVideo,
+                        song: songStr || 'Gdm Original Audio',
+                        likes: 1,
+                        shares: 0
+                    });
+                } catch (_) {}
+            }
             showToast(`Clip (${selectedClipDuration}) published!`);
             switchTab('clips');
         } else {
@@ -2730,6 +3038,8 @@
                 avatar: appState.profile.avatarUrl,
                 category: 'Travel',
                 time: 'Just now',
+                filter: selectedFilterClass,
+                audioUrl: pendingAudioFileUrl,
                 collab: collabPartner,
                 caption,
                 image: finalMediaUrl,
@@ -2745,11 +3055,30 @@
             renderExploreHub();
             renderProfileGrid();
             logActivityNotification('engagement', `published a new Post to Gdm`, 'post', newId);
+            if (sbClient) {
+                try {
+                    await sbClient.from('posts').insert({
+                        author_name: appState.profile.name,
+                        author_handle: appState.profile.handle,
+                        author_avatar: appState.profile.avatarUrl,
+                        category: 'Travel',
+                        filter_class: selectedFilterClass,
+                        collab: collabPartner,
+                        caption,
+                        media_url: finalMediaUrl,
+                        is_video: selectedMediaIsVideo,
+                        song: songStr || '',
+                        likes: 1,
+                        shares: 0
+                    });
+                } catch (_) {}
+            }
             showToast('Post published!');
             switchTab('home');
         }
 
         pendingUploadFile = null;
+        pendingAudioFileUrl = '';
         document.getElementById('create-caption-input').value = '';
         if (document.getElementById('create-mention-input')) document.getElementById('create-mention-input').value = '';
     }
@@ -2788,10 +3117,13 @@
                             <span class="text-xs font-bold text-white">${chat.name}</span>
                             ${chat.type === 'group' ? '<span class="px-1.5 py-0.2 rounded bg-violet-500/20 text-[9px] text-violet-300">GROUP</span>' : ''}
                         </div>
-                        <p class="text-[11px] text-slate-400 truncate max-w-[200px] mt-0.5">${previewText}</p>
+                        <p class="text-[11px] text-slate-400 truncate max-w-[165px] mt-0.5">${previewText}</p>
                     </div>
                 </div>
-                <span class="text-[10px] text-slate-500">${lastMsg ? lastMsg.time : ''}</span>
+                <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                    <button type="button" onclick="currentChatId='${chat.id}'; startCall('voice')" class="w-8 h-8 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-xs flex items-center justify-center">📞</button>
+                    <button type="button" onclick="currentChatId='${chat.id}'; startCall('video')" class="w-8 h-8 rounded-full bg-violet-500/20 border border-violet-400/35 text-xs flex items-center justify-center">📹</button>
+                </div>
             </div>
             `;
         }).join('');
@@ -2850,6 +3182,17 @@
         chat.messages.push({ sender: 'me', text, time: 'Now' });
         if (!customText) input.value = '';
         renderRoomMessages();
+
+        if (sbClient) {
+            try {
+                await sbClient.from('messages').insert({
+                    room_id: currentChatId,
+                    sender_name: appState.profile.name,
+                    text,
+                    media_type: 'text'
+                });
+            } catch (_) {}
+        }
     }
 
     async function handleDMMediaUpload(event, mediaType) {
@@ -2942,9 +3285,15 @@
         startCall(launcherCallMode, title, checked);
     }
 
-    function startCall(mode, customTitle = null, customParticipants = null) {
+    async function startCall(mode, customTitle = null, customParticipants = null) {
         const chat = appState.chats.find(c => c.id === currentChatId);
         const title = customTitle || (chat ? chat.name : 'Friend Call');
+        activeCallPeerName = title;
+        isCallMuted = false;
+        isCallCamOff = false;
+
+        document.getElementById('call-mute-btn').textContent = '🎤 Mute';
+        document.getElementById('call-cam-btn').textContent = '📹 Cam';
         document.getElementById('call-type-label').textContent = mode === 'video' ? 'Gdm HD Video Call' : 'Gdm Spatial Voice Call';
         document.getElementById('call-title').textContent = title;
 
@@ -2976,12 +3325,28 @@
 
         const grid = document.getElementById('call-participants-grid');
         grid.innerHTML = participants.map(p => `
-            <div class="cyber-card rounded-2xl p-3 flex flex-col items-center justify-center gap-2 relative overflow-hidden h-36">
-                <img src="${p.img}" class="w-16 h-16 rounded-full object-cover border-2 border-cyan-400 ${mode === 'voice' ? 'animate-pulse' : ''}" alt="">
-                <span class="text-xs font-semibold text-white">${p.name}</span>
+            <div class="cyber-card rounded-2xl p-3 flex flex-col items-center justify-center gap-2 relative overflow-hidden h-32">
+                <img src="${p.img}" class="w-14 h-14 rounded-full object-cover border-2 border-cyan-400 ${mode === 'voice' ? 'animate-pulse' : ''}" alt="">
+                <span class="text-xs font-semibold text-white truncate max-w-full">${p.name}</span>
                 <span class="text-[10px] text-emerald-400">🎤 Connected</span>
             </div>
         `).join('');
+
+        const localVid = document.getElementById('active-call-local-video');
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            try {
+                if (activeCallStream) activeCallStream.getTracks().forEach(t => t.stop());
+                activeCallStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: mode === 'video' });
+                if (mode === 'video' && localVid) {
+                    localVid.srcObject = activeCallStream;
+                    localVid.classList.remove('hidden');
+                } else if (localVid) {
+                    localVid.classList.add('hidden');
+                }
+            } catch (_) {
+                if (localVid) localVid.classList.add('hidden');
+            }
+        }
 
         document.getElementById('call-overlay').classList.remove('hidden');
         logActivityNotification('social', `started a ${mode} call with ${title}`, 'chat');
@@ -2995,10 +3360,41 @@
         }, 1000);
     }
 
-    function toggleCallMic(btn) { btn.classList.toggle('bg-rose-600'); showToast('Microphone toggled'); }
-    function toggleCallCam(btn) { btn.classList.toggle('bg-rose-600'); showToast('Camera toggled'); }
-    function toggleScreenShare(btn) { btn.classList.toggle('bg-cyan-500/30'); showToast('Screen sharing toggled'); }
-    function endCall() { clearInterval(callTimerInterval); document.getElementById('call-overlay').classList.add('hidden'); showToast('Call ended'); }
+    function toggleCallMic(btn) {
+        isCallMuted = !isCallMuted;
+        if (activeCallStream) activeCallStream.getAudioTracks().forEach(t => { t.enabled = !isCallMuted; });
+        btn.classList.toggle('bg-rose-600', isCallMuted);
+        btn.textContent = isCallMuted ? '🔇 Muted' : '🎤 Mute';
+        showToast(isCallMuted ? 'Voice muted' : 'Voice unmuted');
+    }
+
+    function toggleCallCam(btn) {
+        isCallCamOff = !isCallCamOff;
+        if (activeCallStream) activeCallStream.getVideoTracks().forEach(t => { t.enabled = !isCallCamOff; });
+        btn.classList.toggle('bg-rose-600', isCallCamOff);
+        btn.textContent = isCallCamOff ? '📷 Cam Off' : '📹 Cam';
+        showToast(isCallCamOff ? 'Video camera turned off' : 'Video camera turned on');
+    }
+
+    function reportActiveCallParticipant() { openReportModal(activeCallPeerName); }
+
+    function blockActiveCallParticipant() {
+        reportTargetUser = activeCallPeerName;
+        endCall();
+        blockTargetUser();
+    }
+
+    function endCall() {
+        clearInterval(callTimerInterval);
+        if (activeCallStream) {
+            activeCallStream.getTracks().forEach(t => t.stop());
+            activeCallStream = null;
+        }
+        const localVid = document.getElementById('active-call-local-video');
+        if (localVid) { localVid.srcObject = null; localVid.classList.add('hidden'); }
+        document.getElementById('call-overlay').classList.add('hidden');
+        showToast('Call ended');
+    }
 
     function handleProfilePhotoUpload(event, fromEditModal = false) {
         const file = event.target.files[0];
@@ -3019,16 +3415,10 @@
     function applyProfileAvatarToUI(photoUrl) {
         const avatarBox = document.getElementById('profile-avatar-container');
         if (photoUrl === 'bird') {
-            avatarBox.innerHTML = `
-                <div class="w-full h-full rounded-full bg-[#050814] flex items-center justify-center overflow-hidden">
-                    <svg class="w-12 h-12 bird-svg" viewBox="0 0 120 120" fill="none">
-                        <path d="M32 62 C46 42, 68 30, 82 33" stroke="#f0f9ff" stroke-width="5" stroke-linecap="round"/>
-                        <path d="M82 30 L103 36 L85 43 C88 58, 78 72, 58 70" stroke="#00f2fe" stroke-width="4.5" stroke-linecap="round" fill="rgba(0,242,254,0.2)"/>
-                        <path d="M50 70 C38 84, 24 98, 14 86 C9 79, 13 68, 20 65" stroke="#e0f2fe" stroke-width="4.5" stroke-linecap="round"/>
-                    </svg>
-                </div>`;
+            avatarBox.innerHTML = `<div class="w-full h-full rounded-2xl bg-[#050814] flex items-center justify-center overflow-hidden p-0.5 prof-logo-slot"></div>`;
+            injectGdmConstellationLogos();
         } else {
-            avatarBox.innerHTML = `<img src="${photoUrl}" class="w-full h-full rounded-full object-cover" alt="Profile">`;
+            avatarBox.innerHTML = `<img src="${photoUrl}" class="w-full h-full rounded-2xl object-cover" alt="Profile">`;
             appState.posts.forEach(p => { if (p.handle === appState.profile.handle) p.avatar = photoUrl; });
             appState.clips.forEach(c => { if (c.user === appState.profile.name) c.avatar = photoUrl; });
             renderHomeFeed();
@@ -3104,11 +3494,14 @@
     }
     function blockTargetUser() {
         if (reportTargetUser && !appState.blockedUsers.includes(reportTargetUser)) appState.blockedUsers.push(reportTargetUser);
+        const fIdx = appState.followedUsers.indexOf(reportTargetUser);
+        if (fIdx !== -1) appState.followedUsers.splice(fIdx, 1);
         closeReportModal();
         renderStories();
         renderHomeFeed();
         renderExploreHub();
         renderChatList();
+        renderProfileFollowingList();
         updateBlockedUI();
         showToast(`${reportTargetUser} has been blocked.`);
     }
@@ -3158,8 +3551,8 @@
         grid.innerHTML = items.map(item => `
             <div onclick="openExploreItem('${item.kind}', '${item.id}')" class="aspect-square rounded-xl overflow-hidden bg-slate-900 border border-white/10 relative cursor-pointer group">
                 ${item.isVideo
-                    ? `<video src="${item.image}" class="w-full h-full object-cover" muted></video>`
-                    : `<img src="${item.image}" class="w-full h-full object-cover group-hover:scale-105 transition" alt="">`
+                    ? `<video src="${item.image}" class="w-full h-full object-cover ${item.filter || 'filter-normal'}" muted></video>`
+                    : `<img src="${item.image}" class="w-full h-full object-cover ${item.filter || 'filter-normal'} group-hover:scale-105 transition" alt="">`
                 }
                 <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/70 text-[9px] text-white font-bold">
                     ${item.kind === 'clip' ? `▶ ${item.duration || 'Clip'}` : '🖼️'}
@@ -3189,3 +3582,541 @@
 </script>
 </body>
 </html>
+    // ==================== PART 4: EXTENDED GLOBAL LANGUAGES ====================
+    const EXTRA_LANGUAGES = [
+        { code: 'es', label: 'Spanish', native: 'Español' },
+        { code: 'fr', label: 'French', native: 'Français' },
+        { code: 'tr', label: 'Turkish', native: 'Türkçe' },
+        { code: 'ja', label: 'Japanese', native: '日本語' },
+        { code: 'ko', label: 'Korean', native: '한국어' }
+    ];
+
+    const EXTRA_I18N = {
+        es: { nav_home: 'Inicio', nav_clips: 'Clips', nav_explore: 'Explorar Viral', nav_chat: 'Mensajes y Llamadas', nav_requests: 'Solicitudes', nav_notif: 'Notificaciones', nav_profile: 'Perfil y Ajustes', btn_create: 'CREAR POST / CLIP' },
+        fr: { nav_home: 'Accueil', nav_clips: 'Clips', nav_explore: 'Explorer Viral', nav_chat: 'Messages & Appels', nav_requests: 'Demandes de suivi', nav_notif: 'Notifications', nav_profile: 'Profil & Réglages', btn_create: 'CRÉER POST / CLIP' },
+        tr: { nav_home: 'Ana Sayfa', nav_clips: 'Klipler', nav_explore: 'Popüler Keşfet', nav_chat: 'Mesajlar ve Aramalar', nav_requests: 'Takip İstekleri', nav_notif: 'Bildirimler', nav_profile: 'Profil ve Ayarlar', btn_create: 'GÖNDERİ / KLİP OLUŞTUR' },
+        ja: { nav_home: 'ホーム', nav_clips: 'クリップ', nav_explore: 'トレンド探索', nav_chat: 'チャット・通話', nav_requests: 'フォローリクエスト', nav_notif: '通知', nav_profile: 'プロフィール・設定', btn_create: '投稿 / クリップ作成' },
+        ko: { nav_home: '홈', nav_clips: '클립', nav_explore: '인기 탐색', nav_chat: '메시지 및 통화', nav_requests: '팔로우 요청', nav_notif: '알림', nav_profile: '프로필 및 설정', btn_create: '게시물 / 클립 만들기' }
+    };
+
+    EXTRA_LANGUAGES.forEach(lang => {
+        if (!LANGUAGES.some(x => x.code === lang.code)) {
+            LANGUAGES.push(lang);
+        }
+    });
+
+    Object.keys(EXTRA_I18N).forEach(code => {
+        I18N_DICT[code] = Object.assign({}, I18N_DICT.en, EXTRA_I18N[code]);
+    });
+
+    // ==================== AUTO-PERSISTENCE & STATE RECOVERY ====================
+    const GDM_PERSIST_KEY = 'gdm_full_universe_v4_state';
+    let gdmCallHistory = [];
+    let gdmDrafts = [];
+
+    function saveFullGdmState() {
+        try {
+            const payload = {
+                appState: {
+                    language: appState.language,
+                    hasSavedAccount: appState.hasSavedAccount,
+                    feedFilter: appState.feedFilter,
+                    exploreCategory: appState.exploreCategory,
+                    followedUsers: appState.followedUsers,
+                    followRequests: appState.followRequests,
+                    blockedUsers: appState.blockedUsers,
+                    isPrivateAccount: appState.isPrivateAccount,
+                    passcodeLockEnabled: appState.passcodeLockEnabled,
+                    passcodePin: appState.passcodePin,
+                    tvPairCode: appState.tvPairCode,
+                    supabaseUrl: appState.supabaseUrl,
+                    supabaseKey: appState.supabaseKey,
+                    profile: appState.profile,
+                    notifications: appState.notifications,
+                    stories: appState.stories,
+                    posts: appState.posts,
+                    clips: appState.clips,
+                    chats: appState.chats
+                },
+                modules: GDM_FEATURE_MODULES,
+                callHistory: gdmCallHistory,
+                drafts: gdmDrafts,
+                savedAt: new Date().toISOString()
+            };
+            localStorage.setItem(GDM_PERSIST_KEY, JSON.stringify(payload));
+        } catch (_) {}
+    }
+
+    function restoreFullGdmState() {
+        try {
+            const raw = localStorage.getItem(GDM_PERSIST_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.appState) {
+                Object.assign(appState, parsed.appState);
+                if (parsed.appState.profile) {
+                    appState.profile = Object.assign({}, appState.profile, parsed.appState.profile);
+                }
+            }
+            if (Array.isArray(parsed.callHistory)) gdmCallHistory = parsed.callHistory;
+            if (Array.isArray(parsed.drafts)) gdmDrafts = parsed.drafts;
+            if (Array.isArray(parsed.modules) && parsed.modules.length) {
+                GDM_FEATURE_MODULES.splice(0, GDM_FEATURE_MODULES.length, ...parsed.modules);
+            }
+        } catch (_) {}
+    }
+
+    // ==================== LIVE TRANSLATION HELPER ====================
+    async function translateGdmText(text, targetLang = 'en') {
+        const clean = String(text || '').trim();
+        if (!clean) return '';
+        try {
+            const endpoint = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(clean)}`;
+            const res = await fetch(endpoint);
+            const data = await res.json();
+            const translated = (data && Array.isArray(data[0]))
+                ? data[0].map(part => part[0]).join('')
+                : clean;
+            return translated || clean;
+        } catch (_) {
+            return clean;
+        }
+    }
+
+    window.translateActiveComment = async function (commentIndex) {
+        if (!activeCommentTarget) return;
+        const item = activeCommentTarget.type === 'post'
+            ? appState.posts.find(p => p.id === activeCommentTarget.id)
+            : appState.clips.find(c => c.id === activeCommentTarget.id);
+        if (!item || !item.comments || !item.comments[commentIndex]) return;
+        const cObj = item.comments[commentIndex];
+        const target = appState.language || 'en';
+        showToast(`Translating to ${target.toUpperCase()}...`);
+        const tr = await translateGdmText(cObj.text, target);
+        cObj.translatedText = tr;
+        renderCommentsList();
+    };
+
+    // ==================== CALL HISTORY & DIAGNOSTICS ====================
+    function recordGdmCallEvent(mode, peerName, statusLabel = 'Started') {
+        gdmCallHistory.unshift({
+            id: 'call_' + Date.now(),
+            mode: mode === 'video' ? 'Video Call' : 'Voice Call',
+            peer: peerName || 'Friend',
+            status: statusLabel,
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        if (gdmCallHistory.length > 30) gdmCallHistory.pop();
+        saveFullGdmState();
+    }
+
+    // ==================== DRAFT SAVER & EXPORT HELPERS ====================
+    window.saveCurrentStudioDraft = function () {
+        const caption = (document.getElementById('create-caption-input')?.value || '').trim();
+        const song = (document.getElementById('user-custom-song-inp')?.value || selectedSong?.title || '').trim();
+        const collab = (document.getElementById('create-collab-select')?.value || '').trim();
+        if (!caption && !song) {
+            showToast('Write a caption or pick a song to save a draft.');
+            return;
+        }
+        gdmDrafts.unshift({
+            id: 'dr_' + Date.now(),
+            type: createType,
+            duration: selectedClipDuration,
+            filter: selectedFilterClass,
+            caption,
+            song,
+            collab,
+            savedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        saveFullGdmState();
+        showToast('Draft saved locally on this device!');
+    };
+
+    window.exportGdmBackupJson = function () {
+        try {
+            saveFullGdmState();
+            const raw = localStorage.getItem(GDM_PERSIST_KEY) || '{}';
+            const blob = new Blob([raw], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `gdm-backup-${Date.now()}.json`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            showToast('Downloaded Gdm backup JSON!');
+        } catch (_) {
+            showToast('Could not export backup.');
+        }
+    };
+
+    // ==================== HOOKS & AUTO-SAVE SCHEDULER ====================
+    const _origStartCall = window.startCall;
+    if (typeof _origStartCall === 'function') {
+        window.startCall = function (mode, customTitle = null, customParticipants = null) {
+            const peer = customTitle || (appState.chats.find(c => c.id === currentChatId)?.name) || 'Friend Call';
+            recordGdmCallEvent(mode, peer, 'Connected');
+            return _origStartCall.apply(this, arguments);
+        };
+    }
+
+    const _origPublishCreation = window.publishCreation;
+    if (typeof _origPublishCreation === 'function') {
+        window.publishCreation = async function () {
+            const res = await _origPublishCreation.apply(this, arguments);
+            saveFullGdmState();
+            return res;
+        };
+    }
+
+    const _origCompleteAccountCreation = window.completeAccountCreation;
+    if (typeof _origCompleteAccountCreation === 'function') {
+        window.completeAccountCreation = function () {
+            const res = _origCompleteAccountCreation.apply(this, arguments);
+            saveFullGdmState();
+            return res;
+        };
+    }
+
+    const _origSaveProfileChanges = window.saveProfileChanges;
+    if (typeof _origSaveProfileChanges === 'function') {
+        window.saveProfileChanges = function () {
+            const res = _origSaveProfileChanges.apply(this, arguments);
+            saveFullGdmState();
+            return res;
+        };
+    }
+
+    setInterval(() => {
+        saveFullGdmState();
+    }, 15000);
+
+    restoreFullGdmState();
+    if (typeof renderLanguageOptions === 'function') renderLanguageOptions();
+    if (typeof applyLanguage === 'function') applyLanguage(appState.language || 'en');
+    if (typeof renderAll === 'function') {
+        renderAll();
+    } else {
+        if (typeof renderStories === 'function') renderStories();
+        if (typeof renderHomeFeed === 'function') renderHomeFeed();
+        if (typeof renderExploreHub === 'function') renderExploreHub();
+        if (typeof renderClipViewport === 'function') renderClipViewport();
+        if (typeof renderChatList === 'function') renderChatList();
+        if (typeof renderProfileGrid === 'function') renderProfileGrid();
+        if (typeof renderProfileFollowingList === 'function') renderProfileFollowingList();
+    }
+</script>
+</body>
+</html>
+    // ==================== PART 5: EXTRA FEATURES & UTILITIES ====================
+
+    // 1. Safe DOM & Text Helpers
+    function gdmSafeEl(id) {
+        return document.getElementById(id) || null;
+    }
+
+    function gdmSafeText(val, fallback = '') {
+        if (val === undefined || val === null) return fallback;
+        return String(val);
+    }
+
+    function gdmEscapeHtml(str) {
+        return gdmSafeText(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function gdmFormatNumber(num) {
+        const n = Number(num || 0);
+        if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+        if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+        return String(n);
+    }
+
+    // 2. Chat Message Search inside Active Room
+    window.gdmSearchRoomMessages = function (queryStr) {
+        const q = gdmSafeText(queryStr).trim().toLowerCase();
+        const chat = (typeof appState !== 'undefined' && Array.isArray(appState.chats))
+            ? appState.chats.find(c => c.id === currentChatId)
+            : null;
+        const container = gdmSafeEl('room-messages-container');
+        if (!chat || !container) return;
+
+        if (!q) {
+            if (typeof renderRoomMessages === 'function') renderRoomMessages();
+            return;
+        }
+
+        const matched = (chat.messages || []).filter(m =>
+            gdmSafeText(m.text).toLowerCase().includes(q) ||
+            gdmSafeText(m.author).toLowerCase().includes(q)
+        );
+
+        if (!matched.length) {
+            container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No messages matching "${gdmEscapeHtml(q)}".</div>`;
+            return;
+        }
+
+        container.innerHTML = matched.map(m => `
+            <div class="p-3 rounded-2xl glass-panel border border-cyan-400/25 text-xs space-y-1">
+                <div class="flex items-center justify-between text-[10px] text-cyan-300">
+                    <span>${gdmEscapeHtml(m.author || (m.sender === 'me' ? 'You' : chat.name))}</span>
+                    <span>${gdmEscapeHtml(m.time || '')}</span>
+                </div>
+                <div class="text-white">${gdmEscapeHtml(m.text || '')}</div>
+            </div>
+        `).join('');
+    };
+
+    // 3. Quick Translate Helper for Any Text into Selected App Language
+    window.gdmTranslateIntoCurrentLang = async function (rawText, outBoxId) {
+        const targetLang = (typeof appState !== 'undefined' && appState.language) ? appState.language : 'en';
+        const outEl = gdmSafeEl(outBoxId);
+        if (outEl) {
+            outEl.classList.remove('hidden');
+            outEl.textContent = `Translating (${targetLang.toUpperCase()})...`;
+        }
+        const translated = await translateGdmText(rawText, targetLang);
+        if (outEl) {
+            outEl.textContent = `[${targetLang.toUpperCase()}] ${translated}`;
+        }
+        return translated;
+    };
+
+    // 4. Call History & Drafts Summary Modal/Drawer Helper
+    window.gdmShowActivitySummaryToast = function () {
+        const callsCnt = Array.isArray(gdmCallHistory) ? gdmCallHistory.length : 0;
+        const draftsCnt = Array.isArray(gdmDrafts) ? gdmDrafts.length : 0;
+        const postsCnt = (typeof appState !== 'undefined' && Array.isArray(appState.posts)) ? appState.posts.length : 0;
+        const clipsCnt = (typeof appState !== 'undefined' && Array.isArray(appState.clips)) ? appState.clips.length : 0;
+        if (typeof showToast === 'function') {
+            showToast(`Posts: ${postsCnt} • Clips: ${clipsCnt} • Calls: ${callsCnt} • Drafts: ${draftsCnt}`);
+        }
+    };
+
+    // 5. Reset Local Cache Safely (Keeps App Responsive)
+    window.gdmResetLocalCacheSafely = function () {
+        try {
+            localStorage.removeItem(GDM_PERSIST_KEY);
+            localStorage.removeItem('gdm_full_requested_v1');
+            localStorage.removeItem('gdm_app_v3_state');
+        } catch (_) {}
+        if (typeof showToast === 'function') {
+            showToast('Local cache cleared. Reloading...');
+        }
+        setTimeout(() => {
+            try { location.reload(); } catch (_) {}
+        }, 500);
+    };
+
+    // 6. Auto-Enhance Chat Room Header with Search Input if Missing
+    function gdmEnsureChatSearchInput() {
+        const roomView = gdmSafeEl('chat-room-view');
+        const msgBox = gdmSafeEl('room-messages-container');
+        if (!roomView || !msgBox || gdmSafeEl('gdm-chat-search-bar')) return;
+
+        const bar = document.createElement('div');
+        bar.id = 'gdm-chat-search-bar';
+        bar.className = 'px-3 py-1.5 bg-[#070c1c] border-b border-white/5 flex items-center gap-2';
+        bar.innerHTML = `
+            <span class="text-xs text-slate-400">🔍</span>
+            <input type="text" oninput="gdmSearchRoomMessages(this.value)" placeholder="Search messages in this chat..." class="flex-1 bg-white/5 border border-white/10 rounded-full px-3 py-1 text-[11px] text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400">
+        `;
+        roomView.insertBefore(bar, msgBox);
+    }
+
+    // 7. Periodic Health Check & State Sync
+    setInterval(() => {
+        try {
+            if (typeof saveFullGdmState === 'function') saveFullGdmState();
+            if (typeof updateNotifUnreadBadge === 'function') updateNotifUnreadBadge();
+            if (typeof updateFollowRequestsBadge === 'function') updateFollowRequestsBadge();
+        } catch (_) {}
+    }, 30000);
+
+    // Run Part 5 initialization safely
+    try {
+        gdmEnsureChatSearchInput();
+    } catch (_) {}
+    // ==================== PART 6: EDIT PROFILE GENDER/AGE, UNBLOCK & EXTRA TOOLS ====================
+
+    function gdmEnsureEditProfileGenderAgeFields() {
+        const editModal = gdmSafeEl('edit-profile-modal');
+        if (!editModal || gdmSafeEl('gdm-gender-age-row')) return;
+        const bioEl = gdmSafeEl('edit-bio-input');
+        const bioContainer = bioEl ? bioEl.parentElement : null;
+        if (!bioContainer || !bioContainer.parentElement) return;
+
+        const row = document.createElement('div');
+        row.id = 'gdm-gender-age-row';
+        row.className = 'grid grid-cols-2 gap-2.5';
+        row.innerHTML = `
+            <div>
+                <label class="text-[11px] text-slate-400">Gender</label>
+                <select id="edit-gender-input" class="w-full mt-1 bg-[#0b1124] border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Non-binary">Non-binary</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+            </div>
+            <div>
+                <label class="text-[11px] text-slate-400">Age</label>
+                <input type="number" id="edit-age-input" min="13" max="120" value="22" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+        `;
+        bioContainer.parentElement.insertBefore(row, bioContainer.nextSibling);
+    }
+
+    const _origOpenEditProfile = window.openEditProfileModal;
+    if (typeof _origOpenEditProfile === 'function') {
+        window.openEditProfileModal = function () {
+            gdmEnsureEditProfileGenderAgeFields();
+            const res = _origOpenEditProfile.apply(this, arguments);
+            if (typeof appState !== 'undefined' && appState.profile) {
+                const gSel = gdmSafeEl('edit-gender-input');
+                const aInp = gdmSafeEl('edit-age-input');
+                if (gSel) gSel.value = appState.profile.gender || 'Male';
+                if (aInp) aInp.value = appState.profile.age || 22;
+            }
+            return res;
+        };
+    }
+
+    const _origSaveProfile = window.saveProfileChanges;
+    if (typeof _origSaveProfile === 'function') {
+        window.saveProfileChanges = function () {
+            if (typeof appState !== 'undefined' && appState.profile) {
+                const gSel = gdmSafeEl('edit-gender-input');
+                const aInp = gdmSafeEl('edit-age-input');
+                if (gSel) appState.profile.gender = gSel.value;
+                if (aInp) {
+                    const parsedAge = parseInt(aInp.value, 10);
+                    if (!isNaN(parsedAge) && parsedAge >= 13 && parsedAge <= 120) {
+                        appState.profile.age = parsedAge;
+                    }
+                }
+            }
+            const res = _origSaveProfile.apply(this, arguments);
+            if (typeof updateProfileMetaDisplay === 'function') updateProfileMetaDisplay();
+            if (typeof saveFullGdmState === 'function') saveFullGdmState();
+            return res;
+        };
+    }
+
+    // ==================== UNBLOCK USER SUPPORT ====================
+    window.gdmUnblockUser = function (username) {
+        if (typeof appState === 'undefined' || !Array.isArray(appState.blockedUsers)) return;
+        const cleanUser = gdmSafeText(username).trim();
+        appState.blockedUsers = appState.blockedUsers.filter(u => u !== cleanUser);
+        if (typeof updateBlockedUI === 'function') updateBlockedUI();
+        if (typeof renderStories === 'function') renderStories();
+        if (typeof renderHomeFeed === 'function') renderHomeFeed();
+        if (typeof renderExploreHub === 'function') renderExploreHub();
+        if (typeof renderClipViewport === 'function') renderClipViewport();
+        if (typeof renderChatList === 'function') renderChatList();
+        if (typeof renderProfileFollowingList === 'function') renderProfileFollowingList();
+        if (typeof saveFullGdmState === 'function') saveFullGdmState();
+        if (typeof showToast === 'function') showToast(`Unblocked ${cleanUser}`);
+    };
+
+    const _origUpdateBlockedUI = window.updateBlockedUI;
+    if (typeof _origUpdateBlockedUI === 'function') {
+        window.updateBlockedUI = function () {
+            _origUpdateBlockedUI.apply(this, arguments);
+            const listEl = gdmSafeEl('blocked-users-list');
+            if (!listEl || typeof appState === 'undefined') return;
+            if (!appState.blockedUsers || appState.blockedUsers.length === 0) {
+                listEl.innerHTML = `<span class="text-slate-400">No blocked users.</span>`;
+                return;
+            }
+            listEl.innerHTML = appState.blockedUsers.map(u => `
+                <div class="flex items-center justify-between py-1 border-b border-white/5 last:border-b-0">
+                    <span class="text-white font-medium">${gdmEscapeHtml(u)}</span>
+                    <button type="button" onclick="gdmUnblockUser('${gdmEscapeHtml(u)}')" class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-200 text-[10px] font-bold">Unblock</button>
+                </div>
+            `).join('');
+        };
+    }
+
+    // ==================== SETTINGS EXTRA TOOLS (PRIVACY SHORTCUT, DRAFTS & CALL LOG) ====================
+    function gdmEnhanceSettingsModal() {
+        const settingsModal = gdmSafeEl('settings-modal');
+        if (!settingsModal || gdmSafeEl('gdm-settings-extra-box')) return;
+        const card = settingsModal.querySelector('.cyber-card');
+        if (!card) return;
+
+        const box = document.createElement('div');
+        box.id = 'gdm-settings-extra-box';
+        box.className = 'p-3.5 rounded-2xl bg-white/5 space-y-2 border border-violet-400/20';
+        box.innerHTML = `
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-cyan-300">🛡️ Privacy, Drafts & Call Logs</span>
+                <button type="button" onclick="closeSettingsModal(); openPrivacyModal();" class="px-2.5 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-[10px] font-bold text-cyan-200">Open Privacy</button>
+            </div>
+            <div class="flex gap-2 flex-wrap pt-1">
+                <button type="button" onclick="saveCurrentStudioDraft()" class="px-3 py-1.5 rounded-xl bg-white/10 text-[11px] font-semibold text-white">💾 Save Draft</button>
+                <button type="button" onclick="exportGdmBackupJson()" class="px-3 py-1.5 rounded-xl bg-white/10 text-[11px] font-semibold text-cyan-200">⬇ Backup JSON</button>
+                <button type="button" onclick="gdmShowActivitySummaryToast()" class="px-3 py-1.5 rounded-xl bg-white/10 text-[11px] font-semibold text-violet-200">📊 Stats</button>
+                <button type="button" onclick="gdmResetLocalCacheSafely()" class="px-3 py-1.5 rounded-xl bg-rose-600/20 border border-rose-500/40 text-[11px] font-bold text-rose-200">↻ Reset Cache</button>
+            </div>
+        `;
+        card.appendChild(box);
+    }
+
+    try {
+        gdmEnsureEditProfileGenderAgeFields();
+        gdmEnhanceSettingsModal();
+        if (typeof updateProfileMetaDisplay === 'function') updateProfileMetaDisplay();
+    } catch (_) {}
+    // ==================== EMERGENCY RECOVERY GUARD (PART 1-6 SAFE) ====================
+    (function gdmInstallEmergencyRecoveryGuard() {
+        if (window.__gdmRecoveryInstalled) return;
+        window.__gdmRecoveryInstalled = true;
+
+        function gdmShowEmergencyBanner(errText) {
+            try {
+                if (document.getElementById('gdm-emergency-recovery-bar')) return;
+                const bar = document.createElement('div');
+                bar.id = 'gdm-emergency-recovery-bar';
+                bar.style.cssText = 'position:fixed;bottom:12px;left:12px;right:12px;z-index:99999;background:#1e1b4b;border:1px solid #f43f5e;color:#fff;padding:10px 14px;border-radius:14px;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 10px 25px rgba(0,0,0,0.6);';
+                bar.innerHTML = `
+                    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">⚠️ Safe Mode: ${String(errText || 'Script notice').slice(0, 70)}</span>
+                    <button type="button" onclick="window.gdmSafeRecoverApp()" style="background:#00f2fe;color:#020617;border:none;padding:6px 10px;border-radius:10px;font-weight:700;font-size:11px;cursor:pointer;flex-shrink:0;">Fix & Reload</button>
+                `;
+                document.body.appendChild(bar);
+            } catch (_) {}
+        }
+
+        window.gdmSafeRecoverApp = function () {
+            try {
+                const gate = document.getElementById('onboarding-gate');
+                if (gate && document.getElementById('ob-step-splash')?.classList.contains('hidden') === false) {
+                    // Splash stays accessible if user chooses
+                }
+                const bar = document.getElementById('gdm-emergency-recovery-bar');
+                if (bar) bar.remove();
+                if (typeof initGdmApp === 'function') initGdmApp();
+                if (typeof showToast === 'function') showToast('Gdm recovered safely!');
+            } catch (_) {
+                try { location.reload(); } catch (__) {}
+            }
+        };
+
+        window.addEventListener('error', function (event) {
+            try {
+                const msg = event?.message || 'Minor script error caught';
+                gdmShowEmergencyBanner(msg);
+            } catch (_) {}
+        });
+
+        window.addEventListener('unhandledrejection', function (event) {
+            try {
+                const reason = event?.reason?.message || event?.reason || 'Async notice';
+                gdmShowEmergencyBanner(String(reason));
+            } catch (_) {}
+        });
+    })();
