@@ -195,12 +195,45 @@
         <span id="toast-msg" class="truncate">Ready</span>
     </div>
 
+    <!-- Instagram-style Live Notification Banner -->
+    <div id="ig-notif-banner" onclick="this.classList.add('hidden'); openNotificationsCenter();" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[155] w-[92%] max-w-sm rounded-2xl px-3.5 py-2.5 bg-[#11182c]/95 border border-white/15 shadow-2xl backdrop-blur-md flex items-center justify-between gap-2.5 cursor-pointer animate-slide-up">
+        <div class="flex items-center gap-2.5 min-w-0">
+            <img id="ig-notif-avatar" src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=100&q=80" class="w-8 h-8 rounded-full object-cover border border-cyan-400/50 shrink-0" alt="">
+            <div class="min-w-0">
+                <div id="ig-notif-title" class="text-xs font-bold text-white truncate">Gdm</div>
+                <div id="ig-notif-body" class="text-[11px] text-slate-300 truncate">New activity</div>
+            </div>
+        </div>
+        <span class="text-[10px] text-cyan-300 font-semibold shrink-0">Now</span>
+    </div>
+
+    <!-- Universal Share Sheet Modal -->
+    <div id="gdm-share-modal" class="hidden fixed inset-0 z-[165] bg-black/75 flex items-end sm:items-center justify-center p-3">
+        <div class="cyber-card rounded-3xl w-full max-w-md p-4 space-y-3.5 animate-slide-up border border-cyan-400/35">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                <div class="min-w-0">
+                    <div class="text-xs font-bold text-cyan-300">Share to Apps</div>
+                    <div id="share-sheet-preview" class="text-[11px] text-slate-300 truncate"></div>
+                </div>
+                <button type="button" onclick="closeShareSheet()" class="w-7 h-7 rounded-full bg-white/10 text-xs text-slate-200 flex items-center justify-center shrink-0">✕</button>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs font-semibold">
+                <button type="button" onclick="shareToPlatform('whatsapp')" class="p-3 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-200">💚 WhatsApp</button>
+                <button type="button" onclick="shareToPlatform('instagram')" class="p-3 rounded-2xl bg-pink-500/15 border border-pink-400/35 text-pink-200">📸 Instagram</button>
+                <button type="button" onclick="shareToPlatform('facebook')" class="p-3 rounded-2xl bg-blue-600/20 border border-blue-400/35 text-blue-200">📘 Facebook</button>
+                <button type="button" onclick="shareToPlatform('telegram')" class="p-3 rounded-2xl bg-sky-500/15 border border-sky-400/35 text-sky-200">✈️ Telegram</button>
+                <button type="button" onclick="shareToPlatform('copy')" class="p-3 rounded-2xl bg-cyan-500/15 border border-cyan-400/35 text-cyan-200">📋 Copy All</button>
+                <button type="button" onclick="shareToPlatform('native')" class="p-3 rounded-2xl bg-white/10 border border-white/15 text-white">📲 More Apps</button>
+            </div>
+        </div>
+    </div>
+
     <!-- SPLASH & ONBOARDING GATE -->
-    <div id="onboarding-gate" class="absolute inset-0 z-[110] bg-gradient-to-b from-[#070d24] via-[#040714] to-[#02040a] flex flex-col justify-between p-6 overflow-y-auto no-scrollbar">
+    <div id="onboarding-gate" class="hidden absolute inset-0 z-[110] bg-gradient-to-b from-[#070d24] via-[#040714] to-[#02040a] flex flex-col justify-between p-6 overflow-y-auto no-scrollbar">
         <div id="ob-step-splash" class="my-auto text-center space-y-5 max-w-sm mx-auto w-full">
             <div class="flex items-center justify-between px-1">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Gdm Universe</span>
-                <span id="splash-version-badge" class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-[10px] font-bold text-cyan-300">v5.0 Unified</span>
+                <span id="splash-version-badge" class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-[10px] font-bold text-cyan-300">v5.2 Unified</span>
             </div>
 
             <div class="relative w-52 h-40 mx-auto rounded-3xl bg-[#070d22]/90 border border-cyan-400/30 flex items-center justify-center shadow-[0_0_45px_rgba(0,242,254,0.22)] overflow-hidden p-2">
@@ -421,12 +454,19 @@
                     <div id="stories-list" class="flex items-center gap-3.5 overflow-x-auto no-scrollbar"></div>
                 </div>
 
-                <div class="px-4 pt-3 pb-1 flex items-center justify-between max-w-2xl mx-auto w-full">
+                <div class="px-4 pt-3 pb-1 flex items-center justify-between max-w-2xl mx-auto w-full gap-2 flex-wrap">
                     <div class="flex items-center gap-2">
                         <button type="button" onclick="setFeedFilter('foryou')" id="filter-foryou" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-md">For You</button>
                         <button type="button" onclick="setFeedFilter('following')" id="filter-following" class="px-3.5 py-1.5 rounded-full text-xs font-semibold glass-panel text-slate-300 hover:text-white">Following</button>
                     </div>
-                    <span class="text-[10px] text-cyan-300 font-medium">⚡ Ranked by Likes & Comments</span>
+                    <select id="feed-mood-filter" onchange="setFeedMoodFilter(this.value)" class="bg-[#0b1124] border border-cyan-400/35 rounded-full px-3 py-1 text-[11px] font-semibold text-cyan-200">
+                        <option value="all">All Moods</option>
+                        <option value="⚡ Hype">⚡ Hype</option>
+                        <option value="🌙 Chill">🌙 Chill</option>
+                        <option value="🔥 Trending">🔥 Trending</option>
+                        <option value="😂 Fun">😂 Fun</option>
+                        <option value="🎶 Vibe">🎶 Vibe</option>
+                    </select>
                 </div>
 
                 <div id="home-feed-container" class="px-4 py-2 space-y-4 max-w-2xl mx-auto w-full"></div>
@@ -551,6 +591,21 @@
                     </div>
                 </div>
 
+                <!-- Smart Mood / Vibe Tag -->
+                <div class="cyber-card rounded-2xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-white">🎭 Smart Mood / Vibe Tag</span>
+                        <span id="selected-mood-label" class="text-[10px] font-bold text-cyan-300">🎶 Vibe</span>
+                    </div>
+                    <div class="flex gap-1.5 flex-wrap">
+                        <button type="button" onclick="selectMoodTag('⚡ Hype')" class="mood-chip px-2.5 py-1 rounded-full text-[11px] font-semibold glass-panel text-slate-200">⚡ Hype</button>
+                        <button type="button" onclick="selectMoodTag('🌙 Chill')" class="mood-chip px-2.5 py-1 rounded-full text-[11px] font-semibold glass-panel text-slate-200">🌙 Chill</button>
+                        <button type="button" onclick="selectMoodTag('🔥 Trending')" class="mood-chip px-2.5 py-1 rounded-full text-[11px] font-semibold glass-panel text-slate-200">🔥 Trending</button>
+                        <button type="button" onclick="selectMoodTag('😂 Fun')" class="mood-chip px-2.5 py-1 rounded-full text-[11px] font-semibold glass-panel text-slate-200">😂 Fun</button>
+                        <button type="button" onclick="selectMoodTag('🎶 Vibe')" class="mood-chip px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-500/25 border border-cyan-400 text-cyan-200">🎶 Vibe</button>
+                    </div>
+                </div>
+
                 <div class="cyber-card rounded-2xl p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-white">🤝 @Mention & Collab Partner</span>
@@ -570,14 +625,14 @@
 
                 <div class="cyber-card rounded-2xl p-3.5 space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-white">🎵 Song (Pick or Add Your Own)</span>
+                        <span class="text-xs font-semibold text-white">🎵 Song / Voice Caption (Pick or Add Your Own)</span>
                         <button type="button" onclick="clearSelectedSong()" class="text-[11px] text-slate-400 hover:text-white">Clear</button>
                     </div>
                     <div id="song-library-list" class="space-y-1.5 max-h-24 overflow-y-auto no-scrollbar"></div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                         <input type="text" id="user-custom-song-inp" oninput="onUserCustomSongInput(this.value)" placeholder="Or type your own song name..." class="bg-white/5 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white">
                         <label class="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-[11px] text-cyan-200 cursor-pointer text-center font-semibold">
-                            🎶 Pick Audio File
+                            🎶 Pick Audio / Voice Note
                             <input type="file" accept="audio/*" class="hidden" onchange="onStudioAudioFileUpload(event)">
                         </label>
                     </div>
@@ -722,7 +777,7 @@
                         </div>
                         <label class="w-7 h-7 rounded-full bg-cyan-400 text-slate-950 border-2 border-[#050814] flex items-center justify-center absolute -bottom-1 -right-1 cursor-pointer shadow-md hover:scale-110 transition text-xs">
                             📷
-                            <input type="file" accept="image/*" class="hidden" onchange="handleProfilePhotoUpload(event)">
+                            <input type="file" accept="image/*" class="hidden" onchange="handleProfilePhotoUpload(event, true)">
                         </label>
                     </div>
                     <h2 id="profile-display-name" class="font-bold text-base text-white">Gdm Explorer</h2>
@@ -730,13 +785,22 @@
                     <p id="profile-meta-text" class="text-[10px] text-slate-500 mt-0.5">Male • Age 22 • English</p>
                     <p id="profile-link-text" class="text-[11px] text-cyan-400 mt-0.5 font-medium">gdm.universe/goku_gdm</p>
 
+                    <!-- Clean Profile Background Music Chip -->
+                    <div class="mt-2.5 flex items-center justify-center">
+                        <button type="button" onclick="toggleProfileBackgroundSong()" id="profile-song-chip" class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-[11px] font-semibold text-cyan-200 flex items-center gap-1.5">
+                            <span>🎵</span>
+                            <span id="profile-song-label" class="truncate max-w-[170px]">Neon Horizon</span>
+                            <span id="profile-song-state">🔇</span>
+                        </button>
+                    </div>
+
                     <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/10">
                         <div>
                             <div id="stat-posts" class="font-bold text-sm text-white">2</div>
                             <div class="text-[10px] text-slate-400">Posts & Clips</div>
                         </div>
                         <div>
-                            <div class="font-bold text-sm text-cyan-300">892K</div>
+                            <div id="stat-followers" class="font-bold text-sm text-cyan-300">892K</div>
                             <div class="text-[10px] text-slate-400">Followers</div>
                         </div>
                         <div>
@@ -925,6 +989,7 @@
                 </div>
             </div>
             <div class="flex items-center gap-2">
+                <button type="button" onclick="deleteCurrentStory()" class="px-2.5 py-1 rounded-full bg-rose-600/80 text-white text-[10px] font-bold">🗑️ Delete</button>
                 <button type="button" onclick="reportCurrentStoryUser()" class="w-8 h-8 rounded-full bg-black/50 text-slate-300 text-xs flex items-center justify-center">🚩</button>
                 <button type="button" onclick="closeStoryViewer()" class="w-8 h-8 rounded-full bg-black/50 text-white text-xs flex items-center justify-center">✕</button>
             </div>
@@ -955,7 +1020,7 @@
     <div id="comments-drawer" class="hidden absolute inset-0 z-50 bg-black/70 flex flex-col justify-end">
         <div class="bg-[#0b1124] border-t border-cyan-400/30 rounded-t-3xl h-[72%] max-w-2xl mx-auto w-full flex flex-col animate-slide-up">
             <div class="p-3.5 border-b border-white/10 flex items-center justify-between">
-                <span class="text-xs font-bold text-white">Comments & Replies</span>
+                <span class="text-xs font-bold text-white">Comments, Voice Notes & Replies</span>
                 <button type="button" onclick="closeCommentsDrawer()" class="w-7 h-7 rounded-full bg-white/10 text-slate-300 text-xs flex items-center justify-center">✕</button>
             </div>
             <div id="comments-list" class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-3"></div>
@@ -964,8 +1029,11 @@
                 <button type="button" onclick="insertCommentEmoji('😍')" class="text-base">😍</button>
                 <button type="button" onclick="insertCommentEmoji('🚀')" class="text-base">🚀</button>
                 <button type="button" onclick="insertCommentEmoji('💜')" class="text-base">💜</button>
+                <label class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-bold text-emerald-200 shrink-0 cursor-pointer">
+                    🎙️ Voice Note
+                    <input type="file" accept="audio/*" class="hidden" onchange="handleCommentVoiceUpload(event)">
+                </label>
                 <button type="button" onclick="insertCommentGIF('✨ Cosmic Vibe GIF')" class="px-2 py-0.5 rounded bg-violet-500/25 border border-violet-400/40 text-[10px] font-bold text-violet-200 shrink-0">+ Cosmic GIF</button>
-                <button type="button" onclick="insertCommentGIF('🎉 Epic Dance GIF')" class="px-2 py-0.5 rounded bg-cyan-500/25 border border-cyan-400/40 text-[10px] font-bold text-cyan-200 shrink-0">+ Dance GIF</button>
             </div>
             <div class="p-3 bg-[#050814] flex items-center gap-2">
                 <input type="text" id="comment-input" onkeypress="if(event.key==='Enter') submitComment()" placeholder="Add a comment or reply..." class="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
@@ -1061,6 +1129,16 @@
             <div>
                 <label class="text-[11px] text-slate-400">Bio</label>
                 <textarea id="edit-bio-input" rows="2" class="w-full mt-1 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white">Creating future vibes • Music & Tech ✨</textarea>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/5 space-y-2">
+                <div class="flex items-center justify-between">
+                    <label class="text-[11px] text-cyan-300 font-semibold">🎵 Profile Background Song</label>
+                    <label class="text-[10px] text-cyan-300 cursor-pointer underline">
+                        Pick Audio File
+                        <input type="file" accept="audio/*" class="hidden" onchange="handleProfileSongFileUpload(event)">
+                    </label>
+                </div>
+                <input type="text" id="edit-profile-song-input" placeholder="Song title (e.g., Neon Horizon)" class="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white">
             </div>
             <div class="grid grid-cols-2 gap-2.5">
                 <div>
@@ -1190,7 +1268,7 @@
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
                 <div>
                     <h3 class="font-bold text-base text-cyan-300">⚙️ Gdm Settings</h3>
-                    <p class="text-[10px] text-slate-400">Account, Delete Account, TV/PC Passcode, Global Cloud & Updates</p>
+                    <p class="text-[10px] text-slate-400">Account, Insta/X Preferences, Notifications, Passcode & Cloud</p>
                 </div>
                 <button type="button" onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 text-xs flex items-center justify-center">✕</button>
             </div>
@@ -1215,6 +1293,14 @@
                         <option value="ja">日本語 (Japanese)</option>
                         <option value="ko">한국어 (Korean)</option>
                     </select>
+                </div>
+                <div class="flex items-center justify-between text-xs pt-1">
+                    <span class="text-white font-semibold">🔔 Insta-Style Pop-up Notifications</span>
+                    <input type="checkbox" id="settings-insta-notif" checked onchange="toggleInstaNotifSetting(this.checked)" class="w-4 h-4 accent-cyan-400">
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                    <span class="text-white font-semibold">📶 Data Saver & Auto-Mute</span>
+                    <input type="checkbox" id="settings-data-saver" onchange="toggleDataSaverSetting(this.checked)" class="w-4 h-4 accent-cyan-400">
                 </div>
                 <div class="flex items-center justify-between gap-2 text-xs pt-1 flex-wrap">
                     <button type="button" onclick="logoutToOnboarding()" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-slate-200 font-semibold text-[11px]">
@@ -1284,7 +1370,7 @@
             <div class="p-3.5 rounded-2xl bg-white/5 space-y-2">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-violet-300">🚀 Feature & Update Manager</span>
-                    <span class="text-[10px] text-emerald-400 font-semibold">v5.0 Ready</span>
+                    <span class="text-[10px] text-emerald-400 font-semibold">v5.2 Ready</span>
                 </div>
                 <div class="flex gap-1.5">
                     <input type="text" id="quick-update-feature-inp" placeholder="Add new feature update name..." class="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white">
@@ -1317,11 +1403,11 @@
     const GDM_PERSIST_KEY = 'gdm_unified_v5_state';
 
     const GDM_FEATURE_MODULES = [
-        { id: 'mod_live_cloud', name: 'Supabase Live Database & gdm-media Bucket Sync', version: 'v5.0', enabled: true },
+        { id: 'mod_live_cloud', name: 'Supabase Live Database & gdm-media Bucket Sync', version: 'v5.2', enabled: true },
         { id: 'mod_passcode', name: 'TV & PC Passcode Pairing + PIN Lock', version: 'v2.5', enabled: true },
         { id: 'mod_collab', name: '@Mention & Co-Creator Collab Engine', version: 'v2.4', enabled: true },
-        { id: 'mod_follow_req', name: 'Follow / Unfollow & Follow Requests Manager', version: 'v5.0', enabled: true },
-        { id: 'mod_clip_studio', name: 'Clip Filters + Custom/Preset Songs + 60s Extra Time', version: 'v5.0', enabled: true }
+        { id: 'mod_follow_req', name: 'Follow / Unfollow & Follow Requests Manager', version: 'v5.2', enabled: true },
+        { id: 'mod_clip_studio', name: 'Clip Filters + Custom/Preset Songs + Moods & Translate', version: 'v5.2', enabled: true }
     ];
 
     const LANGUAGES = [
@@ -1377,10 +1463,13 @@
         hasSavedAccount: true,
         currentTab: 'home',
         feedFilter: 'foryou',
+        feedMoodFilter: 'all',
         exploreCategory: 'all',
         profileGridTab: 'all',
         notifFilter: 'all',
         searchQuery: '',
+        instaPopupNotif: true,
+        dataSaver: false,
         followedUsers: ['Nature Vibes', 'Maya ✨', 'Samir 🎮', 'Zainab ❤️'],
         followRequests: [
             { id: 'fr1', name: 'Nora Vibe', handle: '@nora_vibe', note: 'Requested to follow you' },
@@ -1401,6 +1490,8 @@
             password: '••••••••',
             bio: 'Creating future vibes • Music & Tech ✨',
             link: 'gdm.universe/goku_gdm',
+            songTitle: 'Neon Horizon',
+            songUrl: '',
             avatarType: 'bird',
             avatarUrl: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&q=80'
         },
@@ -1417,14 +1508,14 @@
             { id: 'st4', user: 'Arjun 🚀', avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=200&q=80', image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=700&q=80', song: 'Midnight Kerala Rain • LoFi Beats', caption: 'Stargazing tonight 🌌', likes: 57, liked: false }
         ],
         posts: [
-            { id: 'p1', user: 'Nature Vibes', handle: '@nature_vibes', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&q=80', category: 'Travel', time: '2h ago', filter: 'filter-normal', caption: 'Dream bigger under the cosmic sky 🌍✨ #gdm #future #travel', image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80', song: 'Midnight Kerala Rain • LoFi Beats', likes: 8740, shares: 420, liked: false, comments: [{ user: 'Maya ✨', text: 'So peaceful! 😍', reply: 'Thank you Maya! 💜' }] },
-            { id: 'p2', user: 'Riya ✨', handle: '@riya_creates', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200&q=80', category: 'Music', time: '4h ago', filter: 'filter-vivid', caption: 'Exploring new digital worlds on Gdm 🚀💜 #digitalart #scifi', image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=700&q=80', song: 'Neon Horizon • SynthWave AI', likes: 9420, shares: 615, liked: true, comments: [{ user: 'Zainab ❤️', text: 'Next level aesthetic ✨' }] },
-            { id: 'p3', user: 'Gdm Explorer', handle: '@goku_gdm', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&q=80', category: 'Gaming', time: '5h ago', filter: 'filter-cyber', caption: 'Building the next generation social universe on Gdm ⚡🌌 #gdm #tech', image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=700&q=80', song: 'Cyber Pulse 2099 • Gdm Studio', likes: 6150, shares: 310, liked: true, comments: [{ user: 'Zainab ❤️', text: 'So futuristic! 🚀' }] }
+            { id: 'p1', user: 'Nature Vibes', handle: '@nature_vibes', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&q=80', category: 'Travel', mood: '🌙 Chill', time: '2h ago', filter: 'filter-normal', caption: 'Dream bigger under the cosmic sky 🌍✨ #gdm #future #travel', image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80', song: 'Midnight Kerala Rain • LoFi Beats', likes: 8740, shares: 420, liked: false, comments: [{ user: 'Maya ✨', text: 'So peaceful! 😍', reply: 'Thank you Maya! 💜' }] },
+            { id: 'p2', user: 'Riya ✨', handle: '@riya_creates', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200&q=80', category: 'Music', mood: '🎶 Vibe', time: '4h ago', filter: 'filter-vivid', caption: 'Exploring new digital worlds on Gdm 🚀💜 #digitalart #scifi', image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=700&q=80', song: 'Neon Horizon • SynthWave AI', likes: 9420, shares: 615, liked: true, comments: [{ user: 'Zainab ❤️', text: 'Next level aesthetic ✨' }] },
+            { id: 'p3', user: 'Gdm Explorer', handle: '@goku_gdm', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&q=80', category: 'Gaming', mood: '⚡ Hype', time: '5h ago', filter: 'filter-cyber', caption: 'Building the next generation social universe on Gdm ⚡🌌 #gdm #tech', image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=700&q=80', song: 'Cyber Pulse 2099 • Gdm Studio', likes: 6150, shares: 310, liked: true, comments: [{ user: 'Zainab ❤️', text: 'So futuristic! 🚀' }] }
         ],
         clips: [
-            { id: 'c1', user: 'Maya ✨', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200&q=80', category: 'Travel', filter: 'filter-cyber', image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=700&q=80', duration: '0:28', caption: 'Walking through neon streets at midnight 🌃✨ #nightvibes #gdmclips', song: 'Cyber Pulse 2099 • Gdm Studio', likes: 65200, shares: 4800, liked: false, comments: [{ user: 'Arjun 🚀', text: 'This transition is insane! 🔥', reply: 'Appreciate it bro! 🙌' }] },
-            { id: 'c2', user: 'Samir 🎮', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80', category: 'Gaming', filter: 'filter-warm', image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700&q=80', duration: '0:45', caption: 'Ultimate futuristic gaming setup tour 🚀🎮 #gaming #setup', song: 'Starlight Drift • Aether Sound', likes: 78400, shares: 5900, liked: true, comments: [{ user: 'Zainab ❤️', text: 'Need that lighting setup 😍' }] },
-            { id: 'c3', user: 'Gdm Explorer', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&q=80', category: 'Music', filter: 'filter-vivid', image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=700&q=80', duration: '0:35', caption: 'Midnight synthwave session in Gdm Studio 🎧✨ #music #beats', song: 'Neon Horizon • SynthWave AI', likes: 51900, shares: 3200, liked: true, comments: [{ user: 'Maya ✨', text: 'Drop the full track! 🔥' }] }
+            { id: 'c1', user: 'Maya ✨', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200&q=80', category: 'Travel', mood: '🎶 Vibe', filter: 'filter-cyber', image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=700&q=80', duration: '0:28', caption: 'Walking through neon streets at midnight 🌃✨ #nightvibes #gdmclips', song: 'Cyber Pulse 2099 • Gdm Studio', likes: 65200, shares: 4800, liked: false, comments: [{ user: 'Arjun 🚀', text: 'This transition is insane! 🔥', reply: 'Appreciate it bro! 🙌' }] },
+            { id: 'c2', user: 'Samir 🎮', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80', category: 'Gaming', mood: '⚡ Hype', filter: 'filter-warm', image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700&q=80', duration: '0:45', caption: 'Ultimate futuristic gaming setup tour 🚀🎮 #gaming #setup', song: 'Starlight Drift • Aether Sound', likes: 78400, shares: 5900, liked: true, comments: [{ user: 'Zainab ❤️', text: 'Need that lighting setup 😍' }] },
+            { id: 'c3', user: 'Gdm Explorer', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&q=80', category: 'Music', mood: '🔥 Trending', filter: 'filter-vivid', image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=700&q=80', duration: '0:35', caption: 'Midnight synthwave session in Gdm Studio 🎧✨ #music #beats', song: 'Neon Horizon • SynthWave AI', likes: 51900, shares: 3200, liked: true, comments: [{ user: 'Maya ✨', text: 'Drop the full track! 🔥' }] }
         ],
         chats: [
             { id: 'ch1', type: 'dm', name: 'Zainab ❤️', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80', online: true, messages: [{ sender: 'them', text: 'Hey! Did you check the new Clip I shared? ✨', time: '8:32 PM' }, { sender: 'me', text: 'Yes! The song choice was fire 🔥', time: '8:34 PM' }] },
@@ -1437,7 +1528,9 @@
     let sbClient = null;
     let pendingUploadFile = null;
     let pendingAudioFileUrl = '';
+    let pendingProfileSongUrl = '';
     let selectedFilterClass = 'filter-normal';
+    let selectedMoodTag = '🎶 Vibe';
     let currentClipIndex = 0;
     let activeCommentTarget = null;
     let currentChatId = null;
@@ -1460,6 +1553,11 @@
     let currentViewportMode = 'auto';
     let gdmCallHistory = [];
     let gdmDrafts = [];
+    let sharePayload = { title: 'Gdm', text: '', url: window.location.href };
+    const profileAudioEl = new Audio();
+    profileAudioEl.loop = true;
+    const clipAudioEl = new Audio();
+    clipAudioEl.loop = true;
 
     function gdmEl(id) { return document.getElementById(id) || null; }
     function gdmEsc(str) {
@@ -1514,6 +1612,47 @@
         gdmEl('onboarding-gate')?.classList.remove('hidden');
     }
 
+    function updateProfileSongChipUI() {
+        const lbl = gdmEl('profile-song-label');
+        const st = gdmEl('profile-song-state');
+        if (lbl) lbl.textContent = appState.profile.songTitle || 'Neon Horizon';
+        if (st) st.textContent = !profileAudioEl.paused ? '🔊' : '🔇';
+    }
+
+    function toggleProfileBackgroundSong() {
+        if (!profileAudioEl.src && appState.profile.songUrl) {
+            profileAudioEl.src = appState.profile.songUrl;
+        }
+        if (profileAudioEl.src) {
+            if (profileAudioEl.paused) {
+                profileAudioEl.play().catch(() => {});
+                showToast(`Playing ${appState.profile.songTitle || 'profile song'}`);
+            } else {
+                profileAudioEl.pause();
+                showToast('Paused profile song');
+            }
+        } else {
+            showToast(`Profile song: ${appState.profile.songTitle || 'Neon Horizon'} (pick audio in Edit Profile to play sound)`);
+        }
+        updateProfileSongChipUI();
+    }
+
+    function toggleClipAudioChip(btn, url, title) {
+        if (url) {
+            if (clipAudioEl.src !== url) clipAudioEl.src = url;
+            if (clipAudioEl.paused) {
+                clipAudioEl.play().catch(() => {});
+                showToast(`Playing ${title || 'audio'}`);
+            } else {
+                clipAudioEl.pause();
+                showToast('Muted clip audio');
+            }
+        } else {
+            btn.classList.toggle('opacity-60');
+            showToast(`Audio: ${title || 'Original Sound'}`);
+        }
+    }
+
     function renderAllUI() {
         injectGdmConstellationLogos();
         renderLanguageOptions();
@@ -1522,6 +1661,7 @@
         updateSavedAccountBanner();
         updateFollowRequestsBadge();
         updateProfileMetaDisplay();
+        updateProfileSongChipUI();
         updateNotifUnreadBadge();
         updateBlockedUI();
         renderStories();
@@ -1602,6 +1742,7 @@
                     handle: p.author_handle,
                     avatar: p.author_avatar || appState.profile.avatarUrl,
                     category: p.category || 'Travel',
+                    mood: p.mood || '🎶 Vibe',
                     time: 'Live',
                     filter: p.filter_class || 'filter-normal',
                     collab: p.collab || '',
@@ -1622,6 +1763,7 @@
                     user: c.author_name,
                     avatar: c.author_avatar || appState.profile.avatarUrl,
                     category: c.category || 'Music',
+                    mood: c.mood || '🎶 Vibe',
                     duration: c.duration || 'Under 1 Min (60s)',
                     filter: c.filter_class || 'filter-normal',
                     collab: c.collab || '',
@@ -1846,6 +1988,8 @@
             password: '',
             bio: 'Creating future vibes • Music & Tech ✨',
             link: 'gdm.universe/goku_gdm',
+            songTitle: 'Neon Horizon',
+            songUrl: '',
             avatarType: 'bird',
             avatarUrl: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&q=80'
         };
@@ -1860,9 +2004,23 @@
         showToast('Account deleted.');
     }
 
+    function toggleInstaNotifSetting(enabled) {
+        appState.instaPopupNotif = !!enabled;
+        saveFullGdmState();
+        showToast(appState.instaPopupNotif ? 'Insta-style notifications ON' : 'Insta-style notifications OFF');
+    }
+
+    function toggleDataSaverSetting(enabled) {
+        appState.dataSaver = !!enabled;
+        saveFullGdmState();
+        showToast(appState.dataSaver ? 'Data Saver ON' : 'Data Saver OFF');
+    }
+
     function openSettingsModal() {
         renderFeatureModules();
         if (gdmEl('settings-lock-enabled')) gdmEl('settings-lock-enabled').checked = appState.passcodeLockEnabled;
+        if (gdmEl('settings-insta-notif')) gdmEl('settings-insta-notif').checked = appState.instaPopupNotif !== false;
+        if (gdmEl('settings-data-saver')) gdmEl('settings-data-saver').checked = !!appState.dataSaver;
         if (gdmEl('settings-pin-input')) gdmEl('settings-pin-input').value = appState.passcodePin;
         if (gdmEl('tv-pair-code-display')) gdmEl('tv-pair-code-display').textContent = appState.tvPairCode;
         gdmEl('settings-modal')?.classList.remove('hidden');
@@ -1922,7 +2080,7 @@
         const inp = gdmEl('quick-update-feature-inp');
         const name = (inp?.value || '').trim();
         if (!name) return;
-        GDM_FEATURE_MODULES.unshift({ id: 'mod_' + Date.now(), name, version: 'v5.1', enabled: true });
+        GDM_FEATURE_MODULES.unshift({ id: 'mod_' + Date.now(), name, version: 'v5.3', enabled: true });
         inp.value = '';
         renderFeatureModules();
         saveFullGdmState();
@@ -2020,6 +2178,18 @@
         window._toastTimeout = setTimeout(() => toast.classList.add('hidden'), 2600);
     }
 
+    function showInstaNotificationBanner(title, body, avatar) {
+        if (appState.instaPopupNotif === false) return;
+        const box = gdmEl('ig-notif-banner');
+        if (!box) return;
+        if (gdmEl('ig-notif-title')) gdmEl('ig-notif-title').textContent = title || 'Gdm';
+        if (gdmEl('ig-notif-body')) gdmEl('ig-notif-body').textContent = body || '';
+        if (gdmEl('ig-notif-avatar') && avatar) gdmEl('ig-notif-avatar').src = avatar;
+        box.classList.remove('hidden');
+        clearTimeout(window._igBannerTimer);
+        window._igBannerTimer = setTimeout(() => box.classList.add('hidden'), 3600);
+    }
+
     function logActivityNotification(category, actionText, targetType = 'home', targetId = '') {
         appState.notifications.unshift({
             id: 'n_' + Date.now(),
@@ -2035,6 +2205,51 @@
         });
         updateNotifUnreadBadge();
         saveFullGdmState();
+        showInstaNotificationBanner(appState.profile.name, actionText, appState.profile.avatarUrl);
+    }
+
+    function openShareSheet(title, text, url) {
+        sharePayload = {
+            title: title || 'Gdm',
+            text: (text || '').trim(),
+            url: url || window.location.href
+        };
+        const prev = gdmEl('share-sheet-preview');
+        if (prev) prev.textContent = `${sharePayload.text} ${sharePayload.url}`.trim();
+        gdmEl('gdm-share-modal')?.classList.remove('hidden');
+    }
+
+    function closeShareSheet() {
+        gdmEl('gdm-share-modal')?.classList.add('hidden');
+    }
+
+    async function shareToPlatform(platform) {
+        const combined = `${sharePayload.text ? sharePayload.text + '\n' : ''}${sharePayload.url}`.trim();
+        const encText = encodeURIComponent(combined);
+        const encUrl = encodeURIComponent(sharePayload.url);
+
+        if (platform === 'whatsapp') {
+            window.open(`https://wa.me/?text=${encText}`, '_blank', 'noopener');
+        } else if (platform === 'telegram') {
+            window.open(`https://t.me/share/url?url=${encUrl}&text=${encodeURIComponent(sharePayload.text || sharePayload.title)}`, '_blank', 'noopener');
+        } else if (platform === 'facebook') {
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encUrl}`, '_blank', 'noopener');
+        } else if (platform === 'instagram') {
+            try { await navigator.clipboard.writeText(combined); } catch (_) {}
+            showToast('Copied for Instagram! Paste in Story, Post or DM');
+            window.open('https://www.instagram.com/', '_blank', 'noopener');
+        } else if (platform === 'copy') {
+            try {
+                await navigator.clipboard.writeText(combined);
+                showToast('Copied for all apps!');
+            } catch (_) {
+                showToast('Copy unavailable in browser');
+            }
+        } else if (platform === 'native' && navigator.share) {
+            try {
+                await navigator.share({ title: sharePayload.title, text: sharePayload.text, url: sharePayload.url });
+            } catch (_) {}
+        }
     }
 
     function updateNotifUnreadBadge() {
@@ -2312,6 +2527,43 @@
         storyTimer = setTimeout(() => nextStorySlide(), 5000);
     }
 
+    async function deleteCurrentStory() {
+        const st = appState.stories[currentStoryIdx];
+        if (!st) return;
+        appState.stories.splice(currentStoryIdx, 1);
+        saveFullGdmState();
+        renderStories();
+        closeStoryViewer();
+        if (sbClient && st.id) {
+            try { await sbClient.from('stories').delete().eq('id', st.id); } catch (_) {}
+        }
+        showToast('Story deleted');
+    }
+
+    async function deletePostItem(postId) {
+        appState.posts = appState.posts.filter(p => p.id !== postId);
+        saveFullGdmState();
+        renderHomeFeed();
+        renderExploreHub();
+        renderProfileGrid();
+        if (sbClient) {
+            try { await sbClient.from('posts').delete().eq('id', postId); } catch (_) {}
+        }
+        showToast('Post deleted');
+    }
+
+    async function deleteClipItem(clipId) {
+        appState.clips = appState.clips.filter(c => c.id !== clipId);
+        saveFullGdmState();
+        renderClipViewport();
+        renderExploreHub();
+        renderProfileGrid();
+        if (sbClient) {
+            try { await sbClient.from('clips').delete().eq('id', clipId); } catch (_) {}
+        }
+        showToast('Clip deleted');
+    }
+
     function reportCurrentStoryUser() {
         const st = appState.stories[currentStoryIdx];
         if (st && st.user) openReportModal(st.user);
@@ -2395,6 +2647,11 @@
         renderHomeFeed();
     }
 
+    function setFeedMoodFilter(mood) {
+        appState.feedMoodFilter = mood || 'all';
+        renderHomeFeed();
+    }
+
     function toggleSearchBar() { gdmEl('home-search-bar')?.classList.toggle('hidden'); }
 
     function filterFeedBySearch(q) {
@@ -2445,6 +2702,9 @@
         if (appState.feedFilter === 'following') {
             filtered = filtered.filter(p => appState.followedUsers.includes(p.user) || p.user === appState.profile.name);
         }
+        if (appState.feedMoodFilter && appState.feedMoodFilter !== 'all') {
+            filtered = filtered.filter(p => (p.mood || '🎶 Vibe') === appState.feedMoodFilter);
+        }
         if (appState.searchQuery) {
             filtered = filtered.filter(p =>
                 p.user.toLowerCase().includes(appState.searchQuery) ||
@@ -2462,10 +2722,11 @@
 
         container.innerHTML = filtered.map((post, idx) => {
             const isFollowing = appState.followedUsers.includes(post.user);
-            const isSelf = post.user === appState.profile.name;
+            const isSelf = post.user === appState.profile.name || post.handle === appState.profile.handle;
             const rankBadge = idx === 0
                 ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-[9px] font-bold text-amber-300">🔥 #1 Top Engaged</span>`
                 : `<span class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-[9px] font-semibold text-cyan-300">#${idx + 1} Trending</span>`;
+            const moodBadge = `<span class="px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/35 text-[9px] font-bold text-indigo-200">${gdmEsc(post.mood || '🎶 Vibe')}</span>`;
             const collabBadge = post.collab ? `<span class="px-2 py-0.5 rounded-full bg-violet-500/20 border border-violet-400/40 text-[9px] font-bold text-violet-200">🤝 Collab: ${gdmEsc(post.collab)}</span>` : '';
 
             return `
@@ -2477,6 +2738,7 @@
                             <div class="flex items-center gap-1.5 flex-wrap">
                                 <span class="text-xs font-bold text-white">${gdmEsc(post.user)}</span>
                                 <span class="text-cyan-400 text-[10px]">✔</span>
+                                ${moodBadge}
                                 ${collabBadge}
                             </div>
                             <div class="flex items-center gap-1.5 mt-0.5">
@@ -2489,27 +2751,30 @@
                         ${!isSelf ? `
                         <button type="button" onclick="toggleFollow('${gdmEsc(post.user)}')" class="px-3 py-1 rounded-full text-[11px] font-semibold transition ${isFollowing ? 'bg-white/10 text-slate-300' : 'bg-cyan-500/20 border border-cyan-400/40 text-cyan-300'}">
                             ${isFollowing ? 'Following' : '+ Follow'}
-                        </button>` : ''}
+                        </button>` : `<button type="button" onclick="deletePostItem('${post.id}')" class="px-2.5 py-1 rounded-full bg-rose-600/25 border border-rose-500/40 text-[10px] font-bold text-rose-200">🗑️ Delete</button>`}
                         <button type="button" onclick="openReportModal('${gdmEsc(post.user)}')" class="w-7 h-7 rounded-full hover:bg-white/10 text-slate-400 flex items-center justify-center text-xs">⋮</button>
                     </div>
                 </div>
 
-                <p class="px-3.5 pb-2.5 text-xs text-slate-200 leading-relaxed">${gdmEsc(post.caption)}</p>
+                <div class="px-3.5 pb-2.5 flex items-start justify-between gap-2">
+                    <p class="text-xs text-slate-200 leading-relaxed flex-1">${gdmEsc(post.caption)}</p>
+                    <button type="button" onclick="translatePostCaption('${post.id}')" class="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[10px] text-cyan-300 shrink-0">🌐 Translate</button>
+                </div>
+                ${post.translatedCaption ? `<div class="mx-3.5 mb-2.5 px-3 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-400/25 text-[11px] text-cyan-200">${gdmEsc(post.translatedCaption)}</div>` : ''}
 
                 <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden">
                     ${post.isVideo
                         ? `<video src="${gdmEsc(post.image)}" class="w-full h-full object-cover ${post.filter || 'filter-normal'}" controls muted loop></video>`
                         : `<img src="${gdmEsc(post.image)}" class="w-full h-full object-cover ${post.filter || 'filter-normal'}" alt="Post">`
                     }
-                    ${post.audioUrl ? `<audio src="${gdmEsc(post.audioUrl)}" controls class="w-full h-8 bg-black/80"></audio>` : ''}
-                    ${post.song ? `
-                    <div onclick="this.classList.toggle('paused'); showToast('Toggled music playback')" class="absolute bottom-2.5 left-2.5 px-3 py-1.5 rounded-full bg-black/75 border border-cyan-400/35 flex items-center gap-2 cursor-pointer">
+                    ${post.song || post.audioUrl ? `
+                    <div onclick="toggleClipAudioChip(this, '${gdmEsc(post.audioUrl || '')}', '${gdmEsc(post.song || 'Audio')}')" class="absolute bottom-2.5 left-2.5 px-3 py-1.5 rounded-full bg-black/75 border border-cyan-400/35 flex items-center gap-2 cursor-pointer">
                         <div class="flex items-end gap-0.5 h-3">
                             <span class="eq-bar"></span>
                             <span class="eq-bar"></span>
                             <span class="eq-bar"></span>
                         </div>
-                        <span class="text-[10px] font-medium text-cyan-200 truncate max-w-[190px]">${gdmEsc(post.song)}</span>
+                        <span class="text-[10px] font-medium text-cyan-200 truncate max-w-[190px]">🎵 ${gdmEsc(post.song || 'Voice Note')}</span>
                     </div>` : ''}
                 </div>
 
@@ -2523,7 +2788,7 @@
                             <span>💬</span>
                             <span>${post.comments.length}</span>
                         </button>
-                        <button type="button" onclick="shareContentToDM('${gdmEsc(post.user)}', '${gdmEsc(post.caption.slice(0, 45))}')" class="flex items-center gap-1.5 text-xs text-slate-300 hover:text-violet-400">
+                        <button type="button" onclick="openShareSheet('Gdm Post', '${gdmEsc(post.caption.slice(0, 60))}', window.location.href)" class="flex items-center gap-1.5 text-xs text-slate-300 hover:text-violet-400">
                             <span>➤</span>
                             <span>Share</span>
                         </button>
@@ -2533,6 +2798,15 @@
             </article>
             `;
         }).join('');
+    }
+
+    async function translatePostCaption(postId) {
+        const post = appState.posts.find(p => p.id === postId);
+        if (!post) return;
+        const target = appState.language || 'en';
+        showToast(`Translating to ${target.toUpperCase()}...`);
+        post.translatedCaption = await translateGdmText(post.caption, target);
+        renderHomeFeed();
     }
 
     function setExploreCategory(cat) {
@@ -2659,6 +2933,7 @@
 
         container.innerHTML = sortedClips.map((clip, idx) => {
             const isFollowing = appState.followedUsers.includes(clip.user);
+            const isOwner = clip.user === appState.profile.name;
             return `
             <div id="clip-slide-${idx}" ondblclick="doubleTapClipLike(event, '${clip.id}', ${idx})" class="clip-snap-slide flex items-center justify-center bg-black overflow-hidden select-none">
                 <div class="relative w-full h-full max-w-xl mx-auto flex items-center justify-center overflow-hidden">
@@ -2668,16 +2943,17 @@
                     }
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent pointer-events-none"></div>
 
-                    <div class="absolute top-16 left-4 z-20 flex items-center gap-2">
+                    <div class="absolute top-16 left-4 z-20 flex items-center gap-2 flex-wrap">
                         <span class="px-2.5 py-1 rounded-full bg-black/70 border border-cyan-400/35 text-[10px] font-semibold text-cyan-300">⏱️ ${gdmEsc(clip.duration || 'Under 1m')}</span>
                         <span class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] font-bold text-amber-300">#${idx + 1} Trending</span>
+                        <span class="px-2.5 py-1 rounded-full bg-indigo-500/25 border border-indigo-400/35 text-[10px] font-bold text-indigo-200">${gdmEsc(clip.mood || '🎶 Vibe')}</span>
                     </div>
 
                     <div onclick="showToast('Double-tap video to Like • Swipe or Scroll for Next Clip')" class="w-14 h-14 rounded-full bg-white/15 border border-white/30 flex items-center justify-center text-white cursor-pointer hover:scale-110 transition z-10 text-xl">
                         ▶
                     </div>
 
-                    <div class="absolute right-3 bottom-24 md:bottom-12 z-20 flex flex-col items-center gap-4">
+                    <div class="absolute right-3 bottom-24 md:bottom-12 z-20 flex flex-col items-center gap-3.5">
                         <button type="button" onclick="toggleClipLike('${clip.id}')" class="flex flex-col items-center gap-1">
                             <div class="w-11 h-11 rounded-full glass-panel flex items-center justify-center text-base ${clip.liked ? 'border-rose-500/60' : ''}">
                                 ${clip.liked ? '❤️' : '🤍'}
@@ -2690,12 +2966,12 @@
                             <span class="text-[11px] font-semibold text-white">${clip.comments.length}</span>
                         </button>
 
-                        <button type="button" onclick="shareContentToDM('${gdmEsc(clip.user)}', '${gdmEsc(clip.caption.slice(0, 45))}')" class="flex flex-col items-center gap-1">
+                        <button type="button" onclick="openShareSheet('Gdm Clip', '${gdmEsc(clip.caption.slice(0, 60))}', window.location.href)" class="flex flex-col items-center gap-1">
                             <div class="w-11 h-11 rounded-full glass-panel flex items-center justify-center text-base text-cyan-300">➤</div>
                             <span class="text-[11px] font-semibold text-white">Share</span>
                         </button>
 
-                        <button type="button" onclick="openReportModal('${gdmEsc(clip.user)}')" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-xs">🚩</button>
+                        ${isOwner ? `<button type="button" onclick="deleteClipItem('${clip.id}')" class="px-2.5 py-1 rounded-full bg-rose-600/80 text-white text-[10px] font-bold">🗑️ Delete</button>` : `<button type="button" onclick="openReportModal('${gdmEsc(clip.user)}')" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-xs">🚩</button>`}
                     </div>
 
                     <div class="absolute left-4 right-16 bottom-20 md:bottom-8 z-20 space-y-2">
@@ -2703,14 +2979,13 @@
                             <img src="${gdmEsc(clip.avatar)}" class="w-9 h-9 rounded-full object-cover border border-cyan-400" alt="">
                             <span class="text-xs font-bold text-white">${gdmEsc(clip.user)}</span>
                             ${clip.collab ? `<span class="px-2 py-0.5 rounded-full bg-violet-500/30 text-[9px] font-bold text-violet-200">🤝 ${gdmEsc(clip.collab)}</span>` : ''}
-                            ${clip.user !== appState.profile.name ? `
+                            ${!isOwner ? `
                             <button type="button" onclick="toggleFollow('${gdmEsc(clip.user)}')" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${isFollowing ? 'bg-white/20 text-white' : 'bg-cyan-400 text-slate-950'}">
                                 ${isFollowing ? 'Following' : 'Follow'}
                             </button>` : ''}
                         </div>
                         <p class="text-xs text-slate-100 leading-snug">${gdmEsc(clip.caption)}</p>
-                        ${clip.audioUrl ? `<audio src="${gdmEsc(clip.audioUrl)}" controls class="w-full max-w-xs h-7"></audio>` : ''}
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15">
+                        <div onclick="toggleClipAudioChip(this, '${gdmEsc(clip.audioUrl || '')}', '${gdmEsc(clip.song)}')" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/70 border border-white/15 cursor-pointer">
                             <span class="text-[10px] text-cyan-200 truncate max-w-[210px]">🎵 ${gdmEsc(clip.song)}</span>
                         </div>
                     </div>
@@ -2772,17 +3047,6 @@
         }
     }
 
-    function shareContentToDM(creator, text) {
-        const firstChat = appState.chats[0];
-        if (firstChat) {
-            firstChat.messages.push({ sender: 'me', text: `🎬 Shared from ${creator}: "${text}..."`, time: 'Just now' });
-            renderChatList();
-            saveFullGdmState();
-            logActivityNotification('social', `shared ${creator}'s post to ${firstChat.name}`, 'chat', firstChat.id);
-            showToast(`Shared directly to ${firstChat.name}'s DM!`);
-        }
-    }
-
     function openCommentsDrawer(type, id) {
         activeCommentTarget = { type, id };
         renderCommentsList();
@@ -2830,15 +3094,34 @@
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-[11px] font-bold text-cyan-300">${gdmEsc(c.user)}</span>
                     <div class="flex items-center gap-2">
-                        <button type="button" onclick="translateActiveComment(${idx})" class="text-[10px] text-cyan-300 hover:underline">Translate</button>
+                        ${c.text ? `<button type="button" onclick="translateActiveComment(${idx})" class="text-[10px] text-cyan-300 hover:underline">Translate</button>` : ''}
                         <button type="button" onclick="quickReplyToComment(${idx})" class="text-[10px] text-violet-300 hover:underline">Reply</button>
                     </div>
                 </div>
-                <p class="text-xs text-white">${gdmEsc(c.text)}</p>
+                ${c.text ? `<p class="text-xs text-white">${gdmEsc(c.text)}</p>` : ''}
+                ${c.voiceUrl ? `<audio src="${gdmEsc(c.voiceUrl)}" controls class="w-full h-7"></audio>` : ''}
                 ${c.translatedText ? `<div class="text-[11px] text-cyan-200 bg-cyan-500/10 px-2.5 py-1 rounded-lg">${gdmEsc(c.translatedText)}</div>` : ''}
                 ${c.reply ? `<div class="ml-3 pl-2.5 border-l-2 border-cyan-500/50 text-[11px] text-slate-300"><strong class="text-cyan-400">Creator:</strong> ${gdmEsc(c.reply)}</div>` : ''}
             </div>
         `).join('');
+    }
+
+    function handleCommentVoiceUpload(event) {
+        const file = event.target.files?.[0];
+        if (!file || !activeCommentTarget) return;
+        const voiceUrl = URL.createObjectURL(file);
+        const item = activeCommentTarget.type === 'post'
+            ? appState.posts.find(p => p.id === activeCommentTarget.id)
+            : appState.clips.find(c => c.id === activeCommentTarget.id);
+        if (item) {
+            item.comments.push({ user: `${appState.profile.name} (${appState.profile.handle})`, text: '🎙️ Voice Note', voiceUrl });
+            renderCommentsList();
+            renderHomeFeed();
+            renderClipViewport();
+            saveFullGdmState();
+            showToast('Voice note comment posted!');
+        }
+        event.target.value = '';
     }
 
     function insertCommentEmoji(emoji) {
@@ -2882,6 +3165,17 @@
             logActivityNotification('engagement', `commented "${text}" on ${item.user}'s ${activeCommentTarget.type}`, activeCommentTarget.type, item.id);
             showToast('Comment posted — Engagement rank boosted!');
         }
+    }
+
+    function selectMoodTag(mood) {
+        selectedMoodTag = mood || '🎶 Vibe';
+        if (gdmEl('selected-mood-label')) gdmEl('selected-mood-label').textContent = selectedMoodTag;
+        document.querySelectorAll('.mood-chip').forEach(btn => {
+            const active = btn.textContent.trim() === selectedMoodTag;
+            btn.className = active
+                ? 'mood-chip px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-500/25 border border-cyan-400 text-cyan-200'
+                : 'mood-chip px-2.5 py-1 rounded-full text-[11px] font-semibold glass-panel text-slate-200';
+        });
     }
 
     function renderCreateStudio() {
@@ -3036,6 +3330,7 @@
         gdmDrafts.unshift({
             id: 'dr_' + Date.now(),
             type: createType,
+            mood: selectedMoodTag,
             duration: selectedClipDuration,
             filter: selectedFilterClass,
             caption,
@@ -3101,6 +3396,7 @@
                 user: appState.profile.name,
                 avatar: appState.profile.avatarUrl,
                 category: 'Music',
+                mood: selectedMoodTag,
                 image: finalMediaUrl,
                 isVideo: selectedMediaIsVideo,
                 filter: selectedFilterClass,
@@ -3149,6 +3445,7 @@
                 handle: appState.profile.handle,
                 avatar: appState.profile.avatarUrl,
                 category: 'Travel',
+                mood: selectedMoodTag,
                 time: 'Just now',
                 filter: selectedFilterClass,
                 audioUrl: pendingAudioFileUrl,
@@ -3582,6 +3879,16 @@
         showToast('Profile picture updated!');
     }
 
+    function handleProfileSongFileUpload(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        pendingProfileSongUrl = URL.createObjectURL(file);
+        const inp = gdmEl('edit-profile-song-input');
+        const title = (inp?.value || '').trim() || file.name.replace(/\.[^/.]+$/, '');
+        if (inp && !inp.value.trim()) inp.value = title;
+        showToast(`Selected profile song: ${title}`);
+    }
+
     function applyProfileAvatarToUI(photoUrl) {
         const avatarBox = gdmEl('profile-avatar-container');
         if (!avatarBox) return;
@@ -3601,6 +3908,7 @@
         if (gdmEl('edit-name-input')) gdmEl('edit-name-input').value = appState.profile.name;
         if (gdmEl('edit-handle-input')) gdmEl('edit-handle-input').value = appState.profile.handle;
         if (gdmEl('edit-bio-input')) gdmEl('edit-bio-input').value = appState.profile.bio;
+        if (gdmEl('edit-profile-song-input')) gdmEl('edit-profile-song-input').value = appState.profile.songTitle || 'Neon Horizon';
         if (gdmEl('edit-gender-input')) gdmEl('edit-gender-input').value = appState.profile.gender || 'Male';
         if (gdmEl('edit-age-input')) gdmEl('edit-age-input').value = appState.profile.age || 22;
         if (gdmEl('edit-link-input')) gdmEl('edit-link-input').value = appState.profile.link;
@@ -3617,6 +3925,7 @@
         let newHandle = (gdmEl('edit-handle-input')?.value || '').trim() || '@goku_gdm';
         if (!newHandle.startsWith('@')) newHandle = '@' + newHandle;
         const newBio = (gdmEl('edit-bio-input')?.value || '').trim();
+        const newSongTitle = (gdmEl('edit-profile-song-input')?.value || '').trim() || 'Neon Horizon';
         const newGender = gdmEl('edit-gender-input')?.value || appState.profile.gender || 'Male';
         const parsedAge = parseInt(gdmEl('edit-age-input')?.value, 10);
         const newAge = (!isNaN(parsedAge) && parsedAge >= 13 && parsedAge <= 120) ? parsedAge : (appState.profile.age || 22);
@@ -3626,6 +3935,12 @@
         appState.profile.name = newName;
         appState.profile.handle = newHandle;
         appState.profile.bio = newBio;
+        appState.profile.songTitle = newSongTitle;
+        if (pendingProfileSongUrl) {
+            appState.profile.songUrl = pendingProfileSongUrl;
+            profileAudioEl.src = pendingProfileSongUrl;
+            pendingProfileSongUrl = '';
+        }
         appState.profile.gender = newGender;
         appState.profile.age = newAge;
         appState.profile.link = newLink;
@@ -3638,6 +3953,7 @@
         if (gdmEl('profile-bio-text')) gdmEl('profile-bio-text').textContent = newBio;
         if (gdmEl('profile-link-text')) gdmEl('profile-link-text').textContent = newLink;
         updateProfileMetaDisplay();
+        updateProfileSongChipUI();
 
         if (tempAvatarChoice === 'bird') {
             appState.profile.avatarType = 'bird';
@@ -3760,6 +4076,7 @@
                     ? `<video src="${gdmEsc(item.image)}" class="w-full h-full object-cover ${item.filter || 'filter-normal'}" muted></video>`
                     : `<img src="${gdmEsc(item.image)}" class="w-full h-full object-cover ${item.filter || 'filter-normal'} group-hover:scale-105 transition" alt="">`
                 }
+                <button type="button" onclick="event.stopPropagation(); ${item.kind === 'clip' ? `deleteClipItem('${item.id}')` : `deletePostItem('${item.id}')`}" class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-rose-600/85 text-[9px] text-white font-bold">✕</button>
                 <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/70 text-[9px] text-white font-bold">
                     ${item.kind === 'clip' ? `▶ ${gdmEsc(item.duration || 'Clip')}` : '🖼️'}
                 </span>
